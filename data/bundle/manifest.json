@@ -1,7 +1,7 @@
 {
-  "built_utc": "2026-12-01T14:02:18+00:00",
+  "built_utc": "2026-12-01T21:55:41+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "58359e4ddc10f08928d9e70f1c679741b0e5d8f4",
+  "source_commit": "c35066df2333f8e0206af441fb6d5a84cee85eb5",
   "files": {
     "counties.csv": {
       "bytes": 50167,
@@ -104,8 +104,8 @@
       "sha256": "72aaa4af23c4574cf4838277f5f0bc23ead1fa10df83c28a8eae15d377b451fe"
     },
     "statewide.csv": {
-      "bytes": 15062,
-      "sha256": "fa5d37dc115d575877fa6077b8a14c7027e04944d9403a11147c057a1276f0f2"
+      "bytes": 16657,
+      "sha256": "83028986880bf326b22ecde3e6c54e47d0d5474da5696da750a993825ba5b046"
     }
   }
 }

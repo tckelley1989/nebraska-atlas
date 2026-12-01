@@ -1,15 +1,15 @@
 {
-  "built_utc": "2026-11-28T15:00:25+00:00",
+  "built_utc": "2026-12-01T04:03:10+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "2e10f4ec4aec9f58abfe5d44ea414667067907d3",
+  "source_commit": "2bf852d591dcb17852bb0c41ace70201003b6a63",
   "files": {
     "counties.csv": {
       "bytes": 50167,
       "sha256": "60919f5838142e0468e786f68ae2e6576a12317ebcc98aab1101060623176f20"
     },
     "county_detail.json": {
-      "bytes": 2461849,
-      "sha256": "5a644fbd5d406b62c2b65058f4e23f1c2f41c368b0d927a8155a2e304f416e81"
+      "bytes": 2463782,
+      "sha256": "7f993d20f1aeafc88e2799834184cc262f5a470947dec0511587742a2a3d4d44"
     },
     "county_industry_jobs.csv": {
       "bytes": 87977,
@@ -83,9 +83,17 @@
       "bytes": 158466,
       "sha256": "c1edec3e0d62736361747b308b45688d1345e8d3332407e3f99d0131c15610ca"
     },
+    "school_reserves.csv": {
+      "bytes": 254805,
+      "sha256": "e3e858329c9ff42f911855ba6b5dd162f9259ae1ba74d0156ca6baed90ab5825"
+    },
     "school_revenue.csv": {
       "bytes": 407458,
       "sha256": "8157a43ca8d2285b214c78054ddfafa10d60a5be640337dd7840e3e3d105fde6"
+    },
+    "school_spending.csv": {
+      "bytes": 386919,
+      "sha256": "55d21697ad6dca54060419c25479d597be8470b92408b52dc415a2a81593c07c"
     },
     "school_systems.csv": {
       "bytes": 191125,

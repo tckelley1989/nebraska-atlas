@@ -21,3 +21,6 @@ c08,,Agricultural land's share of taxable valuation drives its share of taxes.
 c09,,Credits and the school share are shares of the same tax bill.
 c10,,"The state share measures come from the same school receipts, and property tax credits count as state money in them."
 c11,,School aid and the state share come from the same certification.
+s12,,"Operating spending per student is the sum of its parts per student, so special education, administration and teacher pay rise with it by construction, and NDE's per pupil cost starts from the same lines (it adds federal programs and a building allowance)."
+s13,,"Special education and instruction are shares of the same operating spending, and special education instruction counts in both, so the shares move together by arithmetic."
+s14,,"Reserves are divided by a month of operating spending, so for the same cash a district that spends more per student shows fewer months."

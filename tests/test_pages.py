@@ -184,15 +184,23 @@ def test_measure_pages_offer_png_and_svg_with_source_lines():
 
 
 def test_statewide_picture():
-    """Four sections, each with a lead, a desktop and a phone chart and a table; the formula need change bars add up."""
+    """Five sections, each with a lead, a desktop and a phone chart and a table; the formula need change bars add up, and so
+    do the operating spending change bars and the shares."""
     import html as h
     t = (SITE / "schools.html").read_text(encoding="utf-8")
     sw = t[t.index('<section class="statewide"'):]
     sw = sw[:sw.index("<script")]
     ids = re.findall(r'<section class="swcard" id="([^"]+)"', sw)
-    assert ids == ["spending", "who-pays", "need", "request-cap"]
-    assert sw.count('<div class="w-desk">') == sw.count('<div class="w-phone">') == 4
-    assert sw.count("<table") == 4 and "—" not in sw
+    assert ids == ["spending", "where-it-goes", "who-pays", "need", "request-cap"]
+    assert sw.count('<div class="w-desk">') == sw.count('<div class="w-phone">') == 5
+    assert sw.count("<table") == 5 and "—" not in sw
+    wig = sw[sw.index('id="where-it-goes"'):sw.index('id="who-pays"')]
+    bars = wig[wig.index("<svg"):wig.index("</svg>")]
+    vals = [float(v.replace("−", "-").replace("+", "").replace("$", "").replace(",", "")) for v in re.findall(r'font-weight="700" fill="[^"]+">([+−]\$[\d,]+)<', bars)]
+    *parts, total = vals
+    assert len(parts) == 10 and abs(sum(parts) - total) <= len(parts), vals
+    shares = [float(x) for x in re.findall(r'<td class="num">([\d.]+)%</td></tr>', wig)]
+    assert abs(sum(shares[:-1]) - 100) <= 0.6 and shares[-1] == 100
     need = sw[sw.index('id="need"'):sw.index('id="request-cap"')]
     svg = need[need.index("<svg"):need.index("</svg>")]
     vals = [float(v.replace("−", "-").replace("+", "").replace("$", "").replace(",", "")) for v in re.findall(r'font-weight="700" fill="[^"]+">([+−]\$[\d,]+)<', svg)]

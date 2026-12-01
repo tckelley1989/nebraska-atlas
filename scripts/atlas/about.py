@@ -24,6 +24,8 @@ FILES = {
     "school_revenue.csv": "Money received by system and school year from Annual Financial Reports, with credits shown separately.",
     "school_property_taxes.csv": "Property taxes each system received (01100) plus the state's credits on them, split into what the state and local taxpayers paid, by school year.",
     "school_tax_base.csv": "Each system's taxable valuation by October since 2019, with the latest October's shares by class of property (percent).",
+    "school_spending.csv": "Each district's General Fund operating spending by school year since 2018-19 (NDE's 2024-25 adjusted current expense applied to every year), by category, with teacher, aide and substitute pay, salaries, benefits, General Fund federal programs, NDE's published adjusted current expense and ADM.",
+    "school_reserves.csv": "Each district's year-end cash by school year since 2018-19, for the General, depreciation, employee benefit and contingency funds.",
     "school_outcomes.csv": "NSCAS results, graduation rates and teacher pay and experience by system.",
     "lc2_budgets.csv": "LC-2 budget forms: property tax authority, board votes and requests by system and budget year.",
     "property_taxes.csv": "Taxable valuation and taxes levied by county, tax year and taxing authority.",

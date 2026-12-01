@@ -105,6 +105,18 @@ Labeled estimates, with their tested error, published on the About page and reco
 6. Tax year 2023 is LB 34's missing year. Its school taxes were paid in 2024 and claimed in income tax year 2024, when the credit covers community college taxes only. The School District Property Tax Relief Credit starts with tax year 2024 statements. So school taxes levied in 2023 and paid after Jan. 2, 2024 got neither credit, and the LB 1107 school credit for 2023-24 is $0 by rule, not missing data. It is not zero school relief, since the Property Tax Credit Act credit still applied. 2023 taxes paid by Jan. 2, 2024 could claim the old credit in income tax year 2023, and they are counted with tax year 2022.
 7. The Statewide picture splits the rise in the reported state share into credits, homestead reimbursement and all other state money. General Fund homestead reimbursement is not published on its own (the bundle's homestead figure covers all funds), so it is the gap between the two shares, in dollars, less credits. The three parts add to the rise (`test_statewide_picture`).
 
+## 10. Operating spending
+
+Source: `school_spending.csv` and `school_reserves.csv` from the pipeline (`config/afr_spending.yaml`, `pipeline/afr_spending.py`, `pipeline/indicators_spending.py`), checked by the audit (`audit/transforms/45_spending.sql`).
+
+1. Operating spending is General Fund adjusted current expense as NDE defines it for 2024-25 (01-2-20200-000): school-age instruction, support, administration, buildings, transportation and transfers to the nutrition and activities funds, less tuition paid to others, transportation bought from another district and capital outlay. Federal programs are left out; NDE's per pupil cost adds them and a 3% building allowance, so it runs about 20% higher and ranks systems almost the same way.
+2. One definition for every year. Before 2022-23 NDE counted some lines it no longer counts (buildings in plant operation, tuition in special education). The site applies the 2024-25 definition to every year, so a change in NDE's definition never shows as a change in spending. Retired account codes are read as their 2024-25 successors. Rebuilt with NDE's own rules for each year, the lines reproduce NDE's published total within $1 for 99% of districts from 2019-20 and 94% in 2018-19; the rest is single-district coding.
+3. Categories follow the function code. Special education gathers special education instruction with the special education lines of related services and transportation. Administration on measure pages is district administration, school administration and business services together, because small districts often book principals' work under general administration.
+4. Per student means per average daily membership (ADM) of the same school year, as in NDE's per pupil cost. Teacher pay per teacher divides salaries and benefits of teachers in instruction functions by the teacher FTE the system reported to NDE for the same year.
+5. Reserves are year-end cash, on hand and at the county treasurer, of funds 01 to 04 (General, depreciation, employee benefit, contingency), in months of operating spending. Year-end cash carries the first months of the next year, before spring property tax payments.
+6. Fixed costs. Administration, buildings and transportation per student fall as systems grow, because much of each is a fixed cost spread over more students. The Relationships tab explains that pattern by mechanism; it is not tested as a finding.
+7. Statewide figures add every district that filed, merged or not, over the same districts' ADM.
+
 ## Open items for v2
 
 None. Closed November 25, 2026:

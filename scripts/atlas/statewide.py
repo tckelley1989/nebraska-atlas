@@ -1,4 +1,4 @@
-"""Statewide picture on the school systems page: spending per student, who pays, what moved formula need and the
+"""Statewide picture on the school systems page: spending per student, where the dollar goes, who pays, what moved formula need and the
 property tax request cap. Every figure is read from the bundle's statewide.csv, deflators.csv and
 school_need_components.csv; every sentence is computed."""
 import csv
@@ -156,6 +156,52 @@ def build(a) -> dict:
                          "divided by average daily membership. Capital outlay, debt service, pre-school, community services and adult "
                          "education are left out. Federal spending is in it from 2018-19. 2019 dollars use the Midwest CPI averaged over "
                          "each school year, September to August. Source: Nebraska Department of Education per pupil cost reports."})
+
+    # 1b. where the dollar goes: operating spending by category (school_spending.csv), every district with an ADM
+    cats = [("regular_instruction", "Regular instruction"), ("special_education", "Special education"),
+            ("student_support", "Student support"), ("instructional_support", "Instructional support"),
+            ("district_administration", "District administration"), ("school_administration", "School administration"),
+            ("business_services", "Business and central services"), ("buildings", "Buildings: operation and upkeep"),
+            ("transportation", "Transportation"), ("other", "Transfers and other")]
+    T = defaultdict(lambda: defaultdict(float))
+    for r in _csv("school_spending.csv"):
+        if r["adm"] in ("", None) or float(r["adm"]) <= 0:
+            continue
+        y = int(r["school_year"][:4])
+        T[y]["adm"] += float(r["adm"])
+        T[y]["operating_spending"] += float(r["operating_spending"] or 0)
+        for k, _ in cats:
+            T[y][k] += float(r[k] or 0)
+    if T:
+        ys = sorted(T)
+        y0, y1 = (2019 if 2019 in ys else ys[0]), ys[-1]
+        ps = lambda k, y: T[y][k] / T[y]["adm"] * D[y]          # per student, 2019 dollars
+        ch = lambda k: ps(k, y1) - ps(k, y0)
+        pc = lambda k: 100 * (ps(k, y1) / ps(k, y0) - 1)
+        tot = "operating_spending"
+        low = {"buildings": "buildings", "business_services": "business and central services", "other": "transfers and other"}
+        ups = sorted(((low.get(k, lab.lower()), ch(k)) for k, lab in cats), key=lambda x: -x[1])
+        lead = (f"Operating spending came to {money(T[y1][tot] / T[y1]['adm'])} per student in {sy(y1)}. After inflation that is "
+                f"{money(abs(ch(tot)))} ({chg(pc(tot))}) {'more' if ch(tot) >= 0 else 'less'} than in {sy(y0)}, and the mix moved "
+                f"more than the total: {ups[0][0]} rose {money(ups[0][1])} per student and {ups[1][0]} "
+                f"{money(ups[1][1])}, while regular instruction {'rose' if ch('regular_instruction') >= 0 else 'fell'} "
+                f"{money(abs(ch('regular_instruction')))} ({chg(pc('regular_instruction'))}). Regular instruction and special education "
+                f"together are {pct(100 * (T[y1]['regular_instruction'] + T[y1]['special_education']) / T[y1][tot])} of the total.")
+        bars = [(lab, ch(k)) for k, lab in cats] + [("All operating spending", ch(tot))]
+        rows = [[lab, money(T[y0][k] / T[y0]["adm"] * D[y0]), money(ps(k, y1)), ("+" if ch(k) >= 0 else "−") + money(abs(ch(k))),
+                 chg(pc(k)), pct(100 * T[y1][k] / T[y1][tot])] for k, lab in cats]
+        rows.append(["All operating spending", money(ps(tot, y0)), money(ps(tot, y1)), ("+" if ch(tot) >= 0 else "−") + money(abs(ch(tot))),
+                     chg(pc(tot)), "100.0%"])
+        title = f"Change in operating spending per student, {sy(y0)} to {sy(y1)}, 2019 dollars"
+        secs.append({"id": "where-it-goes", "title": "Where the dollar goes", "lead": lead,
+                     "desk": Markup(change_bars(bars, DESK, title)), "phone": Markup(change_bars(bars, PHONE, title)),
+                     "axis": f"Change per student (average daily membership), {sy(y0)} to {sy(y1)}, 2019 dollars",
+                     "head": ["Function", f"{sy(y0)}, 2019 $", f"{sy(y1)}, 2019 $", "Change", "Change, %", f"Share, {sy(y1)}"],
+                     "rows": rows, "total_last": True,
+                     "note": "General Fund operating spending: NDE's adjusted current expense as defined for 2024-25, applied to every "
+                             "year, without federal programs (methods 10). Special education gathers special education instruction with "
+                             "the special education lines of related services and transportation. Every district with an ADM, merged or "
+                             "not, over the same districts' ADM. Source: NDE Annual Financial Reports."})
 
     # 2. who pays: General Fund receipts by source
     m = lambda k: S[("school_money", k)]

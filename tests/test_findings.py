@@ -47,8 +47,24 @@ def test_foundation_and_relief_arithmetic():
     assert f["relief_gain_raw"] > f["teeosa_gain_raw"] > 0  # Finding 1's headline direction
 
 
+def test_spending_mix_adds_up(findings):
+    """The spending-mix finding's arithmetic: teacher pay per student falls by more than regular instruction, and the
+    special education rise splits into more students and more per student."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from atlas import data, facts
+    f = facts.build(data.Atlas() if hasattr(data, "Atlas") else data.load())
+    r = f["mix_raw"]
+    assert r["teacher_pay"] < r["regular_instruction"] < 0 < r["special_education"]
+    num = lambda s: float(s.replace("rose ", "").replace("fell -", "-").replace("fell ", "-").replace("%", "").replace("+", "").replace("−", "-"))
+    total = (1 + num(f["mix_count_pct"]) / 100) * (1 + num(f["mix_per_sped_pct"]) / 100) - 1
+    assert abs(100 * total - num(f["mix_sped_pct"])) < 0.15
+    assert any(x["slug"] == "spending-mix" for x in findings)
+
+
 def test_findings_wording_rules(findings):
-    text = " ".join(str(x["html"]) + str(x["chart"]) + x["headline"] for x in findings)
+    text = " ".join(str(x["html"]) + str(x["more"]) + str(x["chart"]) + x["headline"] for x in findings)
     for banned in ("property wealth", "which follows need", "took the place of", "rose +", "rose −"):
         assert banned not in text, banned
 

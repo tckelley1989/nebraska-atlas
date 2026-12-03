@@ -146,6 +146,54 @@ def build(a) -> dict:
                 cc[int(r["tax_year"])] = float(r["taxes_levied"])
     cc_last = max(cc)
     f["cc_tax0"], f["cc_tax1"], f["cc_year1"] = money_m(cc[2019]), money_m(cc[cc_last]), cc_last
+    # Where operating spending per student moved (school_spending.csv), and the arithmetic behind it: teachers per
+    # student and real pay per teacher (NDE's statewide teacher FTE), and the share of students in special education.
+    T = defaultdict(lambda: defaultdict(float))
+    with open(a_bundle(a, "school_spending.csv"), newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r["adm"] and float(r["adm"]) > 0:
+                for k in ("adm", "operating_spending", "regular_instruction", "special_education", "buildings", "student_support",
+                          "district_administration", "teacher_pay", "salaries", "benefits"):
+                    T[r["school_year"]][k] += float(r[k] or 0)
+    if T and y0 in T:
+        z1 = max(T)
+        st = lambda m, y: S[("staff_and_students", m)].get(y)
+        ps = lambda k, y: T[y][k] / T[y]["adm"] * defl[y]
+        dps = lambda k: ps(k, z1) - ps(k, y0)
+        pc = lambda k: (ps(k, z1) / ps(k, y0) - 1) * 100
+        mv = lambda v: ("rose " if v >= 0 else "fell ") + f"{abs(v):.1f}%"
+        signed = lambda v: ("rose " if v >= 0 else "fell ") + fmt.money(abs(v))   # the verb carries the direction
+        f.update({
+            "mix_year": z1, "mix_total": signed(dps("operating_spending")), "mix_total_pct": fmt.pct_change(pc("operating_spending")),
+            "mix_level": fmt.money(T[z1]["operating_spending"] / T[z1]["adm"]),
+            "mix_ri": signed(dps("regular_instruction")), "mix_ri_pct": fmt.pct_change(pc("regular_instruction")),
+            "mix_sped": signed(dps("special_education")), "mix_sped_pct": fmt.pct_change(pc("special_education")),
+            "mix_bld": signed(dps("buildings")), "mix_bld_pct": fmt.pct_change(pc("buildings")),
+            "mix_support": signed(dps("student_support")), "mix_dadmin": signed(dps("district_administration")),
+            "mix_tpay": signed(dps("teacher_pay")),
+            "mix_raw": {k: dps(k) for k in ("operating_spending", "regular_instruction", "special_education", "buildings", "teacher_pay")},
+        })
+        fte0, fte1 = st("teacher_fte", y0), st("teacher_fte", z1)
+        if fte0 and fte1:
+            ppt = lambda y, fte: T[y]["teacher_pay"] / fte * defl[y]
+            f.update({"mix_tpk0": f"{100 * fte0 / T[y0]['adm']:.2f}", "mix_tpk1": f"{100 * fte1 / T[z1]['adm']:.2f}",
+                      "mix_ppt0": fmt.money(ppt(y0, fte0)), "mix_ppt1": fmt.money(ppt(z1, fte1)),
+                      "mix_ppt_pct": fmt.pct_change((ppt(z1, fte1) / ppt(y0, fte0) - 1) * 100)})
+        sal0, sal1 = st("average_teacher_salary", y0), st("average_teacher_salary", z1)
+        if sal0 and sal1:
+            f.update({"mix_sal0": fmt.money(sal0), "mix_sal1": fmt.money(sal1),
+                      "mix_sal_nominal": mv((sal1 / sal0 - 1) * 100),
+                      "mix_prices": mv((defl[y0] / defl[z1] - 1) * 100),
+                      "mix_sal_real": fmt.pct_change((sal1 * defl[z1] / (sal0 * defl[y0]) - 1) * 100)})
+        sp0, sp1 = st("sped_pct", y0), st("sped_pct", z1)
+        if sp0 and sp1:
+            per_sped = lambda y, p: T[y]["special_education"] / (T[y]["adm"] * p / 100) * defl[y]
+            f.update({"mix_sp0": f"{sp0:.1f}%", "mix_sp1": f"{sp1:.1f}%",
+                      "mix_per_sped0": fmt.money(per_sped(y0, sp0)), "mix_per_sped1": fmt.money(per_sped(z1, sp1)),
+                      "mix_per_sped_pct": mv((per_sped(z1, sp1) / per_sped(y0, sp0) - 1) * 100),
+                      "mix_count_pct": fmt.pct_change((sp1 / sp0 - 1) * 100)})
+        f["mix_ben0"] = f"{100 * T[y0]['benefits'] / T[y0]['salaries']:.1f}%"
+        f["mix_ben1"] = f"{100 * T[z1]['benefits'] / T[z1]['salaries']:.1f}%"
     return f
 
 

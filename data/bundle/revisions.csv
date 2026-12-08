@@ -3572,3 +3572,13 @@ build_date,previous_build,file,key,column,old,new
 2026-11-26,2026-11-25,school_outcomes.csv,89-0003 2025-26,nscas_scale_points_vs_state,30.418973,34.480662
 2026-11-26,2026-11-25,school_outcomes.csv,90-0017 2025-26,nscas_scale_points_vs_state,,15.795083
 2026-11-26,2026-11-25,school_outcomes.csv,93-0083 2025-26,nscas_scale_points_vs_state,,-1.292406
+2026-12-08,2026-11-25,published_findings.csv,growth unassigned_jobs:now,value,40155.8333333,40295.1666667
+2026-12-08,2026-11-25,published_findings.csv,growth published_state_jobs_change,value,3.94303805091,3.86648194587
+2026-12-08,2026-11-25,published_findings.csv,growth jobs_change:state,value,2.19282442275,2.09996337813
+2026-12-08,2026-11-25,published_findings.csv,growth jobs_change:31055,value,0.00360874300898,0.0565207182081
+2026-12-08,2026-11-25,published_findings.csv,growth jobs_change:metro,value,2.8528619911,2.90221564397
+2026-12-08,2026-11-25,published_findings.csv,growth jobs_change:rural,value,-0.314158840673,-0.413778053816
+2026-12-08,2026-11-25,published_findings.csv,growth level_change:jobs_change:metro,value,18945.4166667,19273.1666667
+2026-12-08,2026-11-25,published_findings.csv,growth level_change:jobs_change:micro,value,2512,1421.33333333
+2026-12-08,2026-11-25,published_findings.csv,growth level_change:jobs_change:rural,value,-405.5,-534.083333333
+2026-12-08,2026-11-25,published_findings.csv,growth level_change:jobs_change:state,value,21051.9166667,20160.4166667

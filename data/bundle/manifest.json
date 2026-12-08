@@ -1,31 +1,31 @@
 {
-  "built_utc": "2026-12-01T21:55:41+00:00",
+  "built_utc": "2026-12-08T03:06:37+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "c35066df2333f8e0206af441fb6d5a84cee85eb5",
+  "source_commit": "17523ed3bb52fbd6a49ddf1879524a5f949df242",
   "files": {
     "counties.csv": {
-      "bytes": 50167,
-      "sha256": "60919f5838142e0468e786f68ae2e6576a12317ebcc98aab1101060623176f20"
+      "bytes": 50213,
+      "sha256": "0cb6174660f83660ea2d62ec6bf924b5564fe9f83c64b29bec2ffebc505b5205"
     },
     "county_detail.json": {
-      "bytes": 2463782,
-      "sha256": "7f993d20f1aeafc88e2799834184cc262f5a470947dec0511587742a2a3d4d44"
+      "bytes": 2467749,
+      "sha256": "62a6f011ab7fd384c338aba08b989a5a868bf61e04d14c459eed37058af638f9"
     },
     "county_industry_jobs.csv": {
-      "bytes": 87977,
-      "sha256": "a48f9b51dbae606a31e997985f6debf0f3bd9b1bec2970bd7e0a76c72ef4d262"
+      "bytes": 88114,
+      "sha256": "e6cca8616c2614bd442cec27d5623985fd1e59aa20bb3e1fa6028e88b7b8aa51"
     },
     "county_levels.csv": {
-      "bytes": 537135,
-      "sha256": "22af50c3e18aae3a8496efff5d74106e4d18a16c738f0493151c2778d97698e6"
+      "bytes": 537130,
+      "sha256": "9ba946aa9d38d60d19b1328ac0e5aa07464f45b4da0d7d2c28f0c0dfe3e336fc"
     },
     "credits.csv": {
       "bytes": 68754,
       "sha256": "656810fa7f4c1bb49e4973f4ba152c09eb1a77c4d360b6e985ce1d5ca0f3ef02"
     },
     "data.js": {
-      "bytes": 802284,
-      "sha256": "ccdbb3cd9aaabdee07595070ee8b6301c72d391f4335d2cc05db4fa707821c60"
+      "bytes": 802301,
+      "sha256": "638aa310fbbe8dbf4df8faf0f5f6a5b4f9c29222845faa54da30b36c17c04b4d"
     },
     "data_sd.js": {
       "bytes": 1591180,
@@ -64,8 +64,8 @@
       "sha256": "84ab9e06fce3b9b94d1e28a68ccaa2532cf625c5522043e8b38fe9e748cdae5b"
     },
     "revisions.csv": {
-      "bytes": 360661,
-      "sha256": "c6e04d7d2e60b592664258ae549e0dc09be8f1ebfc20d3b4e74b7c79fa718fe9"
+      "bytes": 361758,
+      "sha256": "2d7e03b96f008624e92c104065822089895141d93e7d9e0ad03445ee2f0502ee"
     },
     "school_formula.csv": {
       "bytes": 29926,

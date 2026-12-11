@@ -302,3 +302,11 @@ svg.map path.sel{stroke:var(--ink);stroke-width:2.5}
 .mindex{margin-top:40px}.mgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px}
 .mgroups .label{margin:14px 0 6px}
 @media (max-width:640px){.mtabs button{padding:10px 12px;font-size:15px;flex:1}}
+/* The ledger (front page and Spending) */
+.ltiles .tile h3{min-height:0;text-transform:uppercase;font-stretch:var(--narrow);font-weight:700;letter-spacing:.06em;font-size:12px}
+.ltiles .meta{font-size:13px;color:var(--sub);margin:0}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+table.data tr.total td{border-top:3px double var(--ink)}
+.lcard{background:var(--card);border-radius:4px;padding:16px 20px;margin-top:20px}
+.lcard p{margin:6px 0}

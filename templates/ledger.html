@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_tiles.html" import tile_grid %}
+{% from "_ledger.html" import ltiles, hbars %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb">{{ L.kicker }}</p>
+<h1 class="wide">{{ L.headline }}</h1>
+<p class="herolead">{{ L.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+{{ ltiles(L.ledger_tiles) }}
+
+<section class="block" id="ledger">
+<div class="shead"><h2 class="sect">The ledger</h2><p class="quiet">General Fund, {{ L.fy }}</p></div>
+<div class="ledger">
+<div class="scroll"><table class="data">
+<thead><tr><th>Receipts, year to date</th><th class="num">This year</th><th class="num">Against forecast</th><th class="num">Against last year</th></tr></thead>
+<tbody>
+{% for r in L.receipts %}<tr{% if r.total %} class="bold total"{% endif %}><td>{{ r.label }}</td><td class="num">{{ r.value }}</td><td class="num {{ r.vf_tone }}-text">{{ r.vs_forecast }}</td><td class="num {{ r.vl_tone }}-text">{{ r.vs_last }}</td></tr>
+{% endfor %}</tbody></table>
+<p class="note">Net of refunds, July through {{ L.receipts_month }}. Department of Revenue.{% if L.forecast_reset %} The monthly estimates behind the latest forecast use actual receipts through {{ L.receipts_month }}, so the year to date shows no difference from forecast yet.{% endif %}</p></div>
+<div class="scroll"><table class="data">
+<thead><tr><th>Spending by area</th><th class="num">This year</th><th class="num">Against last year</th></tr></thead>
+<tbody>
+{% for a in L.areas %}<tr><td><a href="{{ root }}spending/{{ a.slug }}.html">{{ a.name }}</a></td><td class="num">{{ a.value }}</td><td class="num {{ a.tone }}-text">{{ a.vs_last }}</td></tr>
+{% endfor %}<tr class="bold total"><td>Total appropriations</td><td class="num">{{ L.area_total.value }}</td><td class="num {{ L.area_total.tone }}-text">{{ L.area_total.vs_last }}</td></tr>
+</tbody></table>
+<p class="note">General Fund appropriations by functional area, DAS, {{ L.func_session }} session.{% if L.area_gap %} This summary's total differs from the Fiscal Office's current-law figure by {{ L.area_gap }}.{% endif %}</p></div>
+</div>
+<div class="lcard">
+<table class="data">
+<tbody>
+<tr><td>Unobligated balance at the start of {{ L.fy }}</td><td class="num">{{ L.balance.begin }}</td></tr>
+<tr><td>Plus net revenue after transfers</td><td class="num">{{ L.balance.revenue }}</td></tr>
+<tr><td>Less appropriations, with the Fiscal Office's estimates of pending costs</td><td class="num">{{ L.balance.approps }}</td></tr>
+<tr class="bold total"><td>Projected ending balance</td><td class="num {{ L.balance.end_tone }}-text">{{ L.balance.end }}</td></tr>
+</tbody></table>
+{% if L.balance.pending %}<details class="more"><summary>What the pending costs are</summary>
+<p class="quiet">Current-law appropriations are {{ L.balance.enacted }}. The Fiscal Office adds:</p>
+<ul class="quiet">{% for p in L.balance.pending %}<li>{{ p.item }}: {{ p.value }}</li>{% endfor %}</ul></details>{% endif %}
+<p class="note">{{ L.report }}, Legislative Fiscal Office, {{ L.status_as_of }}.</p>
+</div>
+<p><a href="{{ root }}spending.html">Every area and department, with its programs, its funds and its history</a></p>
+</section>
+
+<section class="block" id="history">
+<h2 class="sect">Ten years of the General Fund</h2>
+{{ hbars(L.history, "General Fund appropriations by fiscal year") }}
+<p class="note">General Fund appropriations by fiscal year, each from the latest session that set it. DAS appropriations summaries.</p>
+</section>
+
+<section class="block" id="legislature">
+<div class="shead"><h2 class="sect">In the Legislature</h2><p class="quiet">from the 2027 session</p></div>
+<div class="lcard"><p><b>Budget and tax bills, with each fiscal note's General Fund figure.</b></p>
+<p class="quiet">[This box fills once the 2027 session opens on January 6.]</p></div>
+</section>
+
+<section class="block" id="economy">
+<h2 class="sect">The economy that pays for it</h2>
+{{ tile_grid(state_tiles, False, False) }}
+</section>
+
+<section class="block" id="atlas">
+<h2 class="sect">Schools and counties</h2>
+<div class="lcard">
+<p><a href="{{ root }}schools.html"><b>Schools</b></a> <span class="quiet">All 244 school systems.</span></p>
+<p><a href="{{ root }}counties.html"><b>Counties</b></a> <span class="quiet">All 93 counties.</span></p>
+<p><a href="{{ root }}findings.html"><b>Findings</b></a> <span class="quiet">The school finance findings.</span></p>
+<p><a href="{{ root }}how.html"><b>How it works</b></a> <span class="quiet">How school money and property taxes work.</span></p>
+</div>
+</section>
+{% endblock %}

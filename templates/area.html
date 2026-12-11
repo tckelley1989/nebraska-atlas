@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_ledger.html" import ltiles, hbars %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}spending.html">Spending</a> · Area · {{ A.fy }}</p>
+<h1 class="wide">{{ A.name }}</h1>
+<p class="herolead">{{ A.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+{{ ltiles(A.tiles) }}
+<section class="block">
+<h2 class="sect">Largest items</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Item</th><th class="num">{{ A.fy }}</th><th class="num">{{ A.prev }}</th><th class="num">Change</th></tr></thead>
+<tbody>
+{% for r in A.item_rows %}<tr><td>{{ r.name }}</td><td class="num">{{ r.value }}</td><td class="num">{{ r.last }}</td><td class="num {{ r.tone }}-text">{{ r.vs_last }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">DAS lists the largest items in each area, so they need not add to the area's total. General Fund only.</p>
+</section>
+<section class="block">
+<h2 class="sect">History</h2>
+{{ hbars(A.history, "General Fund appropriations for this area by fiscal year") }}
+<p class="note">Years DAS printed an area under this name. Before the 2021 session the areas were grouped differently.</p>
+</section>
+{% endblock %}

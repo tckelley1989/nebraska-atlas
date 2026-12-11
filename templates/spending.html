@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb">The Ledger · Spending · {{ S.fy }}</p>
+<h1 class="wide">Spending</h1>
+<p class="herolead">{{ S.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block">
+<h2 class="sect">By area</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Area</th><th class="num">General Fund, {{ S.fy }}</th><th class="num">Against last year</th></tr></thead>
+<tbody>
+{% for a in S.areas %}<tr><td><a href="{{ root }}spending/{{ a.slug }}.html">{{ a.name }}</a></td><td class="num">{{ a.value }}</td><td class="num {{ a.tone }}-text">{{ a.vs_last }}</td></tr>
+{% endfor %}<tr class="bold total"><td>Total</td><td class="num">{{ S.area_total.value }}</td><td class="num {{ S.area_total.tone }}-text">{{ S.area_total.vs_last }}</td></tr>
+</tbody></table></div>
+<p class="note">DAS General Fund functional summary, {{ S.func_session }} session.</p>
+</section>
+<section class="block">
+<h2 class="sect">By department</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Department</th><th class="num">General Fund</th><th class="num">All funds</th><th class="num">All funds against last year</th></tr></thead>
+<tbody>
+{% for d in S.departments %}<tr><td><a href="{{ root }}spending/dept-{{ d.id }}.html">{{ d.name }}</a></td><td class="num">{{ d.gf }}</td><td class="num">{{ d.all }}</td><td class="num {{ d.tone }}-text">{{ d.vs_last }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">Appropriations for {{ S.fy }} by agency and fund, DAS appropriations summaries. All funds adds cash, federal and revolving funds to the General Fund.</p>
+</section>
+{% endblock %}

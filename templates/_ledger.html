@@ -1,0 +1,16 @@
+{% macro ltiles(items) %}
+<section class="tiles ltiles" aria-label="Key figures">
+{% for t in items %}
+<article class="tile">
+<h3>{{ t.short }}</h3>
+<p class="big {{ t.tone }}">{{ t.value }}</p>
+<p class="meta"><span>{{ t.meta }}</span></p>
+</article>
+{% endfor %}
+</section>
+{% endmacro %}
+{% macro hbars(rows, label) %}
+<div class="bars" role="img" aria-label="{{ label }}">
+{% for h in rows %}<div class="brow"><span class="bl">{{ h.fy }}</span><div class="btrack"><div class="bar state" style="width:{{ h.w }}%"></div></div><b>{{ h.value }}</b></div>
+{% endfor %}</div>
+{% endmacro %}

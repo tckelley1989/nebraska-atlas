@@ -74,7 +74,7 @@ def test_more_detail_links_resolve():
     import re
     from pathlib import Path
     site = Path(__file__).resolve().parents[1] / "_site"
-    t = (site / "index.html").read_text(encoding="utf-8")
+    t = (site / "findings.html").read_text(encoding="utf-8")
     blocks = re.findall(r'<details class="more fmore">(.*?)</details>', t, re.S)
     assert len(blocks) >= 9
     links = [h for b in blocks for h in re.findall(r'href="([^"]+)"', b)]

@@ -20,7 +20,7 @@ def built():
 def test_page_counts():
     assert len(list((SITE / "system").glob("*.html"))) == 244
     assert len(list((SITE / "county").glob("*.html"))) == 93
-    for p in ("index.html", "schools.html", "counties.html"):
+    for p in ("index.html", "findings.html", "spending.html", "schools.html", "counties.html"):
         assert (SITE / p).exists(), p
 
 
@@ -68,7 +68,7 @@ def test_big_changes_show_the_multiple():
     from atlas import fmt
     assert fmt.pct_change(199.94) == "+199.9%" and fmt.pct_change(200) == "3.0 times" and fmt.pct_change(-60) == "−60.0%"
     big = re.compile(r"\+(\d[\d,]*\.\d)%")
-    for p in list((SITE / "system").glob("*.html")) + list((SITE / "county").glob("*.html")) + [SITE / "index.html"]:
+    for p in list((SITE / "system").glob("*.html")) + list((SITE / "county").glob("*.html")) + [SITE / "findings.html", SITE / "index.html"]:
         for m in big.findall(p.read_text(encoding="utf-8")):
             assert float(m.replace(",", "")) < 200, (p.name, m)
 

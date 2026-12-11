@@ -1,7 +1,7 @@
 {
-  "built_utc": "2026-12-08T03:06:37+00:00",
+  "built_utc": "2026-12-11T23:06:13+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "17523ed3bb52fbd6a49ddf1879524a5f949df242",
+  "source_commit": "ad129d44e30a2ac193a3e1a053a6747675a1ce98",
   "files": {
     "counties.csv": {
       "bytes": 50213,
@@ -9,7 +9,7 @@
     },
     "county_detail.json": {
       "bytes": 2467749,
-      "sha256": "62a6f011ab7fd384c338aba08b989a5a868bf61e04d14c459eed37058af638f9"
+      "sha256": "631b5baa9e5b430e8c0df3a7ec16d853dbb0f0b57a36f095e906b6f546408862"
     },
     "county_industry_jobs.csv": {
       "bytes": 88114,
@@ -64,8 +64,8 @@
       "sha256": "84ab9e06fce3b9b94d1e28a68ccaa2532cf625c5522043e8b38fe9e748cdae5b"
     },
     "revisions.csv": {
-      "bytes": 361758,
-      "sha256": "2d7e03b96f008624e92c104065822089895141d93e7d9e0ad03445ee2f0502ee"
+      "bytes": 386082,
+      "sha256": "c96b8335da389a543cd2218432314a9af030612e33986a66c9a5df9481ef45ea"
     },
     "school_formula.csv": {
       "bytes": 29926,
@@ -76,8 +76,8 @@
       "sha256": "678eb412e72bb8940e70a01f8d107d35d66147c52e49a78f109a2c924d12d58c"
     },
     "school_outcomes.csv": {
-      "bytes": 62432,
-      "sha256": "de23be5ff65ae84775baf978c33b5534046af862fdda014961d1fa93ba2b0a45"
+      "bytes": 62440,
+      "sha256": "bb498429e4280b6c7991cdd8483ab497c973f1c31e24d7c65bccafb2bb49775c"
     },
     "school_property_taxes.csv": {
       "bytes": 158466,
@@ -102,6 +102,26 @@
     "school_tax_base.csv": {
       "bytes": 113075,
       "sha256": "72aaa4af23c4574cf4838277f5f0bc23ead1fa10df83c28a8eae15d377b451fe"
+    },
+    "state_approps_agency.csv": {
+      "bytes": 384169,
+      "sha256": "74536574b944d56e487b2f3fd295f05cd4395172ee2f7857c173d123ffab6ec9"
+    },
+    "state_approps_program.csv": {
+      "bytes": 1012100,
+      "sha256": "c6dd5ca7b0372c1ec4b814d5e8708e527a5d891e25a43fa8f18d3d4ced9eadc9"
+    },
+    "state_gf_functional.csv": {
+      "bytes": 109983,
+      "sha256": "031b642d40340c481b664050a33c801b998db234996e22ed545f2fa99692e2e5"
+    },
+    "state_gf_receipts.csv": {
+      "bytes": 20291,
+      "sha256": "7ef0a77c0399ddf759e53f194635374e113c927ddfba5cde2630b5c067f52964"
+    },
+    "state_gf_status.csv": {
+      "bytes": 25869,
+      "sha256": "539c67db6508e88b7cd3b66a0cbb7084a8fa20ded643ad519d2690f1ed5a64a1"
     },
     "statewide.csv": {
       "bytes": 16657,

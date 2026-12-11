@@ -35,7 +35,14 @@ def test_front_page_tiles_come_from_the_fiscal_office_lines(led):
     assert t["Money out"] == ledger.short(led.line("16", led.fy))
     assert t["Cash reserve"] == ledger.short(led.line("6", led.fy, "cash_reserve"))
     assert t["Gap to minimum reserve"] == ledger.short(led.line("25", led.next_biennium_end()))
-    assert t["Money in"] == ledger.short(led.receipts[("total", "fytd_actual")])
+    assert t["Money in"] == ledger.short(led.line("14", led.fy))
+
+
+def test_money_in_and_out_cover_the_same_full_year(led):
+    meta = {x["short"]: x["meta"] for x in led.tiles()}
+    assert led.fy in meta["Money in"] and led.fy in meta["Money out"]
+    parts = [led.line(n, led.fy) or 0 for n in ("9", "10", "10a", "12", "13")]
+    assert abs(sum(parts) - led.line("14", led.fy)) <= 1
 
 
 def test_balance_card_adds_up(led):

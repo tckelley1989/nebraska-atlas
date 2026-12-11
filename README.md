@@ -12,6 +12,7 @@ It is version 2 of the Nebraska County Atlas. A personal project by Tyler Kelley
 |---|---|---|
 | Data pipeline | `nebraska-economy` (private) | Pulls sources, keeps raw files, builds DuckDB and the measures, audits them |
 | Measures bundle | `data/` here | Pushed by the pipeline after each passing build |
+| State budget files | `data/bundle/state_*.csv` | The General Fund status, monthly receipts and appropriations behind the front page and Spending (`scripts/atlas/ledger.py`). Without them the front page falls back to Findings |
 | Indicator registry | `registry/indicators.csv` | Every label, unit, source, bin edge, legend and ramp. Edit in Excel |
 | Crosswalks | `registry/crosswalk_*.csv` | Display names, NDE names, counties, tiers |
 | Design tokens | `design/tokens.css` | Rusted Modern colors and type. The only place colors are defined |

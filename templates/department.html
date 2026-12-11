@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_ledger.html" import ltiles %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}spending.html">Spending</a> · Agency {{ D.id }} · {{ D.fy }}</p>
+<h1 class="wide">{{ D.name }}</h1>
+<p class="herolead">{{ D.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+{{ ltiles(D.tiles) }}
+{% if D.mix %}<section class="block">
+<h2 class="sect">Where the money comes from</h2>
+<div class="bars" role="img" aria-label="Appropriations by fund, {{ D.fy }}">
+{% for m in D.mix %}<div class="brow"><span class="bl">{{ m.fund }}</span><div class="btrack"><div class="bar state" style="width:{{ m.w }}%"></div></div><b>{{ m.value }} · {{ m.share }}</b></div>
+{% endfor %}</div>
+</section>{% endif %}
+{% if D.programs %}<section class="block">
+<h2 class="sect">Programs</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Program</th><th>Type</th><th class="num">General Fund</th><th class="num">All funds</th></tr></thead>
+<tbody>
+{% for p in D.programs %}<tr><td>{% if p.id %}{{ p.id }} · {% endif %}{{ p.name }}</td><td>{{ p.types }}</td><td class="num">{{ p.gf }}</td><td class="num">{{ p.all }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">{{ D.fy }}, DAS program appropriations summary.</p>
+</section>{% endif %}
+<section class="block">
+<h2 class="sect">History</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Fiscal year</th>{% for c in D.cols %}<th class="num">{{ c }}</th>{% endfor %}<th class="num">All funds</th></tr></thead>
+<tbody>
+{% for h in D.history %}<tr><td>{{ h.fy }}</td>{% for v in h.funds %}<td class="num">{{ v }}</td>{% endfor %}<td class="num"><b>{{ h.total }}</b></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">Each fiscal year from the latest session that set it. DAS appropriations summaries by agency and fund.</p>
+</section>
+{% endblock %}

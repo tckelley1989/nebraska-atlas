@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,15 +25,16 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 0H30V15Z" fill="#4b6777"/><path d="M15 0L15 15H30Z" fill="#f3eee6"/>'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
-NAV = [("Findings", "index.html", "findings"), ("Schools", "schools.html", "schools"),
-       ("Counties", "counties.html", "counties"), ("How it works", "how.html", "how"), ("About", "about.html", "about")]  # Schools and Counties make up the Atlas section
+NAV = [("The Ledger", "index.html", "ledger"), ("Spending", "spending.html", "spending"), ("Schools", "schools.html", "schools"),
+       ("Counties", "counties.html", "counties"), ("Findings", "findings.html", "findings")]  # Schools and Counties make up the Atlas section
+FOOT = [("How it works", "how.html"), ("About", "about.html")]
 
 
 def main():
     a = Atlas()
     if OUT.exists():
         shutil.rmtree(OUT)
-    for d in ("assets", "system", "county", "schools", "counties", "dive/system", "dive/county"):
+    for d in ("assets", "system", "county", "schools", "counties", "dive/system", "dive/county", "spending"):
         (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "design" / "tokens.css", OUT / "assets" / "tokens.css")
     shutil.copy(ROOT / "templates" / "site.css", OUT / "assets" / "site.css")
@@ -44,7 +45,7 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     built = datetime.fromisoformat(a.manifest["built_utc"]).strftime("%B %-d, %Y")
-    common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, built=built)
+    common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, foot=FOOT, built=built)
 
     def write(path, template, **ctx):
         depth = path.count("/")
@@ -64,8 +65,22 @@ def main():
         state_tiles.append({"short": r["short"], "value": state["d"].get(r["key"]) or "", "tone": pages.tone(r, v) if v is not None else
                             ("up" if (state["d"].get(r["key"]) or "").startswith("+") else "down" if (state["d"].get(r["key"]) or "").startswith("\u2212") else ""),
                             "pos": None, "tier": "", "state": "", "rank": r["period"], "median": None, "cat_note": ""})
-    write("index.html", "index.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,
+    write("findings.html", "findings.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,
           hero_lead=hero_lead, state_tiles=state_tiles)
+
+    # The front page is the state's ledger; the Spending section sits under it. Until the pipeline's bundle
+    # carries the state budget files, the front page is the Findings page.
+    if ledger.available():
+        led = ledger.Ledger()
+        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), state_tiles=state_tiles)
+        write("spending.html", "spending.html", title="Spending", section="spending", S=led.spending())
+        for a_ in led.areas()[0]:
+            write(f"spending/{a_['slug']}.html", "area.html", title=a_["name"], section="spending", A=led.area_page(a_["name"]))
+        for d_ in led.departments():
+            write(f"spending/dept-{d_['id']}.html", "department.html", title=d_["name"], section="spending", D=led.department_page(d_["id"]))
+    else:
+        write("index.html", "findings.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,
+              hero_lead=hero_lead, state_tiles=state_tiles)
 
     detail = profile_detail.Detail(a)
     cdetail = county_detail.Detail(a)

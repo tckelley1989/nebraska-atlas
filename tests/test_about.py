@@ -26,10 +26,11 @@ def registry():
 
 
 def test_every_bundle_csv_is_described_and_published():
-    from atlas import about
-    assert set(about.FILES) == {p.name for p in BUNDLE.glob("*.csv")}
+    from atlas import about, ledger
+    files = {**about.FILES, **ledger.downloads()}  # the state budget files are described in ledger.py
+    assert set(files) == {p.name for p in BUNDLE.glob("*.csv")}
     html = (SITE / "about.html").read_text(encoding="utf-8")
-    for name in about.FILES:
+    for name in files:
         assert (SITE / "data" / name).read_bytes() == (BUNDLE / name).read_bytes(), name
         assert f'data/{name}"' in html, name
     assert (SITE / "data" / "manifest.json").exists()

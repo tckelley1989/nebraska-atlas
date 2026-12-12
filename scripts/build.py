@@ -26,7 +26,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
 NAV = [("The Ledger", "index.html", "ledger"), ("Departments", "spending.html", "spending")]  # Legislature joins on January 6
-FOOT = [("Findings", "findings.html"), ("How it works", "how.html"), ("About", "about.html")]
+FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html")]
 
 
 def main():

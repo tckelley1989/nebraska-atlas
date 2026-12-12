@@ -317,3 +317,5 @@ table.data tr.total td{border-top:3px double var(--ink)}
 /* Ledger structure: county measure links, findings list under Education */
 .mlinks a{white-space:nowrap}.flist{padding-left:22px;max-width:70ch}.flist li{margin:8px 0}
 #economy .finding{margin-top:26px}
+
+.plain{list-style:none;padding:0;max-width:78ch}.plain li{margin:0 0 12px}

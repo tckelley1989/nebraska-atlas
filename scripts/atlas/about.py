@@ -73,12 +73,28 @@ def glossary(a):
     return out
 
 
+STATE_SOURCES = [
+    ("Nebraska Legislative Fiscal Office: General Fund financial status", "the state budget"),
+    ("Nebraska Department of Revenue: monthly General Fund receipts", "the state budget"),
+    ("Nebraska Department of Administrative Services: appropriations summaries", "the state budget and departments"),
+]
+
+
+def corrections():
+    p = ROOT / "registry" / "corrections.csv"
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as fh:
+        return sorted(csv.DictReader(fh), key=lambda r: r["date"], reverse=True)
+
+
 def sources(a):
     seen = {}
     for r in a.registry:
         seen.setdefault(r["source"], set()).add(r["level"])
-    return [{"name": s, "levels": " and ".join(sorted("counties" if l == "county" else "school systems" for l in lv))}
-            for s, lv in sorted(seen.items())]
+    return [{"name": n, "levels": u} for n, u in STATE_SOURCES] + [
+        {"name": s, "levels": " and ".join(sorted("counties" if l == "county" else "school systems" for l in lv))}
+        for s, lv in sorted(seen.items())]
 
 
 def methods_html():

@@ -81,7 +81,7 @@ def test_nav_and_footer():
     assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "Departments"]
     assert 'aria-current="page"' in nav.split("Departments")[0]
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
-    assert "A personal project by Tyler Kelley. Not a product of the Nebraska Department of Education." in foot
+    assert "An independent project by Tyler Kelley. Not an official source." in foot
     assert 'href="how.html"' in foot and 'href="about.html"' in foot and 'href="findings.html"' in foot
 
 

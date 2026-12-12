@@ -127,16 +127,23 @@ class Ledger:
     # --- the front page ---------------------------------------------------------------------
 
     def tiles(self):
-        r = self.receipts
-        ytd, proj = r[("total", "fytd_actual")], r[("total", "fytd_projected")]
+        # Money in and Money out are both full-year Fiscal Office figures for the same fiscal year.
+        # Line 14 = net receipts (9) + transfers out (10, 10a) + Cash Reserve transfers (12) + adjustments (13).
+        in14 = self.line("14", self.fy)
+        receipts9, out10 = self.line("9", self.fy), (self.line("10", self.fy) or 0) + (self.line("10a", self.fy) or 0)
+        from_reserve = self.line("12", self.fy) or 0
+        in_meta = f"General Fund net revenues for {self.fy}: {short(receipts9)} net receipts less {short(-out10)} transferred out"
+        if from_reserve > 0:
+            in_meta += f", including {short(from_reserve)} from the Cash Reserve"
+        elif from_reserve < 0:
+            in_meta += f", after {short(-from_reserve)} sent to the Cash Reserve"
         out16 = self.line("16", self.fy)
         reserve = self.line("6", self.fy, "cash_reserve")
         nb = self.next_biennium_end()
         gap = self.line("25", nb)
         end = fy_end(self.fy)
         return [
-            {"short": "Money in", "value": short(ytd), "tone": "",
-             "meta": f"net receipts, July through {month_name(self.month).split()[0]}, of {short(r[('total', 'year_forecast')])} forecast for the year"},
+            {"short": "Money in", "value": short(in14), "tone": "", "meta": in_meta},
             {"short": "Money out", "value": short(out16), "tone": "",
              "meta": f"General Fund appropriated for {self.fy} under current law"},
             {"short": "Cash reserve", "value": short(reserve), "tone": "",

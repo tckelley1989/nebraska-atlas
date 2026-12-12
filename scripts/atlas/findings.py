@@ -80,5 +80,5 @@ def load(f: dict) -> list:
         see = [dict(zip(("label", "href"), x.split("=", 1))) for x in meta["see"].split("|")] if meta.get("see") else []
         out.append({"n": f"{i:02d}", "slug": p.stem[3:], "headline": meta["headline"], "synthesis": meta.get("synthesis") == "true",
                     "html": Markup(markdown.markdown(lead)), "more": Markup(markdown.markdown(more)) if more.strip() else "",
-                    "source": meta.get("source", ""), "see": see, "chart": Markup(chart(meta.get("chart", ""), f))})
+                    "source": meta.get("source", ""), "see": see, "topic": meta.get("topic", "schools"), "chart": Markup(chart(meta.get("chart", ""), f))})
     return out

@@ -25,9 +25,8 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 0H30V15Z" fill="#4b6777"/><path d="M15 0L15 15H30Z" fill="#f3eee6"/>'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
-NAV = [("The Ledger", "index.html", "ledger"), ("Spending", "spending.html", "spending"), ("Schools", "schools.html", "schools"),
-       ("Counties", "counties.html", "counties"), ("Findings", "findings.html", "findings")]  # Schools and Counties make up the Atlas section
-FOOT = [("How it works", "how.html"), ("About", "about.html")]
+NAV = [("The Ledger", "index.html", "ledger"), ("Departments", "spending.html", "spending")]  # Legislature joins on January 6
+FOOT = [("Findings", "findings.html"), ("How it works", "how.html"), ("About", "about.html")]
 
 
 def main():
@@ -72,12 +71,18 @@ def main():
     # carries the state budget files, the front page is the Findings page.
     if ledger.available():
         led = ledger.Ledger()
-        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), state_tiles=state_tiles)
-        write("spending.html", "spending.html", title="Spending", section="spending", S=led.spending())
+        econ = [x for x in fl if x["topic"] == "economy"]
+        schools_ctx = {"findings": [x for x in fl if x["topic"] == "schools" and not x["synthesis"]]}
+        econ_tiles = [t for t, r in zip(state_tiles, a.key_eight("county")) if r["key"] != "sch_aid_ps"]   # school aid lives under Education
+        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), state_tiles=econ_tiles,
+              econ_findings=econ, county_measures=a.key_eight("county"))
+        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending())
         for a_ in led.areas()[0]:
-            write(f"spending/{a_['slug']}.html", "area.html", title=a_["name"], section="spending", A=led.area_page(a_["name"]))
+            write(f"spending/{a_['slug']}.html", "area.html", title=a_["name"], section="spending", A=led.area_page(a_["name"]),
+                  schools=schools_ctx if a_["slug"] == "education" else None)
         for d_ in led.departments():
-            write(f"spending/dept-{d_['id']}.html", "department.html", title=d_["name"], section="spending", D=led.department_page(d_["id"]))
+            write(f"spending/dept-{d_['id']}.html", "department.html", title=d_["name"], section="spending", D=led.department_page(d_["id"]),
+                  schools=schools_ctx if d_["id"] == "013" else None)
     else:
         write("index.html", "findings.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,
               hero_lead=hero_lead, state_tiles=state_tiles)

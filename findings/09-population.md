@@ -1,4 +1,5 @@
 ---
+topic: economy
 headline: Population growth since 2019 has gone to the metro counties
 chart: population
 source: Census Bureau Population Estimates, July 1, 2019 and 2025. Tiers are metropolitan, micropolitan or rural, by the county's Census area.

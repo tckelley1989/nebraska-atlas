@@ -2,13 +2,20 @@
 {% from "_ledger.html" import ltiles, hbars %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}spending.html">Spending</a> · Area · {{ A.fy }}</p>
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · <a href="{{ root }}spending.html">Departments</a> · Area · {{ A.fy }}</p>
 <h1 class="wide">{{ A.name }}</h1>
 <p class="herolead">{{ A.lead }}</p>
 </div></section>
 {% endblock %}
 {% block main %}
 {{ ltiles(A.tiles) }}
+{% if schools %}<section class="block" id="schools">
+<div class="shead"><h2 class="sect">School systems</h2><p class="quiet">all 244</p></div>
+<p>Most of the Education area's General Fund is aid to school systems and higher education. For the 244 school systems, each system's aid, spending, property taxes and results:</p>
+<p><a href="{{ root }}schools.html"><b>School systems, measure by measure</b></a> · <a href="{{ root }}how.html">How the formula and property taxes work</a></p>
+<h3 class="label">School finance findings</h3>
+<ol class="flist">{% for x in schools.findings %}<li><a href="{{ root }}findings.html#{{ x.slug }}">{{ x.headline }}</a></li>{% endfor %}</ol>
+</section>{% endif %}
 <section class="block">
 <h2 class="sect">Largest items</h2>
 <div class="scroll"><table class="data">

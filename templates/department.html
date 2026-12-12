@@ -2,13 +2,20 @@
 {% from "_ledger.html" import ltiles %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}spending.html">Spending</a> · Agency {{ D.id }} · {{ D.fy }}</p>
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · <a href="{{ root }}spending.html">Departments</a> · Agency {{ D.id }} · {{ D.fy }}</p>
 <h1 class="wide">{{ D.name }}</h1>
 <p class="herolead">{{ D.lead }}</p>
 </div></section>
 {% endblock %}
 {% block main %}
 {{ ltiles(D.tiles) }}
+{% if schools %}<section class="block" id="schools">
+<div class="shead"><h2 class="sect">School systems</h2><p class="quiet">all 244</p></div>
+<p>Most of Education's General Fund is aid to school systems, most of that through TEEOSA, the school funding formula. Each system's aid, spending, property taxes and results:</p>
+<p><a href="{{ root }}schools.html"><b>School systems, measure by measure</b></a> · <a href="{{ root }}how.html">How the formula and property taxes work</a></p>
+<h3 class="label">School finance findings</h3>
+<ol class="flist">{% for x in schools.findings %}<li><a href="{{ root }}findings.html#{{ x.slug }}">{{ x.headline }}</a></li>{% endfor %}</ol>
+</section>{% endif %}
 {% if D.mix %}<section class="block">
 <h2 class="sect">Where the money comes from</h2>
 <div class="bars" role="img" aria-label="Appropriations by fund, {{ D.fy }}">

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% from "_tiles.html" import tile_grid %}
+{% from "_finding.html" import finding %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb">Findings · data through tax year 2025 and the {{ f.aid_year }} aid year</p>
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Findings · data through tax year 2025 and the {{ f.aid_year }} aid year</p>
 <h1 class="wide">{{ synthesis.headline_hero }}</h1>
 <p class="herolead">{{ hero_lead }}</p>
 </div></section>
@@ -10,17 +11,5 @@
 {% block main %}
 <h2 class="sect">Nebraska at a glance</h2>
 {{ tile_grid(state_tiles, False, False) }}
-{% for x in findings %}
-<article class="finding{% if x.synthesis %} synth{% endif %}" id="{{ x.slug }}">
-{% if not x.synthesis %}<p class="ord">{{ x.n }}</p>{% endif %}
-<h2>{{ x.headline }}</h2>
-<div class="fbody">{{ x.html }}</div>
-{{ x.chart }}
-{% if x.more or x.see or x.source %}<details class="more fmore"><summary>More detail</summary>
-{% if x.more %}<div class="fbody">{{ x.more }}</div>{% endif %}
-{% if x.see %}<p class="see"><b>See it:</b> {% for l in x.see %}<a href="{{ root }}{{ l.href }}">{{ l.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-{% if x.source %}<p class="quiet">Source: {{ x.source }}</p>{% endif %}
-</details>{% endif %}
-</article>
-{% endfor %}
+{% for x in findings %}{{ finding(x, root) }}{% endfor %}
 {% endblock %}

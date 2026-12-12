@@ -2,7 +2,7 @@
 {% set place = 'system' if level == 'system' else 'county' %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}{{ sect }}.html">{{ 'Schools' if level == 'system' else 'Counties' }}</a> / {{ group }}</p>
+<p class="crumb">{% if level == 'system' %}<a href="{{ root }}spending.html">Departments</a> · <a href="{{ root }}spending/dept-013.html">Education</a> · {% else %}<a href="{{ root }}index.html">The Ledger</a> · {% endif %}<a href="{{ root }}{{ sect }}.html">{{ 'School systems' if level == 'system' else 'Counties' }}</a> / {{ group }}</p>
 <h1 class="wide">{{ label|upper }}</h1>
 <p class="herolead">{{ plain }}</p>
 <p class="quiet hero-meta">{{ period }} · {{ source }}</p>

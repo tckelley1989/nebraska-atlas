@@ -78,11 +78,27 @@ def test_every_spending_link_resolves(led):
 def test_nav_and_footer():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav[^>]*>(.*?)</nav>", t, re.S).group(1)
-    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "Spending", "Schools", "Counties", "Findings"]
-    assert 'aria-current="page"' in nav.split("Spending")[0]
+    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "Departments"]
+    assert 'aria-current="page"' in nav.split("Departments")[0]
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
     assert "A personal project by Tyler Kelley. Not a product of the Nebraska Department of Education." in foot
-    assert 'href="how.html"' in foot and 'href="about.html"' in foot
+    assert 'href="how.html"' in foot and 'href="about.html"' in foot and 'href="findings.html"' in foot
+
+
+def test_structure_statewide_then_departments():
+    """The Ledger leads to Departments, Education holds the school systems, counties sit under the statewide view,
+    and every page below the top highlights its parent in the nav."""
+    t = (SITE / "index.html").read_text(encoding="utf-8")
+    assert 'href="counties.html"' in t and 'href="spending/dept-013.html"' in t and 'id="population"' in t
+    edu = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
+    assert 'href="../schools.html"' in edu and edu.count('href="../findings.html#') >= 8
+    nav = lambda p: re.search(r"<nav[^>]*>(.*?)</nav>", (SITE / p).read_text(encoding="utf-8"), re.S).group(1)
+    for p, parent in (("schools.html", "Departments"), ("system/28-0001.html", "Departments"), ("how.html", "Departments"),
+                      ("counties.html", "The Ledger"), ("county/31055.html", "The Ledger"), ("findings.html", "The Ledger")):
+        cur = re.search(r'aria-current="[^"]+">([^<]+)<', nav(p))
+        assert cur and cur.group(1) == parent, p
+    crumb = re.search(r'<p class="crumb">(.*?)</p>', (SITE / "schools" / "aid_ps.html").read_text(encoding="utf-8")).group(1)
+    assert "Departments" in crumb and "Education" in crumb
 
 
 def test_state_downloads_listed_on_about():

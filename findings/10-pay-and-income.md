@@ -1,4 +1,5 @@
 ---
+topic: economy
 headline: Rural pay grew faster than metro pay, while rural income per person grew more slowly
 source: BLS Quarterly Census of Employment and Wages (weekly wages) and BEA county personal income (CAINC4), in 2019 dollars with the Midwest CPI.
 see: Weekly wages by county=counties/aww_real_change.html|Income per person, change since 2019=counties/pcpi_real_change.html#relationships

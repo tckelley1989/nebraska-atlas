@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_finding.html" import finding %}
 {% from "_tiles.html" import tile_grid %}
 {% from "_ledger.html" import ltiles, hbars %}
 {% block hero %}
@@ -59,15 +60,19 @@
 <section class="block" id="economy">
 <h2 class="sect">The economy that pays for it</h2>
 {{ tile_grid(state_tiles, False, False) }}
+{% for x in econ_findings %}{{ finding(x, root, False) }}{% endfor %}
 </section>
 
-<section class="block" id="atlas">
-<h2 class="sect">Schools and counties</h2>
-<div class="lcard">
-<p><a href="{{ root }}schools.html"><b>Schools</b></a> <span class="quiet">All 244 school systems.</span></p>
-<p><a href="{{ root }}counties.html"><b>Counties</b></a> <span class="quiet">All 93 counties.</span></p>
-<p><a href="{{ root }}findings.html"><b>Findings</b></a> <span class="quiet">The school finance findings.</span></p>
-<p><a href="{{ root }}how.html"><b>How it works</b></a> <span class="quiet">How school money and property taxes work.</span></p>
-</div>
+<section class="block" id="counties">
+<div class="shead"><h2 class="sect">County trends</h2><p class="quiet">all 93 counties</p></div>
+<p>Jobs, wages, income, population and property taxes for every county, mapped and ranked, with a profile for each.</p>
+<p class="mlinks">{% for m in county_measures %}<a href="{{ root }}counties/{{ m.key }}.html">{{ m.short }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p><a href="{{ root }}counties.html"><b>Every county, measure by measure</b></a></p>
+</section>
+
+<section class="block" id="departments">
+<h2 class="sect">Into the departments</h2>
+<p>Every area and department of state government, with its programs, its funds and its history. <a href="{{ root }}spending.html"><b>Departments</b></a></p>
+<p>Education carries state aid to 244 school systems, and each system has its own page: its money, its taxes and its results. <a href="{{ root }}spending/dept-013.html"><b>Education</b></a> · <a href="{{ root }}schools.html">School systems</a></p>
 </section>
 {% endblock %}

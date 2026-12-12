@@ -313,3 +313,7 @@ table.data tr.total td{border-top:3px double var(--ink)}
 
 /* Ledger tables fit a phone: wrap the label column, keep figures on one line */
 @media (max-width:640px){.ledger .data th,.ledger .data td{padding:8px 6px}.ledger .data td:first-child{white-space:normal}.ledger .data .num{white-space:nowrap}}
+
+/* Ledger structure: county measure links, findings list under Education */
+.mlinks a{white-space:nowrap}.flist{padding-left:22px;max-width:70ch}.flist li{margin:8px 0}
+#economy .finding{margin-top:26px}

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ root }}assets/site.css">
 </head>
 <body>
-{% if draft %}<div class="draft">Draft. Numbers are not yet checked against the current Nebraska County Atlas, which is still the reference.</div>{% endif %}
+{% if draft %}<div class="draft">Preview. The Nebraska Ledger opens with the 2027 session; figures and pages may still change.</div>{% endif %}
 <header class="band"><div class="wrap head">
 <a class="brand" href="{{ root }}index.html">{{ quilt|safe }}<span>THE NEBRASKA LEDGER</span></a>
 <nav aria-label="Sections">{% for label, href, key in nav %}<a href="{{ root }}{{ href }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>

@@ -15,13 +15,13 @@
 <div class="shead"><h2 class="sect">The ledger</h2><p class="quiet">General Fund, {{ L.fy }}</p></div>
 <div class="ledger">
 <div class="scroll"><table class="data">
-<thead><tr><th>Receipts, year to date</th><th class="num">This year</th><th class="num">Against forecast</th><th class="num">Against last year</th></tr></thead>
+<thead><tr><th>Receipts, year to date</th><th class="num">This year</th>{% if not L.forecast_reset %}<th class="num">Vs. forecast</th>{% endif %}<th class="num">Vs. last year</th></tr></thead>
 <tbody>
-{% for r in L.receipts %}<tr{% if r.total %} class="bold total"{% endif %}><td>{{ r.label }}</td><td class="num">{{ r.value }}</td><td class="num {{ r.vf_tone }}-text">{{ r.vs_forecast }}</td><td class="num {{ r.vl_tone }}-text">{{ r.vs_last }}</td></tr>
+{% for r in L.receipts %}<tr{% if r.total %} class="bold total"{% endif %}><td>{{ r.label }}</td><td class="num">{{ r.value }}</td>{% if not L.forecast_reset %}<td class="num {{ r.vf_tone }}-text">{{ r.vs_forecast }}</td>{% endif %}<td class="num {{ r.vl_tone }}-text">{{ r.vs_last }}</td></tr>
 {% endfor %}</tbody></table>
-<p class="note">Net of refunds, July through {{ L.receipts_month }}. Department of Revenue.{% if L.forecast_reset %} The monthly estimates behind the latest forecast use actual receipts through {{ L.receipts_month }}, so the year to date shows no difference from forecast yet.{% endif %}</p></div>
+<p class="note">Net of refunds, July through {{ L.receipts_month }}. Department of Revenue.{% if L.forecast_reset %} The monthly estimates behind the latest forecast use actual receipts through {{ L.receipts_month }}, so the year to date matches the forecast until later months' receipts come in.{% endif %}</p></div>
 <div class="scroll"><table class="data">
-<thead><tr><th>Spending by area</th><th class="num">This year</th><th class="num">Against last year</th></tr></thead>
+<thead><tr><th>Spending by area</th><th class="num">This year</th><th class="num">Vs. last year</th></tr></thead>
 <tbody>
 {% for a in L.areas %}<tr><td><a href="{{ root }}spending/{{ a.slug }}.html">{{ a.name }}</a></td><td class="num">{{ a.value }}</td><td class="num {{ a.tone }}-text">{{ a.vs_last }}</td></tr>
 {% endfor %}<tr class="bold total"><td>Total appropriations</td><td class="num">{{ L.area_total.value }}</td><td class="num {{ L.area_total.tone }}-text">{{ L.area_total.vs_last }}</td></tr>

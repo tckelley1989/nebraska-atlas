@@ -116,7 +116,7 @@ svg.map a:hover path,svg.map a:focus path{stroke:var(--ink);stroke-width:2.5}
 .d0,.d1{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
 .d0{background:var(--card);border:2px solid var(--ink);box-sizing:border-box}.d1{background:var(--ink)}
 table.small{max-width:560px}
-@media (max-width:640px){.brow,.drow{grid-template-columns:1fr}}
+@media (max-width:640px){.brow,.drow{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.brow .bl,.drow .bl{grid-column:1/-1}}
 
 /* Search */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -310,3 +310,6 @@ svg.map path.sel{stroke:var(--ink);stroke-width:2.5}
 table.data tr.total td{border-top:3px double var(--ink)}
 .lcard{background:var(--card);border-radius:4px;padding:16px 20px;margin-top:20px}
 .lcard p{margin:6px 0}
+
+/* Ledger tables fit a phone: wrap the label column, keep figures on one line */
+@media (max-width:640px){.ledger .data th,.ledger .data td{padding:8px 6px}.ledger .data td:first-child{white-space:normal}.ledger .data .num{white-space:nowrap}}

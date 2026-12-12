@@ -1,19 +1,90 @@
 {% extends "base.html" %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb">About · data built {{ built }}</p>
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · About · data built {{ built }}</p>
 <h1 class="wide">HOW THE LEDGER WORKS</h1>
-<p class="herolead">Every number on this site comes from a public source, is computed the same way for every place, and can be downloaded below.</p>
-<nav class="toc" aria-label="On this page"><a href="#read">Reading the pages</a><a href="#terms">Key terms</a><a href="#measures">Measures</a><a href="#methods">Methods</a><a href="#downloads">Downloads</a><a href="#sources">Sources</a></nav>
+<p class="herolead">The Nebraska Ledger reports the numbers behind Nebraska's public finances and economy. Every figure comes from a public source, and this page explains how those figures are gathered, counted and corrected, so any reader can check the work.</p>
+<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="#read">Reading the pages</a><a href="#terms">Key terms</a><a href="#measures">Measures</a><a href="#methods">Methods</a><a href="#downloads">Downloads</a><a href="#sources">Source list</a></nav>
 </div></section>
 {% endblock %}
 {% block main %}
+<section class="block" id="covers">
+<h2 class="sect">What the Ledger covers</h2>
+<p>The Ledger starts with the state budget: General Fund receipts, spending, the forecast that sets the budget, and the gap between them. It follows the Legislature's budget decisions through the 2027 session and reports how they change the numbers.</p>
+<p>Under the state ledger sit the departments, each with its programs and history; Education holds the 244 school systems. Beside it sits the economy that pays for it all, statewide and for each of the 93 counties. Coverage may widen over time. When it does, this page will say so first.</p>
+<p>The Ledger does not endorse candidates, parties or bills. It reports what the numbers show and where they come from.</p>
+</section>
+
+<section class="block" id="sourcing">
+<h2 class="sect">Sources</h2>
+<p>The Ledger uses public primary sources only: the agency or office that produced a number, not a news story or a summary of it. The main sources are:</p>
+<ul class="plain">
+<li><b>Nebraska Department of Revenue:</b> monthly General Fund receipts and tax collections.</li>
+<li><b>Legislative Fiscal Office:</b> the biennial budget, the General Fund financial status, appropriations and fiscal notes on bills.</li>
+<li><b>Nebraska Economic Forecasting Advisory Board:</b> the official revenue forecasts, as carried in the Fiscal Office's financial status.</li>
+<li><b>Department of Administrative Services:</b> state accounting and appropriations reports.</li>
+<li><b>Nebraska Department of Education:</b> state aid certifications and each school system's annual financial report.</li>
+<li><b>Federal statistical agencies:</b> BLS, BEA and the Census Bureau for jobs, income and population.</li>
+</ul>
+<p>Every table names its source, and the <a href="#sources">source list</a> below covers every file the site reads. The Ledger does not use nonpublic data, leaked documents or anonymous tips as a basis for any figure.</p>
+</section>
+
+<section class="block" id="counting">
+<h2 class="sect">How figures are counted</h2>
+<ul class="plain">
+<li><b>Fiscal years.</b> Nebraska's fiscal year runs July 1 to June 30. FY2026-27 means July 1, 2026 through June 30, 2027. Calendar-year data is labeled as such.</li>
+<li><b>General Fund.</b> Unless a table says otherwise, budget figures refer to the state General Fund, the account that pays for most state operations and school aid. Cash funds, federal funds and revolving funds are reported separately when they matter.</li>
+<li><b>Net receipts.</b> Receipts are reported net of refunds, matching how the Department of Revenue reports them.</li>
+<li><b>Dollars.</b> Figures are in nominal dollars, the amounts as recorded at the time. Where a comparison spans several years and says "real", it is in 2019 dollars, adjusted with the Midwest CPI-U from the Bureau of Labor Statistics.</li>
+<li><b>Vintage.</b> Many figures are revised after their first release. Every page shows the date its data were built. When a source revises a figure the Ledger has already published, the page updates and the old and new values are logged in <a href="{{ root }}data/revisions.csv">revisions.csv</a>.</li>
+</ul>
+</section>
+
+<section class="block" id="checks">
+<h2 class="sect">How figures are checked</h2>
+<p>A pipeline collects each source's published files on a schedule and keeps every raw file it reads. After it builds the figures, a separate audit computes every published number a second time from the raw files. If the two disagree anywhere, the site is not updated.</p>
+<p>No number on the site is typed by hand, including the numbers inside sentences. Every figure is computed by code from files anyone can download under <a href="#downloads">Downloads</a>, each with a checksum.</p>
+</section>
+
+<section class="block" id="forecasts">
+<h2 class="sect">Estimates and forecasts</h2>
+<p>A reported figure is money already collected or spent. A forecast or estimate is a projection of what will happen. The Ledger keeps them apart:</p>
+<ul class="plain">
+<li>Projected values are labeled as projections and shown with a dashed line or lighter shading.</li>
+<li>Each projection names who made it and when, such as the Forecasting Board's October forecast.</li>
+<li>The Ledger does not publish its own revenue forecasts. When it does any calculation beyond the source's numbers, such as a share or a growth rate, the method is stated next to the result.</li>
+</ul>
+</section>
+
+<section class="block" id="legislation">
+<h2 class="sect">Legislation</h2>
+<p>Bill coverage is neutral. A bill summary states what the bill does, who introduced it, its current status and its estimated fiscal effect. It does not say whether the bill is good policy.</p>
+<p><b>Fiscal effect.</b> The Ledger reports the Legislative Fiscal Office's fiscal note. The headline figure is the bill's General Fund net effect for the first fiscal year after the session. Other years and other funds are shown when the note includes them. When a bill is amended and the fiscal note changes, the Ledger updates the figure and the date.</p>
+</section>
+
+<section class="block" id="corrections">
+<h2 class="sect">Corrections</h2>
+<p>A correction is any change to a published fact or figure that was wrong when it was published. New data and revisions by a source are not corrections; they are logged as updates in <a href="{{ root }}data/revisions.csv">revisions.csv</a>.</p>
+<p>Every correction is made on the original page, with a note saying what changed and when, and is listed in the log below. To report an error, send a message to <a href="https://x.com/NebraskaLedger">@NebraskaLedger</a> on X or open an issue on the site's <a href="https://github.com/tckelley1989/nebraska-atlas/issues">public code repository</a>.</p>
+<h3 class="sub">Corrections log</h3>
+{% if corrections %}<div class="scroll"><table class="data">
+<thead><tr><th>Date</th><th>Page</th><th>What changed</th><th>Why</th></tr></thead>
+<tbody>{% for c in corrections %}<tr><td>{{ c.date }}</td><td>{{ c.page }}</td><td>{{ c.what_changed }}</td><td>{{ c.why }}</td></tr>{% endfor %}</tbody>
+</table></div>{% else %}<p class="quiet">No corrections yet.</p>{% endif %}
+</section>
+
+<section class="block" id="independence">
+<h2 class="sect">Independence</h2>
+<p>The Nebraska Ledger is an independent project run by Tyler Kelley in a personal capacity. It speaks for no employer, agency or organization, and nothing published here reflects the views of any of them. Nothing here is an official figure.</p>
+<p>The Ledger has no outside funding and carries no advertising.</p>
+</section>
+
 <section class="block" id="read">
 <h2 class="sect">Reading the pages</h2>
 <div class="two">
 <div>
-<p><b>Findings</b> sets out what the data shows statewide. <b>Schools</b> and <b>Counties</b> make up the Atlas: a map of every measure, and a profile page for each of the 244 school systems and 93 counties.</p>
-<p>Each profile leads with eight key measures. The diamond on each tile places it among all systems or all counties, lowest at the left; the tick marks the median. Hover over or tab to a measure's name for its definition.</p>
+<p><b>The Ledger</b> is the state's General Fund: money in, money out, the reserve and the gap. <b>Departments</b> breaks spending down by area, department and program. Every county and every school system has a map for each measure and a profile page of its own.</p>
+<p>Each county and school system profile leads with eight key measures. The diamond on each tile places it among all systems or all counties, lowest at the left; the tick marks the median. Hover over or tab to a measure's name for its definition.</p>
 <p>Every change carries a sign. Money over time is in 2019 dollars unless the label says otherwise.</p>
 </div>
 <div>
@@ -70,11 +141,10 @@
 </section>
 
 <section class="block" id="sources">
-<h2 class="sect">Sources</h2>
+<h2 class="sect">Source list</h2>
 <div class="scroll"><table class="data">
 <thead><tr><th>Source</th><th>Used for</th></tr></thead>
 <tbody>{% for s in sources %}<tr><td>{{ s.name }}</td><td class="quiet">{{ s.levels }}</td></tr>{% endfor %}</tbody>
 </table></div>
-<p>The Nebraska Ledger is a personal project by Tyler Kelley. It is not a product of the Nebraska Department of Education, and nothing here is an official figure.</p>
 </section>
 {% endblock %}

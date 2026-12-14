@@ -30,6 +30,10 @@ DOWNLOADS = {
     "state_approps_agency.csv": "Appropriations by agency, type (operations, aid, construction) and fund, for each legislative session's two fiscal years, from DAS.",
     "state_approps_program.csv": "The same appropriations by agency program.",
     "state_gf_functional.csv": "General Fund appropriations by functional area and its largest items, by session, from DAS.",
+    "bills.csv": "Every bill that moved in a session, from the Legislature: title, introducer, committee, stage, latest action, and the General Fund net effect (revenue less spending) in each fiscal year of its latest fiscal note.",
+    "bill_actions.csv": "Every line of each bill's history: date, action, Journal page and vote.",
+    "fiscal_notes.csv": "Every fiscal note version for each bill: when it was posted, its revision and date prepared, and whether the Legislative Fiscal Analyst's estimate was read.",
+    "fiscal_note_values.csv": "Every cell of each fiscal note's estimate: expenditures or revenue, fiscal year, fund and amount; a cell that holds words (such as SEE BELOW) keeps them and has no amount.",
 }
 TAXES = [("sales_use", "Sales and use tax"), ("individual", "Individual income tax"), ("corporate", "Corporate income tax"),
          ("misc", "Miscellaneous taxes and fees")]

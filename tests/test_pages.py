@@ -123,6 +123,8 @@ def test_valuation_naming_rule():
     for p in SITE.rglob("*"):
         if p.suffix not in (".html", ".js", ".csv"):
             continue
+        if p.name in ("bills.csv", "bill_actions.csv"):
+            continue  # bill titles and history lines are the Legislature's own words, quoted as published
         t = p.read_text(encoding="utf-8", errors="ignore")
         t = re.sub(r'"[a-z0-9_]*valuation[a-z0-9_]*"\s*:', '"k":', t)  # data keys
         t = re.sub(r'(?<=,)valuation(?=,)', "k", t)  # bare CSV fields

@@ -1,8 +1,16 @@
 {
-  "built_utc": "2026-12-11T23:06:13+00:00",
+  "built_utc": "2026-12-14T15:32:43+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "ad129d44e30a2ac193a3e1a053a6747675a1ce98",
+  "source_commit": "cd666a68b86c4c581a866e16000f5fda7c70017f",
   "files": {
+    "bill_actions.csv": {
+      "bytes": 663135,
+      "sha256": "9238321e0cb16b6bcc18f1cb31a81ac42d4d91e53c0153cc757836bac7062283"
+    },
+    "bills.csv": {
+      "bytes": 256739,
+      "sha256": "ed16d98c42cb9f00fc448f01a332f0bc727134ae162d0e5ee39db1c16fc158ec"
+    },
     "counties.csv": {
       "bytes": 50213,
       "sha256": "0cb6174660f83660ea2d62ec6bf924b5564fe9f83c64b29bec2ffebc505b5205"
@@ -38,6 +46,14 @@
     "district_county_weights.csv": {
       "bytes": 40902,
       "sha256": "df4e5d143bb54ec8000873fd023d47385705223c76f9b7580bdcc976f7613f06"
+    },
+    "fiscal_note_values.csv": {
+      "bytes": 1701632,
+      "sha256": "be5b334911524f4423cceddadfac193266e5fb20d581a1e879efe8cbc499dfeb"
+    },
+    "fiscal_notes.csv": {
+      "bytes": 87726,
+      "sha256": "da5e3103c6a99b8172dfa7c93519b1e8af7cd89734fa0810debaf2d0ca373541"
     },
     "geo.js": {
       "bytes": 121356,

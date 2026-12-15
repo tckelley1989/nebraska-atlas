@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_lines.html" import lines %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Every year · {{ Y.fy }}</p>
+<h1 class="wide">{{ Y.fy }}</h1>
+<p class="herolead"><span class="ybadge {{ Y.st }}">{{ Y.status }}</span> {{ Y.note }}</p>
+</div></section>
+<nav class="yrail" aria-label="Fiscal years"><div class="wrap yrailin">
+{% if Y.prev %}<a class="ystep" href="{{ Y.prev }}.html" aria-label="Earlier year">‹</a>{% endif %}
+<div class="ylist">{% for r in Y.rail %}<a class="ychip {{ r.status }}{% if r.on %} on{% endif %}" href="{{ r.fy }}.html"{% if r.on %} aria-current="page"{% endif %}>{{ r.label }}</a>{% endfor %}</div>
+<script>(function(){var c=document.querySelector(".ychip.on"),l=document.querySelector(".ylist");if(c&&l)l.scrollLeft=c.offsetLeft-l.offsetLeft-l.clientWidth/2+c.clientWidth/2;})();</script>
+{% if Y.next %}<a class="ystep" href="{{ Y.next }}.html" aria-label="Later year">›</a>{% endif %}
+</div></nav>
+{% endblock %}
+{% block main %}
+<div class="sgrid">
+<section class="block">
+<h2 class="sect">The year's ledger</h2>
+<div class="water" role="img" aria-label="{% for w in Y.water %}{{ w.label }} {{ w.value }}; {% endfor %}">
+{% for w in Y.water %}<div class="wrow{% if w.total %} wtot{% endif %}"><span>{{ w.label }}</span><div class="wtrack"><i class="wz" style="left:{{ Y.zero }}%"></i><i class="bar {{ w.cls }}" style="left:{{ w.left }}%;width:{{ w.w }}%"></i></div><b class="{{ w.tone }}-text">{{ w.value }}</b></div>
+{% endfor %}</div>
+<p class="{{ Y.reserve_tone }}-text"><b>{{ Y.reserve }}</b></p>
+{% if Y.yoy %}<div class="yoy">{% for x in Y.yoy %}<div><span class="quiet">{{ x.label }}</span><b class="{{ x.tone }}-text">{{ x.value }}</b></div>{% endfor %}</div>{% endif %}
+<p class="note">Millions of dollars of each year. Source: Fiscal Office, {{ Y.source }}. Versions printed for this year: {{ Y.versions|join(", ") }}.</p>
+</section>
+<section class="block">
+<h2 class="sect">How we got here</h2>
+<p><b>From {{ Y["from"] }} to {{ Y.to }}: yearly balance {{ Y.net }} per resident.</b> What changed net revenues minus appropriations, per resident, after inflation.{% if Y.fy == "FY2026-27" %} Starting from FY2018-19, the last year before the pandemic; open any year to compare it with now.{% endif %}</p>
+<div class="dbars">
+{% for b in Y.bridge %}<div class="drow2{% if b.total %} dtotal{% endif %}"><span>{{ b.label }}</span><div class="dneg">{% if b.side == 'neg' %}<i class="bar {{ 'ink' if b.total else b.tone }}" style="width:{{ b.w }}%"></i>{% endif %}</div><div class="dpos">{% if b.side == 'pos' %}<i class="bar {{ 'ink' if b.total else b.tone }}" style="width:{{ b.w }}%"></i>{% endif %}</div><b class="{{ b.tone }}-text">{{ b.value }}</b></div>
+{% endfor %}</div>
+<p><b>Spending, counted two ways:</b> appropriations changed {{ Y.app }} per resident; appropriations plus transfers out changed {{ Y.both }}. <b>Without one-time money</b> the yearly balance changed {{ Y.no_one }}.</p>
+<p class="note">FY2025-26 dollars per resident (BEA state and local government prices; Census population). Rust lowered the yearly balance; slate raised it. FY2026-27 and later use the latest Fiscal Office status; their prices and population are projected.</p>
+</section>
+</div>
+<section class="block">
+<h2 class="sect">Every line, as last printed</h2>
+{{ lines(Y.lines, [Y.fy]) }}
+</section>
+{% endblock %}

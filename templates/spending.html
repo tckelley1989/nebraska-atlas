@@ -7,6 +7,15 @@
 </div></section>
 {% endblock %}
 {% block main %}
+{% if DL %}<section class="block" id="largest">
+<h2 class="sect">The largest General Fund agencies</h2>
+<div class="dlist">
+<div class="dhead"><span>Department</span><span class="sm-hide">General Fund, FY2008-09 to FY2026-27</span><span class="num">FY2026-27</span><span class="num">Since FY2008-09</span></div>
+{% for r in DL %}<a class="drow" href="{{ root }}spending/dept-{{ r.id }}.html"><span><b>{{ r.name }}</b>{% if r.note %}<span class="quiet"> · {{ r.note }}</span>{% endif %}</span>
+<svg class="sm-hide" viewBox="0 0 200 40" aria-hidden="true"><path d="{{ r.spark }}"/></svg><span class="num"><b>{{ r.v1 }}</b></span><span class="num"><b class="{{ r.tone }}-text">{{ r.chg }}</b><span class="quiet"> {{ r.real }} after inflation</span></span></a>
+{% endfor %}</div>
+<p class="note">General Fund appropriations by agency, Fiscal Office budget reports. FY2008-09 is the first year after the health and human services agencies were combined. After inflation uses BEA state and local government prices. Open an agency for what its money goes to and what each session changed.</p>
+</section>{% endif %}
 <section class="block">
 <h2 class="sect">By area</h2>
 <div class="scroll"><table class="data">

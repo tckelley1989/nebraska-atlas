@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_lines.html" import lines %}
+{% from "_story.html" import gap %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Next budget · FY2027-28 and FY2028-29</p>
+<h1 class="wide">The next budget: the current forecasts</h1>
+<p class="herolead">No budget has been proposed or passed for these years. The Fiscal Office starts from this year's appropriations, adds its estimate of usual growth and the cost requests it lists, and sets them against the Forecasting Board's revenue forecast.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="tiles ltiles" aria-label="Key figures">
+<article class="tile"><h3>Short of the reserve, June 30, 2029</h3><p class="big down">{{ N.short }}</p><p class="meta"><span>Fiscal Office estimate, {{ N.as_of }}</span></p></article>
+{% for f in N.fys %}<article class="tile"><h3>Ending balance, {{ f }}</h3><p class="big down">{{ N.ends[loop.index0] }}</p><p class="meta"><span>Ongoing revenues against appropriations: {{ N.ongoing[loop.index0] }}</span></p></article>
+{% endfor %}</section>
+<section class="block">
+<h2 class="sect">The revenue forecast, and how it has moved</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Net receipts, including revenue bills</th>{% for v in N.vint %}<th class="num">{{ v }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in N.forecast %}<tr><td>{{ r.fy }}</td>{% for c in r.cells %}<td class="num{% if loop.last %} bold{% endif %}">{{ c }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+<p class="note">Forecast revenue growth after rate and base changes, latest status: {% for f, g in N.growth %}{{ g }}% for {{ f }}{% if not loop.last %}, {% endif %}{% endfor %}. Each column is the Fiscal Office's version of that date.</p>
+</section>
+<section class="block">
+<h2 class="sect">Every line of the estimate</h2>
+{{ lines(N.lines, N.fys) }}
+<p class="note">Millions of dollars. Lines marked "estimate" are cost requests the Fiscal Office lists; "Mainline Budget and A bills (Est 2027)" is its estimate of usual budget growth, not an enacted amount. General Fund Financial Status, {{ N.as_of }}.</p>
+</section>
+{% if P %}{{ gap(P, root) }}{% endif %}
+<p><a href="{{ root }}moved.html"><b>How each budget's estimate has moved since 1997</b></a> · <a href="{{ root }}session.html">The Legislature and key dates</a></p>
+{% endblock %}

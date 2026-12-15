@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_story.html" import how, moved %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · How we got here</p>
+<h1 class="wide">How we got here</h1>
+<p class="herolead">What changed the General Fund's yearly balance since the years before the gap, and how every two-year budget since 1997 moved from the Fiscal Office's first estimate to its last.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+{{ how(P, root) }}
+{{ moved(P, root) }}
+{% endblock %}

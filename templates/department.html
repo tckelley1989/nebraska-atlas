@@ -16,6 +16,30 @@
 <h3 class="label">School finance findings</h3>
 <ol class="flist">{% for x in schools.findings %}<li><a href="{{ root }}findings.html#{{ x.slug }}">{{ x.headline }}</a></li>{% endfor %}</ol>
 </section>{% endif %}
+{% if X %}<section class="block" id="gf-history">
+<div class="shead"><h2 class="sect">General Fund since FY2008-09</h2><p class="quiet">{{ X.first }} to {{ X.last }}, {{ X.since }}</p></div>
+<div class="vbars2" role="img" aria-label="General Fund appropriations by fiscal year, FY2008-09 {{ X.first }} to FY2026-27 {{ X.last }}">
+{% for b in X.bars %}<div class="vc" title="{{ b.fy }}: {{ b.v }}"><div class="vt"><i class="bar {{ 'down' if b.cur else 'state' }}" style="height:{{ b.h }}%"></i></div><span>{{ b.short }}</span></div>{% endfor %}
+</div>
+<p class="note">Millions of dollars of each year, Fiscal Office budget reports; FY2026-27 as adjusted in the 2026 session.</p>
+</section>
+{% if X.areas %}<section class="block" id="areas">
+<h2 class="sect">What the money goes to</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Area</th><th class="num">FY2008-09</th><th class="num">FY2017-18</th><th class="num">FY2026-27</th><th class="num">Change</th><th class="sm-hide"></th></tr></thead>
+<tbody>{% for r in X.areas %}<tr><td>{{ r.label }}</td><td class="num">{{ r.a }}</td><td class="num">{{ r.b }}</td><td class="num"><b>{{ r.c }}</b></td><td class="num {{ r.tone }}-text"><b>{{ r.d }}</b></td><td class="sm-hide" style="width:20%"><div class="btrack mini"><div class="bar state" style="width:{{ r.w }}%"></div></div></td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">The Fiscal Office's major areas of General Fund appropriation that belong to this department, as enacted, without deficit appropriations. They cover most but not all of its General Fund.{% if X.note %} {{ X.note }}{% endif %}</p>
+</section>{% elif X.note %}<p class="note">{{ X.note }}</p>{% endif %}
+{% if X.sessions %}<section class="block" id="sessions">
+<h2 class="sect">What each session changed</h2>
+<p class="quiet">Items from the Fiscal Office's list of significant General Fund increases and reductions that name this department or its programs: the change from each budget's base year over its two years. Matched by name, so a few items may belong to a related program.</p>
+{% for S in X.sessions %}<details class="sess"{% if loop.first %} open{% endif %}><summary><b>{{ S.title }}</b><span class="{{ S.tone }}-text">{{ S.sum }}</span></summary>
+<table class="data"><tbody>{% for x in S["items"] %}<tr><td>{{ x.item }}</td><td class="num {{ x.tone }}-text">{{ x.v }}</td></tr>{% endfor %}</tbody></table></details>
+{% endfor %}
+<p class="note">Not yet covered: the 1998, 2000, 2002, 2024 and 2026 sessions and the special sessions, which print these lists in other layouts.</p>
+</section>{% endif %}
+{% endif %}
 {% if D.mix %}<section class="block">
 <h2 class="sect">Where the money comes from</h2>
 <div class="bars" role="img" aria-label="Appropriations by fund, {{ D.fy }}">

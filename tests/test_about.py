@@ -26,8 +26,8 @@ def registry():
 
 
 def test_every_bundle_csv_is_described_and_published():
-    from atlas import about, ledger, story
-    files = {**about.FILES, **ledger.downloads(), **story.downloads()}  # state budget files: ledger.py and story.py
+    from atlas import about, ledger, story, overview
+    files = {**about.FILES, **ledger.downloads(), **story.downloads(), **overview.downloads()}  # state budget files: ledger.py and story.py
     assert set(files) == {p.name for p in BUNDLE.glob("*.csv")}
     html = (SITE / "about.html").read_text(encoding="utf-8")
     for name in files:

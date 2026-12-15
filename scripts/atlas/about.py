@@ -113,7 +113,8 @@ def downloads(out_dir):
     dest.mkdir(exist_ok=True)
     items = []
     from .ledger import downloads as state_files
-    for name, desc in {**FILES, **state_files()}.items():
+    from .story import downloads as story_files
+    for name, desc in {**FILES, **state_files(), **story_files()}.items():
         src = BUNDLE / name
         shutil.copy(src, dest / name)
         with open(src, newline="", encoding="utf-8") as fh:

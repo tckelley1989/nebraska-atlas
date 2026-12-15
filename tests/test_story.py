@@ -47,7 +47,10 @@ def test_signed_changes_carry_a_sign():
 
 def test_front_page_shows_the_story(P):
     subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")], check=True, capture_output=True)
-    html = (SITE / "index.html").read_text(encoding="utf-8")
-    for anchor in ("how-we-got-here", "how-budgets-moved", "ongoing", "size", "property-tax-relief"):
-        assert f'id="{anchor}"' in html, anchor
-    assert html.count('class="ebud"') == len(P["moved"]["budgets"])
+    pages = {"moved.html": ("how-we-got-here", "how-budgets-moved"), "next.html": ("ongoing", "size"),
+             "property-tax.html": ("property-tax-relief",)}
+    for page, anchors in pages.items():
+        html = (SITE / page).read_text(encoding="utf-8")
+        for anchor in anchors:
+            assert f'id="{anchor}"' in html, (page, anchor)
+    assert (SITE / "moved.html").read_text(encoding="utf-8").count('class="ebud"') == len(P["moved"]["budgets"])

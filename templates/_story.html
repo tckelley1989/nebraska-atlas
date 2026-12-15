@@ -1,4 +1,4 @@
-{% macro story(P) %}
+{% macro how(P, root) %}
 {% set H = P.how %}{% set F = H.facts %}
 <section class="block" id="how-we-got-here">
 <div class="shead"><h2 class="sect">How did we get here</h2><p class="quiet">{{ H.target }} against two starting years</p></div>
@@ -28,6 +28,9 @@
 <p class="note">Both ways of counting spending are shown because both are in use. One-time adjustments are Cash Reserve transfers, transfers in and revenue bills recorded outside receipts ({{ F.one_time_now }} in {{ H.target }}). {{ H.target }} is the enacted budget{% if H.projected %}, and its price and population figures are projected{% endif %}. Fiscal Office budget reports; BEA state and local government price index; Census population estimates. <a href="{{ root }}about.html#downloads">Data</a></p>
 </section>
 
+{% endmacro %}
+
+{% macro moved(P, root) %}
 {% set M = P.moved %}
 <section class="block" id="how-budgets-moved">
 <div class="shead"><h2 class="sect">How each budget moved</h2><p class="quiet">every two-year budget since 1997-99</p></div>
@@ -55,6 +58,9 @@
 <p class="note">Each column is the change in that part of the Fiscal Office's table between two versions, signed by its effect on the balance. Revenue combines receipts, transfers out and other revenue lines, because the split between receipts and transfers out changed in the 2025 report. "In receipts" means that report folded the session's bills into its receipts line, so law and forecast cannot be separated there. Spending includes the Fiscal Office's placeholder for growth in the next budget; spending below that placeholder is not a cut from the year before. Columns may not add exactly because of rounding.</p>
 </section>
 
+{% endmacro %}
+
+{% macro gap(P, root) %}
 <div class="sgrid">
 <section class="block" id="ongoing">
 <h2 class="sect">One-time or every year</h2>
@@ -80,6 +86,9 @@
 </section>
 </div>
 
+{% endmacro %}
+
+{% macro ptax(P, root) %}
 {% set T = P.ptax %}
 <section class="block" id="property-tax-relief">
 <div class="shead"><h2 class="sect">Property tax relief, counted both ways</h2><p class="quiet">tax years 2009 to {{ T.now_y }}</p></div>

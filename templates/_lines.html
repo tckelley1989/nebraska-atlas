@@ -1,0 +1,9 @@
+{% macro lines(secs, fys) %}
+<div class="scroll"><table class="data lines">
+{% for s in secs %}<tbody>
+<tr class="lsec"><th>{{ s.name }}</th>{% for f in fys %}<th class="num">{{ f }}</th>{% endfor %}</tr>
+{% for r in s.rows %}<tr><td>{{ r.label }}{% if r.pending %} <span class="est">estimate</span>{% endif %}</td>{% for c in r.cells %}<td class="num">{{ c }}</td>{% endfor %}</tr>
+{% endfor %}<tr class="bold total"><td>{{ s.total }}</td>{% for c in s.totals %}<td class="num">{{ c }}</td>{% endfor %}</tr>
+</tbody>{% endfor %}
+</table></div>
+{% endmacro %}

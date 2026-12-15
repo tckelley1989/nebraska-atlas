@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,8 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 0H30V15Z" fill="#4b6777"/><path d="M15 0L15 15H30Z" fill="#f3eee6"/>'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
-NAV = [("The Ledger", "index.html", "ledger"), ("Departments", "spending.html", "spending"),
+NAV = [("The Ledger", "index.html", "ledger"), ("This budget", "budget.html", "budget"), ("Next budget", "next.html", "next"),
+       ("Every year", "years/FY2026-27.html", "years"), ("Departments", "spending.html", "spending"),
        ("The Legislature", "session.html", "session")]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html")]
 
@@ -34,13 +35,14 @@ def main():
     a = Atlas()
     if OUT.exists():
         shutil.rmtree(OUT)
-    for d in ("assets", "system", "county", "schools", "counties", "dive/system", "dive/county", "spending"):
+    for d in ("assets", "system", "county", "schools", "counties", "dive/system", "dive/county", "spending", "years"):
         (OUT / d).mkdir(parents=True)
     shutil.copy(ROOT / "design" / "tokens.css", OUT / "assets" / "tokens.css")
     shutil.copy(ROOT / "templates" / "site.css", OUT / "assets" / "site.css")
     shutil.copy(ROOT / "templates" / "search.js", OUT / "assets" / "search.js")
     shutil.copy(ROOT / "templates" / "dive.js", OUT / "assets" / "dive.js")
     shutil.copy(ROOT / "templates" / "measure.js", OUT / "assets" / "measure.js")
+    shutil.copy(ROOT / "templates" / "ledger-chart.js", OUT / "assets" / "ledger-chart.js")
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -75,11 +77,41 @@ def main():
         econ = [x for x in fl if x["topic"] == "economy"]
         schools_ctx = {"findings": [x for x in fl if x["topic"] == "schools" and not x["synthesis"]]}
         econ_tiles = [t for t, r in zip(state_tiles, a.key_eight("county")) if r["key"] != "sch_aid_ps"]   # school aid lives under Education
-        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), P=story.Story(led).page() if story.available() else None, state_tiles=econ_tiles,
-              econ_findings=econ, county_measures=a.key_eight("county"))
-        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending())
+        P = story.Story(led).page() if story.available() else None
+        O = overview.Overview(led) if overview.available() else None
+        if O:
+            tiles = [
+                dict(href="moved.html", title="How we got here", fig=P["moved"]["median"] if P else "", cls="rust",
+                     text="What changed the balance, and how every two-year budget since 1997 moved from first estimate to last."),
+                dict(href="years/FY2026-27.html", title="Every year since 1997", fig=f"{len(O.years)} years", cls="rust",
+                     text="Each fiscal year's ledger, line by line, and what changed between it and today."),
+                dict(href="budget.html", title="This budget, line by line", fig=O.budget_page()["compare"][3]["now"], cls="ink",
+                     text="FY2026-27 appropriations, every line of the latest status, and receipts so far."),
+                dict(href="next.html", title="The next budget", fig=O.next_page()["short"], cls="ink",
+                     text="The FY2027-29 forecasts, line by line, and how big the gap is."),
+                dict(href="spending.html", title="Where the money goes", fig=f"{len(overview.DEPTS)} agencies", cls="slate",
+                     text="Each department: what it spends on, its programs and what each session changed."),
+                dict(href="property-tax.html", title="Property tax relief", fig=P["ptax"]["now_share"] if P else "", cls="tan",
+                     text="State credits against local property taxes levied, read as spending and as a tax cut."),
+                dict(href="spending/dept-013.html", title="Education and state aid to schools", fig="244 systems", cls="teal",
+                     text="TEEOSA, special education and each school system's page."),
+                dict(href="session.html", title="The Legislature", fig="Jan. 6, 2027", cls="ink",
+                     text="Bills, their General Fund effect, and the key dates of the 2027 session."),
+                dict(href="counties.html", title="The economy that pays for it", fig="93 counties", cls="slate",
+                     text="Population, jobs, wages, income and property taxes for every county.")]
+            write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=O.front(), tiles=tiles)
+            write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=O.budget_page())
+            write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P)
+            for y_ in O.years:
+                write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))
+            if P:
+                write("moved.html", "moved.html", title="How we got here", section="ledger", P=P)
+                write("property-tax.html", "ptax.html", title="Property tax relief, counted both ways", section="ledger", P=P)
+        else:
+            write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=None, tiles=[])
+        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None)
         if session.available():
-            write("session.html", "session.html", title="The Legislature", section="session", P=session.page(),
+            write("session.html", "session.html", title="The Legislature", section="session", P=session.page(), W=overview.WATCH,
                   description="Every bill in the Nebraska Legislature's latest session: where it stands, who introduced it "
                               "and its General Fund effect from the fiscal note.")
         for a_ in led.areas()[0]:
@@ -87,6 +119,7 @@ def main():
                   schools=schools_ctx if a_["slug"] == "education" else None)
         for d_ in led.departments():
             write(f"spending/dept-{d_['id']}.html", "department.html", title=d_["name"], section="spending", D=led.department_page(d_["id"]),
+                  X=O.dept_extra(d_["id"]) if O else None,
                   schools=schools_ctx if d_["id"] == "013" else None)
     else:
         write("index.html", "findings.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,

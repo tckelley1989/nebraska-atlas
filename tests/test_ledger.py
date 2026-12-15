@@ -78,8 +78,8 @@ def test_every_spending_link_resolves(led):
 def test_nav_and_footer():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav[^>]*>(.*?)</nav>", t, re.S).group(1)
-    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "Departments", "The Legislature"]
-    assert 'aria-current="page"' in nav.split("Departments")[0]
+    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "This budget", "Next budget", "Every year", "Departments", "The Legislature"]
+    assert 'aria-current="page"' in nav.split("This budget")[0]
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
     assert "An independent project by Tyler Kelley. Not an official source." in foot
     assert 'href="how.html"' in foot and 'href="about.html"' in foot and 'href="findings.html"' in foot
@@ -89,7 +89,7 @@ def test_structure_statewide_then_departments():
     """The Ledger leads to Departments, Education holds the school systems, counties sit under the statewide view,
     and every page below the top highlights its parent in the nav."""
     t = (SITE / "index.html").read_text(encoding="utf-8")
-    assert 'href="counties.html"' in t and 'href="spending/dept-013.html"' in t and 'id="population"' in t
+    assert 'href="counties.html"' in t and 'href="spending/dept-013.html"' in t and 'href="budget.html"' in t
     edu = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
     assert 'href="../schools.html"' in edu and edu.count('href="../findings.html#') >= 8
     nav = lambda p: re.search(r"<nav[^>]*>(.*?)</nav>", (SITE / p).read_text(encoding="utf-8"), re.S).group(1)

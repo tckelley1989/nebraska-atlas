@@ -7,6 +7,10 @@
 </div></section>
 {% endblock %}
 {% block main %}
+{% if W %}{% from "_story.html" import watch %}<section class="block" id="dates">
+<h2 class="sect">Key dates for the 2027 session</h2>
+{{ watch(W) }}
+</section>{% endif %}
 <section class="block" id="stand">
 <div class="shead"><h2 class="sect">Where the bills stand</h2><p class="quiet">{{ "{:,}".format(P.total) }} bills, {{ P.days }} legislative days</p></div>
 <div class="bars" role="img" aria-label="Bills by stage, {{ P.name }}">

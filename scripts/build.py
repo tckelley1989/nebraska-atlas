@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,8 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 0H30V15Z" fill="#4b6777"/><path d="M15 0L15 15H30Z" fill="#f3eee6"/>'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
-NAV = [("The Ledger", "index.html", "ledger"), ("Departments", "spending.html", "spending")]  # Legislature joins on January 6
+NAV = [("The Ledger", "index.html", "ledger"), ("Departments", "spending.html", "spending"),
+       ("The Legislature", "session.html", "session")]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html")]
 
 
@@ -77,6 +78,10 @@ def main():
         write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), state_tiles=econ_tiles,
               econ_findings=econ, county_measures=a.key_eight("county"))
         write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending())
+        if session.available():
+            write("session.html", "session.html", title="The Legislature", section="session", P=session.page(),
+                  description="Every bill in the Nebraska Legislature's latest session: where it stands, who introduced it "
+                              "and its General Fund effect from the fiscal note.")
         for a_ in led.areas()[0]:
             write(f"spending/{a_['slug']}.html", "area.html", title=a_["name"], section="spending", A=led.area_page(a_["name"]),
                   schools=schools_ctx if a_["slug"] == "education" else None)

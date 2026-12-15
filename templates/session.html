@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · The Legislature · {{ P.name }}</p>
+<h1 class="wide">The Legislature</h1>
+<p class="herolead">{{ P.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block" id="stand">
+<div class="shead"><h2 class="sect">Where the bills stand</h2><p class="quiet">{{ "{:,}".format(P.total) }} bills, {{ P.days }} legislative days</p></div>
+<div class="bars" role="img" aria-label="Bills by stage, {{ P.name }}">
+{% for g in P.groups %}<div class="brow"><span class="bl">{{ g.name }}</span><div class="btrack"><div class="bar ink" style="width:{{ g.w }}%"></div></div><b>{{ "{:,}".format(g.n) }}</b></div>
+{% endfor %}</div>
+<p class="note">Each bill's stage is its furthest step in the Legislature's own history of the bill. A bill the Legislature does not pass by the end of a two-year Legislature is indefinitely postponed.</p>
+</section>
+
+{% if P.largest %}<section class="block" id="effects">
+<h2 class="sect">New laws with the largest General Fund effect</h2>
+<div class="scroll"><table class="data bills">
+<thead><tr><th>Bill</th><th>What it does</th><th class="sm-hide">Introduced by</th><th class="num">General Fund, {{ P.fy }}</th><th class="sm-hide">Fiscal note</th></tr></thead>
+<tbody>
+{% for b in P.largest %}<tr><td><a href="{{ b.url }}">{{ b.bill }}</a></td><td title="{{ b.full }}">{{ b.title }}</td><td class="sm-hide">{{ b.introducer }}</td><td class="num nowrap {{ b.tone }}-text">{{ b.effect }}</td><td class="sm-hide">{{ b.note }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">General Fund revenue less General Fund spending in {{ P.fy }}, the first fiscal year after the session, from each bill's latest fiscal note by the Legislative Fiscal Analyst: a plus helps the General Fund balance, a minus costs it. Of the session's {{ P.enacted }} new laws, {{ P.zero }} have a note showing no General Fund effect that year, {{ P.words }} have a note that describes the amount in words (SEE BELOW) rather than in the table, and {{ P.no_note }} have no note.</p>
+<p class="note">These amounts are not added up. A note prices a bill as drafted when the note was written, which can come before its last amendments, and the budget bills' notes do not net the way other bills' do. The <a href="{{ root }}index.html">state's ledger</a> carries the Fiscal Office's own total for the session's bills.</p>
+</section>{% endif %}
+
+<section class="block" id="latest">
+<div class="shead"><h2 class="sect">Latest actions</h2><p class="quiet">{{ P.latest_date }}</p></div>
+<ul class="actions">
+{% for a in P.latest %}<li><a href="{{ a.url }}"><b>{{ a.bill }}</b></a> {{ a.what }}</li>
+{% endfor %}</ul>
+{% if P.latest_more or P.postponed %}<p class="note">{% if P.latest_more %}And {{ P.latest_more }} more that day. {% endif %}{% if P.postponed %}{{ "{:,}".format(P.postponed) }} bills were indefinitely postponed at the session's close.{% endif %}</p>{% endif %}
+</section>
+
+<section class="block" id="find">
+<h2 class="sect">Find a bill</h2>
+<label class="quiet" for="billq">Bill number, words from its title, or a senator</label>
+<input id="billq" class="billq" type="search" placeholder="LB1071, property tax, Clements" autocomplete="off">
+<div class="scroll"><table class="data bills" id="billt">
+<thead><tr><th>Bill</th><th>What it does</th><th class="sm-hide">Introduced by</th><th>Stage</th><th class="num">General Fund, {{ P.fy }}</th></tr></thead>
+<tbody></tbody></table></div>
+<p class="note" id="billn"></p>
+<p class="note">From the Legislature's bill pages and fiscal notes. Every bill is in <a href="{{ root }}data/bills.csv">bills.csv</a>, its history in <a href="{{ root }}data/bill_actions.csv">bill_actions.csv</a> and every fiscal note amount in <a href="{{ root }}data/fiscal_note_values.csv">fiscal_note_values.csv</a>.</p>
+</section>
+<script>
+(function () {
+  var bills = {{ P.finder|safe }};
+  var q = document.getElementById("billq"), body = document.querySelector("#billt tbody"), n = document.getElementById("billn");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function show() {
+    var t = q.value.trim().toLowerCase().replace(/\s+/g, " ");
+    var hits = !t ? bills.filter(function (b) { return b.s === "Became law"; }) : bills.filter(function (b) {
+      return (b.b + " " + b.t + " " + b.i).toLowerCase().indexOf(t) >= 0 || b.b.toLowerCase() === t.replace(/\s/g, "");
+    });
+    var cap = t ? 60 : 20;
+    body.innerHTML = hits.slice(0, cap).map(function (b) {
+      return "<tr><td><a href=\"" + esc(b.u) + "\">" + esc(b.b) + "</a></td><td>" + esc(b.t) + "</td><td class=\"sm-hide\">" + esc(b.i) +
+        "</td><td class=\"nowrap\">" + esc(b.s) + "</td><td class=\"num nowrap\">" + esc(b.e) + "</td></tr>";
+    }).join("");
+    function c(x) { return x.toLocaleString("en-US"); }
+    n.textContent = (t ? c(hits.length) + " of " + c(bills.length) + " bills" : c(hits.length) + " new laws; type to search all " + c(bills.length) + " bills") +
+      (hits.length > cap ? ". Showing the first " + cap + "." : ".");
+  }
+  q.addEventListener("input", show);
+  show();
+})();
+</script>
+{% endblock %}

@@ -126,6 +126,9 @@ def test_valuation_naming_rule():
         if p.name in ("bills.csv", "bill_actions.csv"):
             continue  # bill titles and history lines are the Legislature's own words, quoted as published
         t = p.read_text(encoding="utf-8", errors="ignore")
+        if p.name == "session.html":  # bill titles there are quoted; the page's own words still count
+            t = re.sub(r"var bills = \[.*?\];", "", t, flags=re.S)
+            t = re.sub(r'<td title="[^"]*">[^<]*</td>', "", t)
         t = re.sub(r'"[a-z0-9_]*valuation[a-z0-9_]*"\s*:', '"k":', t)  # data keys
         t = re.sub(r'(?<=,)valuation(?=,)', "k", t)  # bare CSV fields
         # the glossary entry that defines taxable valuation as assessed value

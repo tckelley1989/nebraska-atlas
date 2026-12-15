@@ -319,3 +319,10 @@ table.data tr.total td{border-top:3px double var(--ink)}
 #economy .finding{margin-top:26px}
 
 .plain{list-style:none;padding:0;max-width:78ch}.plain li{margin:0 0 12px}
+
+.actions{list-style:none;padding:0;margin:12px 0;columns:2 360px;column-gap:32px;font-size:14px}.actions li{margin:0 0 8px;break-inside:avoid}
+.billq{display:block;width:100%;max-width:520px;margin:6px 0 14px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink)}
+table.bills td:nth-child(2){min-width:260px;max-width:520px}
+@media (max-width:640px){table.bills td:nth-child(2){min-width:200px}}
+.nowrap{white-space:nowrap}
+@media (max-width:640px){.sm-hide{display:none}table.bills td:nth-child(2){min-width:0}table.bills th.num{white-space:normal}table.bills th,table.bills td{padding:8px 5px}}

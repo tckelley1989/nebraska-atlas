@@ -2,6 +2,7 @@
 {% from "_finding.html" import finding %}
 {% from "_tiles.html" import tile_grid %}
 {% from "_ledger.html" import ltiles, hbars %}
+{% from "_story.html" import story, watch %}
 {% block hero %}
 <section class="hero"><div class="wrap">
 <p class="crumb">{{ L.kicker }}</p>
@@ -45,6 +46,8 @@
 <p><a href="{{ root }}spending.html">Every area and department, with its programs, its funds and its history</a></p>
 </section>
 
+{% if P %}{{ story(P) }}{% endif %}
+
 <section class="block" id="history">
 <h2 class="sect">Ten years of the General Fund</h2>
 {{ hbars(L.history, "General Fund appropriations by fiscal year") }}
@@ -55,6 +58,8 @@
 <div class="shead"><h2 class="sect">In the Legislature</h2><p class="quiet">from the 2027 session</p></div>
 <div class="lcard"><p><b>Budget and tax bills, with each fiscal note's General Fund figure.</b></p>
 <p class="quiet">[This box fills once the 2027 session opens on January 6.]</p></div>
+{% if P %}<h3 class="sh3" style="margin-top:20px">What to watch</h3>
+{{ watch(P.watch) }}{% endif %}
 </section>
 
 <section class="block" id="economy">

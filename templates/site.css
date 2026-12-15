@@ -326,3 +326,49 @@ table.bills td:nth-child(2){min-width:260px;max-width:520px}
 @media (max-width:640px){table.bills td:nth-child(2){min-width:200px}}
 .nowrap{white-space:nowrap}
 @media (max-width:640px){.sm-hide{display:none}table.bills td:nth-child(2){min-width:0}table.bills th.num{white-space:normal}table.bills th,table.bills td{padding:8px 5px}}
+/* How did we get here (scripts/atlas/story.py, templates/_story.html) */
+.slead{font-size:16px;max-width:860px;line-height:1.5}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.sgrid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:16px}
+.sgrid3>div{border-top:4px solid var(--rule);padding-top:8px;font-size:15px;line-height:1.5}
+.sh3{margin:0 0 8px;font-size:16px;font-weight:800}
+.dbars{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px}
+.drow2{display:grid;grid-template-columns:minmax(110px,170px) 1fr 1fr 70px;align-items:center;min-height:30px;font-size:14px}
+.drow2 .dneg{display:flex;justify-content:flex-end;border-right:2px solid var(--ink);height:22px}
+.drow2 .dpos{display:flex;height:22px}
+.drow2 .bar{display:block;height:22px}
+.drow2 b{text-align:right;font-variant-numeric:tabular-nums}
+.drow2.dtotal{border-top:1px solid var(--rule);padding-top:6px;font-weight:700}
+.estrip,.erow{display:grid;grid-template-columns:70px minmax(0,1fr) 170px;gap:10px;align-items:center}
+.eaxis{position:relative;height:16px;font-size:12px;color:var(--sub)}.eaxis span{position:absolute}.eaxis .ez{transform:translateX(-50%)}
+details.ebud{border-top:1px solid var(--rule)}
+details.ebud>summary{cursor:pointer;list-style:none;min-height:36px;padding:4px 0;font-size:14px}
+details.ebud>summary::-webkit-details-marker{display:none}
+details.ebud[open]>summary{font-weight:700}
+.ename{font-weight:700}
+.etrack{position:relative;height:22px;display:block}
+.etrack i{position:absolute;display:block}
+.ezero{top:0;bottom:0;width:1px;background:var(--rule)}
+.eline{top:10px;height:2px;background:var(--local)}.eline.up{background:var(--change-6)}.eline.down{background:var(--change-1)}
+.emark{top:6px;width:2px;height:10px;background:var(--local)}
+.edot{top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-sizing:border-box;border:2px solid var(--ink);background:var(--ink)}
+.edot.open{background:var(--card)}
+.etext{font-variant-numeric:tabular-nums}
+.ebody{padding:4px 0 18px}
+.vbars{display:flex;gap:3px;margin:12px 0}
+.vcol{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--sub)}
+.vup{height:80px;display:flex;align-items:flex-end}.vdn{height:100px;display:flex;align-items:flex-start}
+.vaxis{height:2px;width:100%;background:var(--ink)}
+.vcol .bar{display:block;width:8px;border-radius:0}
+.bar.est{opacity:.45;outline:1px dashed var(--sub)}
+.stiles{margin-top:8px}
+.pbars{display:flex;gap:6px;align-items:flex-end;height:200px;margin:14px 0 4px}
+.pcol{flex:1;display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--sub);height:100%}
+.ptrack{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.ptrack>.bar{width:75%;display:flex;align-items:flex-end;border-radius:0}
+.ptrack>.bar>.bar{display:block;width:100%;border-radius:0}
+.watch{list-style:none;padding:0;margin:8px 0 0}
+.watch li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.watch .wwhat{margin:0;font-weight:700}.watch .quiet{margin:2px 0 0}
+@media (max-width:640px){.estrip,.erow{grid-template-columns:56px minmax(0,1fr)}.etext{grid-column:2}.drow2{grid-template-columns:minmax(90px,1fr) 1fr 1fr 60px}.watch li{grid-template-columns:1fr}}
+.ebody table.data td:first-child{min-width:150px}

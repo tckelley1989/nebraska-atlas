@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,7 +75,7 @@ def main():
         econ = [x for x in fl if x["topic"] == "economy"]
         schools_ctx = {"findings": [x for x in fl if x["topic"] == "schools" and not x["synthesis"]]}
         econ_tiles = [t for t, r in zip(state_tiles, a.key_eight("county")) if r["key"] != "sch_aid_ps"]   # school aid lives under Education
-        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), state_tiles=econ_tiles,
+        write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), P=story.Story(led).page() if story.available() else None, state_tiles=econ_tiles,
               econ_findings=econ, county_measures=a.key_eight("county"))
         write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending())
         if session.available():

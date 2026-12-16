@@ -43,6 +43,14 @@
   --tax-corp: #8fa7b6;     /* corporate income tax */
   --tax-misc: #d8d0c3;     /* miscellaneous taxes and fees */
 
+  /* Receiving fund (Transfers page): dark to light; the two property tax funds in the darkest steps */
+  --fund-sptr: #2f2540;    /* School District Property Tax Relief Credit Fund */
+  --fund-ptc: #5a4a73;     /* Property Tax Credit Fund */
+  --fund-ccff: #8f86a8;    /* Community College Future Fund */
+  --fund-eff: #c4a76f;     /* Education Future Fund */
+  --fund-other: #d8d2c7;   /* all other funds */
+  --reserve: #6f8f7a;      /* Cash Reserve balance */
+
   /* Type */
   --font: 'Archivo', system-ui, sans-serif;
   --wide: 125%;            /* headlines and names, weight 800 */

@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +26,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
 NAV = [("The Ledger", "index.html", "ledger"), ("This budget", "budget.html", "budget"), ("Next budget", "next.html", "next"),
-       ("Every year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"),
+       ("Every year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"), ("Transfers", "transfers.html", "transfers"),
        ("Departments", "spending.html", "spending"),
        ("The Legislature", "session.html", "session")]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html")]
@@ -92,6 +92,8 @@ def main():
                      text="The FY2027-29 forecasts, line by line, and how big the gap is."),
                 dict(href="revenue.html", title="Where the money comes from", fig=revenue.Revenue(O).page()["cards"][1]["v"] + " income tax" if revenue.available() else "", cls="slate",
                      text="Receipts by tax since 1997, growth from the economy and from law changes, and every session's revenue bills."),
+                dict(href="transfers.html", title="Sent to other funds", fig=overview.m1(O.year("FY2026-27")["transfers"]), cls="ink",
+                     text="Cash the law moves out of the General Fund for property tax credits and aid, and the Cash Reserve."),
                 dict(href="spending.html", title="Where the money goes", fig=f"{len(overview.DEPTS)} agencies", cls="slate",
                      text="Each department: what it spends on, its programs and what each session changed."),
                 dict(href="property-tax.html", title="Property tax relief", fig=P["ptax"]["now_share"] if P else "", cls="tan",
@@ -106,6 +108,8 @@ def main():
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=O.budget_page())
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page())
+            if transfers.available():
+                write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page())
             write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P)
             for y_ in O.years:
                 write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))
@@ -114,6 +118,7 @@ def main():
                 write("property-tax.html", "ptax.html", title="Property tax relief, counted both ways", section="ledger", P=P)
         else:
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=None, tiles=[])
+        TR = transfers.Transfers(O) if O and transfers.available() else None
         write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None)
         if session.available():
             write("session.html", "session.html", title="The Legislature", section="session", P=session.page(), W=overview.WATCH,
@@ -125,6 +130,7 @@ def main():
         for d_ in led.departments():
             write(f"spending/dept-{d_['id']}.html", "department.html", title=d_["name"], section="spending", D=led.department_page(d_["id"]),
                   X=O.dept_extra(d_["id"]) if O else None,
+                  XF=transfers.dept_xfer(TR, d_["id"], O._agency(d_["id"], "Gen").get("FY2026-27", 0.0)) if O and TR else None,
                   schools=schools_ctx if d_["id"] == "013" else None)
     else:
         write("index.html", "findings.html", title="Findings", section="findings", f=f, findings=fl, synthesis=synth,

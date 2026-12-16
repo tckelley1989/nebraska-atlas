@@ -80,14 +80,18 @@ def levers(O):
     funds = [{"key": "f_" + str(i), "name": name, "who": who, "by": [round(tr.get(f, {}).get(y, 0.0), 1) for y in YEARS]}
              for i, (f, name, who) in enumerate(FUNDS)]
 
+    # the Cash Reserve as the latest status sheet projects it (newer than the budget report's Table 5)
     cr = {r["fiscal_year"]: r for r in _read("ledger_cash_reserve.csv")}
-    reserve = round(float(cr[YEARS[1]]["end"]) / 1e6, 1)
+    sheet_cr = O.led.line("6", YEARS[1], "cash_reserve")
+    reserve = round((sheet_cr if sheet_cr is not None else float(cr[YEARS[1]]["end"])) / 1e6, 1)
+    reserve_src = (f"Fiscal Office status sheet, {O.led.as_of_text()}, Cash Reserve section" if sheet_cr is not None
+                   else cr[YEARS[1]]["source"])
 
     return {"base": base, "years": YEARS, "cur": CUR, "requests": requests, "taxes": taxes, "depts": depts,
             "funds": funds, "reserve": reserve,
             "sources": {"sheet": f"Fiscal Office status sheet, {O.led.as_of_text()}", "taxes": rev[YEARS[0]]["source"].split(" http")[0],
                         "depts": "Fiscal Office agency appropriations, FY2026-27, as enacted",
-                        "funds": "Fiscal Office 2026 budget report, Table 13", "reserve": cr[YEARS[1]]["source"]}}
+                        "funds": "Fiscal Office 2026 budget report, Table 13", "reserve": reserve_src}}
 
 
 def page(O):

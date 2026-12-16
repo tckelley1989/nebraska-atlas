@@ -48,7 +48,7 @@
 
 <section class="block" id="cash-reserve">
 <h2 class="sect">The Cash Reserve</h2>
-<p class="lead">The rainy-day fund. Money moved in is saved. Money drawn out is one-time: some goes back to the General Fund, and some is sent straight to other funds for projects{% for d in T.drawn %}{% if loop.first %}, such as {% elif loop.last %} and {% else %}, {% endif %}{{ d.v }} in {{ d.fy }}{% endfor %}. It peaked at {{ T.cr_peak_v }} in {{ T.cr_peak.fiscal_year }} and is estimated at {{ T.cr_now }} at the end of FY2026-27.</p>
+<p class="lead">The rainy-day fund. Money moved in is saved. Money drawn out is one-time: some goes back to the General Fund, and some is sent straight to other funds for projects{% for d in T.drawn %}{% if loop.first %}, such as {% elif loop.last %} and {% else %}, {% endif %}{{ d.v }} in {{ d.fy }}{% endfor %}. It peaked at {{ T.cr_peak_v }} in {{ T.cr_peak.fiscal_year }}. The Fiscal Office's {{ T.as_of }} status sheet projects {{ T.cr_now }} at the end of FY2026-27 and {{ T.cr_later }} at the end of FY2028-29; the chart and table below follow the 2026 budget report, whose figures differ slightly.</p>
 <div class="scroll rscroll"><svg class="rsvg" viewBox="0 0 1200 280" role="img" aria-label="Cash Reserve ending balance each year, and as a share of General Fund spending">
 {% for g in T.reserve.grid %}<line x1="64" x2="1130" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text><text x="1138" y="{{ g.y + 4 }}" class="c-axis">{{ g.pct }}</text>{% endfor %}
 {% for b in T.reserve.bars %}<rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" class="cr-bar{% if b.est %} est{% endif %}"><title>{{ b.tip }}</title></rect>{% endfor %}

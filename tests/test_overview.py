@@ -77,3 +77,17 @@ def test_closed_year_uses_actual_receipts(O):
     y = O.year("FY2025-26")
     assert abs(y["receipts"] - 6741.0) < 0.1 and y["actual_note"]
     assert abs(y["begin"] + y["netrev"] - y["approps"] - y["end"]) < 0.01
+
+
+def test_revenue_page(O):
+    from atlas import revenue
+    if not revenue.available():
+        pytest.skip("no revenue files in the bundle yet")
+    V = revenue.Revenue(O).page()
+    R = revenue.Revenue(O)
+    for r in R.rows:
+        assert abs(r["total"] - sum(r[k] for k, _, _ in revenue.TAXES)) < 0.01, r["fy"]
+    assert [r["fy"] for r in R.rows] == [y["fy"] for y in O.years]
+    assert len(V["sessions"]) >= 25
+    html = (SITE / "revenue.html").read_text(encoding="utf-8")
+    assert html.count('data-rchart=') == 4 and 'id="laws"' in html

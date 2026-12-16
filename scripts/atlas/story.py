@@ -215,6 +215,8 @@ class Story:
         for fy in sorted(latest):
             v = float(latest[fy]["value"]) / 1e6
             vint = latest[fy]["vintage"]
+            if len(vint) == 10:          # the current status sheet: take out requests that are not law yet
+                v += self._pending(fy)
             # an estimate when the version was printed before the year closed (June 30 of its end year)
             end_year, vy = int(fy[2:6]) + 1, int(vint[:4])
             est = end_year > vy if len(vint) == 10 else end_year >= vy  # reports print by summer; the sheet in December
@@ -222,26 +224,32 @@ class Story:
                          "h": round(abs(v) / 10)})
         return rows
 
+    def _pending(self, fy):
+        """Agency requests on the latest sheet that are not law yet (lines 19-20), $M; the site leads with current law."""
+        L = self.led
+        return sum(v for (s, ln, item, y), v in L.status.items() if s == "general_fund" and ln in ("19", "20") and y == fy) / 1e6
+
     # --- how big is the gap -------------------------------------------------------------------
 
     def size(self):
         L = self.led
         y1, y2 = "FY2027-28", "FY2028-29"
-        gap = L.line("25", y2) / 1e6
-        appr = (L.line("21", y1) + L.line("21", y2)) / 1e6
+        p0, p1, p2 = self._pending("FY2026-27"), self._pending(y1), self._pending(y2)
+        gap = L.line("25", y2) / 1e6 + p0 + p1 + p2     # current law: without the pending requests
+        appr = (L.line("21", y1) + L.line("21", y2)) / 1e6 - p1 - p2
         rev = (L.line("14", y1) + L.line("14", y2)) / 1e6
         pop = self.b(TARGET, "population")
         pend = {item: (L.status.get(("general_fund", ln, item, y1), 0) + L.status.get(("general_fund", ln, item, y2), 0)) / 1e6
                 for (s, ln, item, y) in L.status if s == "general_fund" and ln in ("19", "20") and y == y2}
-        ongoing = (L.line("33", y1) + L.line("33", y2)) / 1e6 if L.line("33", y1) is not None else None
+        ongoing = (L.line("33", y1) + L.line("33", y2)) / 1e6 + p1 + p2 if L.line("33", y1) is not None else None
         relief = sum(self.transfers[y].get(f, 0) for y in (y1, y2) for f in RELIEF) / 1e6
         crf = L.line("6", y2, "cash_reserve") / 1e6
-        items = [("The shortfall against the reserve, end of FY2028-29", -gap, True),
+        items = [("The shortfall against the reserve, end of FY2028-29, under current law", -gap, True),
                  ("Transfers to the two property tax credit funds, both years", relief, False)]
         if ongoing is not None:
             items.append(("Ongoing revenues short of appropriations, both years", -ongoing, False))
         items.append(("Cash Reserve Fund balance projected for June 30, 2029", crf, False))
-        items += [(f"{k}, both years", v, False) for k, v in sorted(pend.items(), key=lambda kv: -kv[1])]
+        items += [(f"{k}, both years (a request, not law yet)", v, False) for k, v in sorted(pend.items(), key=lambda kv: -kv[1])]
         mx = max(v for _, v, _ in items)
         return {"gap": level(gap), "share_appr": f"{100 * -gap / appr:.1f}%", "appr": level(appr), "share_rev": f"{100 * -gap / rev:.1f}%",
                 "rev": level(rev), "per_res": f"${round(-gap * 1e6 / pop):,}", "pop_fy": TARGET,

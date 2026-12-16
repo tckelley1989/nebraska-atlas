@@ -510,3 +510,5 @@ ul.srcs{padding-left:18px}ul.srcs li{margin:4px 0}
 .vcol{min-width:0}
 .vcol span{white-space:nowrap;overflow:visible}
 @media (max-width:520px){.vbars{gap:1px}.vcol .bar{width:5px}.vcol span{font-size:8px}}
+.reservenote{font-size:15px;line-height:1.5;max-width:980px;margin:0 0 18px;opacity:.92}
+.lever .ln .caveat{font-size:12px;line-height:1.4;margin-top:4px;padding-left:8px;border-left:2px solid var(--change-1)}

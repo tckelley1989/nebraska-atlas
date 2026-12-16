@@ -84,7 +84,7 @@ def main():
         if O:
             tiles = [
                 dict(href="moved.html", title="How we got here", fig=P["moved"]["median"] if P else "", cls="rust",
-                     text="What changed the balance, and how every two-year budget since 1997 moved from first estimate to last."),
+                     text="What changed the balance. The figure is the typical move in a two-year budget's balance from its first estimate to its last, since 1997."),
                 dict(href="years/FY2026-27.html", title="Every year since 1997", fig=f"{len(O.years)} years", cls="rust",
                      text="Each fiscal year's ledger, line by line, and what changed between it and today."),
                 dict(href="budget.html", title="This budget, line by line", fig=O.budget_page()["compare"][3]["now"], cls="ink",
@@ -95,10 +95,10 @@ def main():
                      text="Receipts by tax since 1997, growth from the economy and from law changes, and every session's revenue bills."),
                 dict(href="transfers.html", title="Sent to other funds", fig=overview.m1(O.year("FY2026-27")["transfers"]), cls="ink",
                      text="Cash the law moves out of the General Fund for property tax credits and aid, and the Cash Reserve."),
-                dict(href="spending.html", title="Where the money goes", fig=f"{len(overview.DEPTS)} agencies", cls="slate",
+                dict(href="spending.html", title="Where the money goes", fig=f"{len(overview.DEPTS)} largest agencies", cls="slate",
                      text="Each department: what it spends on, its programs and what each session changed."),
                 dict(href="property-tax.html", title="Property tax relief", fig=P["ptax"]["now_share"] if P else "", cls="tan",
-                     text="State credits against local property taxes levied, read as spending and as a tax cut."),
+                     text="State credits as a share of all local property taxes levied, read as spending and as a tax cut."),
                 dict(href="spending/dept-013.html", title="Education and state aid to schools", fig="244 systems", cls="teal",
                      text="TEEOSA, special education and each school system's page."),
                 dict(href="session.html", title="The Legislature", fig="Jan. 6, 2027", cls="ink",

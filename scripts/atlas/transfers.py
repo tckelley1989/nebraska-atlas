@@ -148,3 +148,10 @@ def dept_xfer(T, no, approp):
     cls, fund, note = DEPT_FUNDS[no]
     v = T.row(CUR)[cls]
     return {"fy": CUR, "fund": fund, "note": note, "app": m1(approp), "xfer": m1(v), "total": m1(approp + v)}
+
+
+def dept_xfers(T):
+    """Aid that reaches a department by cash transfer, by fiscal year, for Overview.dept_growth."""
+    if T is None:
+        return {}
+    return {no: (fund, {r["fy"]: r[cls] for r in T.rows}) for no, (cls, fund, _) in DEPT_FUNDS.items()}

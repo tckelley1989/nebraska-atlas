@@ -475,3 +475,8 @@ h3.sub{font-size:18px;margin:18px 0 8px}
 .fundcard .fn{font-size:17px}.fundcard .fv{display:flex;gap:18px}.fundcard .fv b{font-size:22px}
 .fundcard dl{display:grid;grid-template-columns:100px 1fr;gap:6px 8px;margin:0;font-size:14px}.fundcard dt{color:var(--sub)}.fundcard dd{margin:0}
 .cr-bar{fill:var(--reserve)}.lg.cr-bar::before{background:var(--reserve)}.cr-line{fill:none;stroke:var(--ink);stroke-width:3}.lg.cr-line::before{background:var(--ink);height:3px}
+/* Department growth */
+table.growth .gcol{min-width:220px}.gbar{position:relative;display:inline-block;vertical-align:middle;width:150px;height:14px;background:var(--rule);margin-right:8px}
+.gbar .gmid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink)}.gbar .gfill{position:absolute;top:2px;bottom:2px}
+.gfill.up{background:var(--change-6)}.gfill.down{background:var(--change-1)}.quiet.sm{font-size:12px}
+table.growth .gcol{white-space:nowrap}

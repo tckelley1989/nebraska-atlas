@@ -106,3 +106,11 @@ def test_transfers_page(O):
     assert 'id="cash-reserve"' in html and html.count("fundcard ") == 4
     ed = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
     assert 'id="two-doors"' in ed and "Education Future Fund" in ed
+
+
+def test_department_growth(O):
+    g = O.dept_growth("FY2018-19")
+    total = sum(float(r["chg"].replace("−", "-").replace("$", "").replace("M", "").replace(",", "")) for r in g["rows"])
+    assert abs(total - float(g["tot"]["chg"].replace("−", "-").replace("$", "").replace("M", "").replace(",", ""))) < 1
+    html = (SITE / "spending.html").read_text(encoding="utf-8")
+    assert 'id="growth"' in html and html.count("data-gtable=") == 2

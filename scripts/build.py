@@ -119,7 +119,8 @@ def main():
         else:
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=None, tiles=[])
         TR = transfers.Transfers(O) if O and transfers.available() else None
-        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None)
+        DG = [O.dept_growth(b, transfers.dept_xfers(TR)) for b in ("FY2018-19", "FY2008-09")] if O else None
+        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None, DG=DG)
         if session.available():
             write("session.html", "session.html", title="The Legislature", section="session", P=session.page(), W=overview.WATCH,
                   description="Every bill in the Nebraska Legislature's latest session: where it stands, who introduced it "

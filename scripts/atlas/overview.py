@@ -364,6 +364,40 @@ class Overview:
                 out[r["fiscal_year"]] = out.get(r["fiscal_year"], 0.0) + float(r["value"]) / 1e6
         return out
 
+    def dept_growth(self, base, xfers=None):
+        """Which departments drove General Fund growth from `base` to the current year, after inflation.
+
+        xfers: {agency_no: (fund name, {fiscal_year: $M})} for aid that arrives by cash transfer instead of
+        appropriation; added to that department's row so the comparison counts total state support."""
+        xfers = xfers or {}
+        rf = {y["fy"]: y["rf"] for y in self.years}
+        tot = self._agency("0", "Gen")
+        rows, a_all, c_all = [], tot.get(base, 0.0), tot.get(CUR, 0.0)
+        for f, by in xfers.values():
+            a_all += by.get(base, 0.0)
+            c_all += by.get(CUR, 0.0)
+        grow = c_all - a_all
+        named_a = named_c = 0.0
+        for no, name, _, _ in DEPTS:
+            gf = self._agency(no, "Gen")
+            fund, by = xfers.get(no, (None, {}))
+            a, c, xa, xc = gf.get(base, 0.0), gf.get(CUR, 0.0), by.get(base, 0.0), by.get(CUR, 0.0)
+            rows.append({"id": no, "name": name, "fund": fund, "app_a": a, "app_c": c, "x_a": xa, "x_c": xc})
+            named_a += a + xa
+            named_c += c + xc
+        rows.append({"id": "", "name": "All other agencies", "fund": None, "app_a": a_all - named_a, "app_c": c_all - named_c, "x_a": 0.0, "x_c": 0.0})
+        out = []
+        for r in rows:
+            A, C = r["app_a"] + r["x_a"], r["app_c"] + r["x_c"]
+            real = C * rf[CUR] / (A * rf[base]) - 1 if A else None
+            out.append({"id": r["id"], "name": r["name"], "a": m1(A), "c": m1(C), "chg": s1(C - A),
+                        "split": (f"Appropriation {m1(r['app_c'])} + cash transfer {m1(r['x_c'])}" if r["fund"] else ""),
+                        "fund": r["fund"] or "", "real": pct(A * rf[base], C * rf[CUR]) if A else "new",
+                        "share": (f"{100 * (C - A) / grow:.0f}%".replace("-", MINUS)) if grow else "", "dv": C - A,
+                        "w": round(min(50, abs(real or 0) * 50), 1), "tone": "up" if (real or 0) >= 0 else "down"})
+        out.sort(key=lambda r: -r["dv"])
+        return {"base": base, "rows": out, "tot": {"a": m1(a_all), "c": m1(c_all), "chg": s1(grow), "real": pct(a_all * rf[base], c_all * rf[CUR])}}
+
     def dept_list(self):
         fys = [y["fy"] for y in self.years if D0 <= y["fy"] <= CUR]
         rf = {y["fy"]: y["rf"] for y in self.years}

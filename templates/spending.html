@@ -16,6 +16,21 @@
 {% endfor %}</div>
 <p class="note">General Fund appropriations by agency, Fiscal Office budget reports. FY2008-09 is the first year after the health and human services agencies were combined. After inflation uses BEA state and local government prices. Open an agency for what its money goes to and what each session changed.</p>
 </section>{% endif %}
+{% if DG %}<section class="block" id="growth">
+<div class="chead"><div><h2 class="sect">Which departments drove the growth</h2>
+<p class="lead">Each department's General Fund support in FY2026-27 against a starting year, after inflation, and its share of all the growth in dollars. Education and Community Colleges include the aid they now get by cash transfer instead of appropriation, so their rows count total state support.</p></div>
+<div class="seg" role="group" aria-label="Starting year">{% for g in DG %}<button type="button" data-gbase="{{ g.base }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">Since {{ g.base }}</button>{% endfor %}</div></div>
+{% for g in DG %}<div class="scroll" data-gtable="{{ g.base }}"{% if not loop.first %} hidden{% endif %}><table class="data growth">
+<thead><tr><th>Department</th><th class="num">{{ g.base }}</th><th class="num">FY2026-27</th><th class="num">Change</th><th class="gcol">After inflation</th><th class="num">Share of all growth</th></tr></thead>
+<tbody>{% for r in g.rows %}<tr><td>{% if r.id %}<a href="{{ root }}spending/dept-{{ r.id }}.html"><b>{{ r.name }}</b></a>{% else %}<b>{{ r.name }}</b>{% endif %}{% if r.fund %}<br><span class="quiet">with the {{ r.fund }}</span>{% endif %}</td>
+<td class="num">{{ r.a }}</td><td class="num"><b>{{ r.c }}</b>{% if r.split %}<br><span class="quiet sm">{{ r.split }}</span>{% endif %}</td><td class="num">{{ r.chg }}</td>
+<td class="gcol"><div class="gbar"><i class="gmid"></i><i class="gfill {{ r.tone }}" style="{{ 'left:50%' if r.tone == 'up' else 'right:50%' }};width:{{ r.w }}%"></i></div><b class="num {{ r.tone }}-text">{{ r.real }}</b></td>
+<td class="num">{{ r.share }}</td></tr>{% endfor %}
+<tr class="bold"><td>All agencies, with the two aid funds</td><td class="num">{{ g.tot.a }}</td><td class="num">{{ g.tot.c }}</td><td class="num">{{ g.tot.chg }}</td><td class="gcol"><b class="num">{{ g.tot.real }}</b></td><td class="num">100%</td></tr>
+</tbody></table></div>{% endfor %}
+<p class="note">General Fund appropriations as enacted without deficits (Fiscal Office budget reports), plus the Education Future Fund and Community College Future Fund transfers (Table 13). Property tax credit transfers are tax relief, not department spending; see <a href="{{ root }}transfers.html">Transfers</a>. After inflation uses BEA state and local government prices. Veterans Affairs' growth is the veterans' homes moving to it from Health and Human Services.</p>
+<script>(function(){var bs=document.querySelectorAll("[data-gbase]");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});document.querySelectorAll("[data-gtable]").forEach(function(t){t.toggleAttribute("hidden",t.getAttribute("data-gtable")!==b.dataset.gbase);});});});})();</script>
+</section>{% endif %}
 <section class="block">
 <h2 class="sect">By area</h2>
 <div class="scroll"><table class="data">

@@ -119,6 +119,18 @@ def vintage_short(v):
     return f"{v[:4]} special" if v.endswith("s") else v
 
 
+# Years whose books have closed after the latest report printed them. Receipts are the Department of Revenue's
+# actual net receipts; the ending balance is the actual cash balance the next status sheet opens with. Transfers
+# and appropriations stay as budgeted until the Fiscal Office prints actuals, so "One-time and other" carries the
+# difference, mostly appropriations that went unspent.
+ACTUALS = {
+    "FY2025-26": {"receipts": 6741.003608,
+                  "source": "Actual net receipts: Department of Revenue, June 2026 release ($6,741.0M). Ending balance: the actual "
+                            "cash balance that opens FY2026-27 on the Dec. 4, 2026 status sheet. Transfers and appropriations are "
+                            "as budgeted until the Fiscal Office prints actuals, so One-time and other includes unspent appropriations."},
+}
+
+
 class Overview:
     def __init__(self, led):
         self.led = led
@@ -168,7 +180,28 @@ class Overview:
             rec["pop"] = int(float(b["population"]))
             rec["status"] = "current" if fy == CUR else "estimate" if fy_start(fy) > fy_start(CUR) else "closed"
             rec["versions"] = vs
+            rec["actual_note"] = ""
+            if fy in ACTUALS and rec["status"] == "closed":
+                nxt_fy = next(f for f in sorted(self.bridge, key=fy_start) if fy_start(f) == fy_start(fy) + 1)
+                cash = [r for r in self.by.get((nxt_fy, self.latest_sheet), []) if r["category"] == "beginning_cash"]
+                if cash:
+                    act = ACTUALS[fy]
+                    end = float(cash[0]["value"]) / 1e6
+                    rec["receipts"] = act["receipts"]
+                    rec["end"] = end
+                    rec["netrev"] = end - rec["begin"] + rec["approps"]
+                    rec["other"] = rec["netrev"] - rec["receipts"] + rec["transfers"]
+                    rec["actual_note"] = act["source"]
+            rec["pending"] = sum(float(r["value"]) for r in self.by.get((fy, self.latest_sheet), [])
+                                 if r["category"] == "pending_requests") / 1e6
             out.append(rec)
+        # the shortfall under current law: the latest sheet without agency requests that are not law yet;
+        # a request in one year also lowers every later year's opening balance
+        run = 0.0
+        for rec in out:
+            run += rec["pending"]
+            rec["variance_law"] = rec["variance"] + run if rec["variance"] is not None and rec["status"] != "closed" else rec["variance"]
+            rec["pending_run"] = run if rec["status"] != "closed" else 0.0
         return out
 
     def year(self, fy):
@@ -191,12 +224,14 @@ class Overview:
     def front(self):
         cur, nxt = self.year(CUR), self.year("FY2028-29")
         return {"heads": [
-            {"k": "This budget · ends June 30, 2027", "v": m1(cur["variance"]), "sub": "against the 3% minimum reserve, FY2026-27",
+            {"k": "This budget · ends June 30, 2027", "v": m1(cur["variance_law"]), "sub": "short of the 3% minimum reserve under current law",
+             "more": (m1(cur["variance"]) + " if pending agency requests of " + m1(cur["pending_run"]) + " are funded") if cur["pending_run"] else "",
              "link": "Full breakdown", "href": "budget.html", "dark": False},
-            {"k": "Next budget · FY2027-28 and FY2028-29", "v": m1(nxt["variance"]), "sub": "against the reserve, Fiscal Office estimate",
+            {"k": "Next budget · FY2027-28 and FY2028-29", "v": m1(nxt["variance_law"]), "sub": "short of the reserve under current law, Fiscal Office estimate",
+             "more": (m1(nxt["variance"]) + " if pending agency requests of " + m1(nxt["pending_run"]) + " are funded") if nxt["pending_run"] else "",
              "link": "The current forecasts", "href": "next.html", "dark": False},
             {"k": "The Legislature · 110th, first session", "v": "Jan. 6, 2027", "sub": "convenes with both budgets in front of it",
-             "link": "Bills and key dates", "href": "session.html", "dark": True}],
+             "more": "", "link": "Bills and key dates", "href": "session.html", "dark": True}],
             "as_of": self.led.as_of_text(), "chart": self.chart_json()}
 
     # --- this budget, line by line ---------------------------------------------------------------
@@ -235,7 +270,7 @@ class Overview:
             cmp_rows.append({"label": lab, "then": m1(then[k]), "now": m1(now[k]), "change": s1(d), "tone": tone(sign * d)})
         return {"fy": CUR, "as_of": L.as_of_text(), "report": L.report, "compare": cmp_rows,
                 "lines": self.line_table([CUR], v), "end": m1(now["end"]),
-                "reserve": m1(L.line("24", CUR) / 1e6) if L.line("24", CUR) is not None else "—", "short": m1(L.line("25", CUR) / 1e6) if L.line("25", CUR) is not None else m1(now["variance"]),
+                "reserve": m1(L.line("24", CUR) / 1e6) if L.line("24", CUR) is not None else "—", "short": m1(L.line("25", CUR) / 1e6) if L.line("25", CUR) is not None else m1(now["variance"]), "short_law": m1(self.year(CUR)["variance_law"]), "pending": m1(self.year(CUR)["pending_run"]),
                 "receipts": L.receipts_table(), "receipts_month": None}
 
     # --- the next budget ---------------------------------------------------------------------------
@@ -255,7 +290,8 @@ class Overview:
         ys = [self.year(f) for f in fys]
         ongoing = [L.line("33", f) for f in fys]
         return {"vint": [vintage_short(x) for x in vint], "forecast": fc, "lines": self.line_table(fys, v), "fys": fys,
-                "ends": [m1(y["end"]) for y in ys], "short": m1(ys[-1]["variance"]),
+                "ends": [m1(y["end"]) for y in ys], "short": m1(ys[-1]["variance_law"]), "short_req": m1(ys[-1]["variance"]),
+                "pending": m1(ys[-1]["pending_run"]),
                 "ongoing": [m1(x / 1e6) if x is not None else "—" for x in ongoing], "as_of": L.as_of_text(),
                 "growth": [(f, L.line("29", f)) for f in [CUR] + fys]}
 
@@ -299,15 +335,21 @@ class Overview:
                 yoy.append({"label": lab + " against the year before", "value": s1(y[k] - prev[k]), "tone": tone(sign * (y[k] - prev[k]))})
         if y["variance"] is None:
             reserve = "The 3% reserve test applies at the end of each two-year budget, the following year."
+        elif y["status"] != "closed" and y["pending_run"]:
+            vl = y["variance_law"]
+            reserve = ("Under current law, ends its two-year budget " + m1(abs(vl)) + (" short of" if vl < 0 else " above") + " the 3% minimum reserve; "
+                       + m1(abs(y["variance"])) + " short if the " + m1(y["pending_run"]) + " in pending agency requests are funded.")
         else:
             reserve = ("Ends its two-year budget " + m1(abs(y["variance"])) + (" short of" if y["variance"] < 0 else " above") + " the 3% minimum reserve.")
         status = {"closed": "Closed year", "current": "Current year", "estimate": "Estimate"}[y["status"]]
         note = {"current": "July 1, 2026 to June 30, 2027: the enacted budget, updated by the Fiscal Office through " + self.led.as_of_text() + ".",
                 "estimate": "No budget has been passed for this year: the Fiscal Office's estimate under current law plus the cost requests it lists.",
                 "closed": "As last printed by the Fiscal Office."}[y["status"]]
+        if y["actual_note"]:
+            note = "Closed year. " + y["actual_note"]
         rail = [{"fy": z["fy"], "label": z["fy"][4:6] + "-" + z["fy"][7:9], "on": z["fy"] == fy, "status": z["status"]} for z in self.years]
         return {"fy": fy, "status": status, "st": y["status"], "note": note, "water": water, "zero": round(zero, 2), "reserve": reserve,
-                "reserve_tone": "down" if (y["variance"] or 0) < 0 else "", "yoy": yoy, "source": vintage_label(y["vintage"]),
+                "reserve_tone": "down" if (y["variance_law"] or 0) < 0 else "", "yoy": yoy, "source": vintage_label(y["vintage"]),
                 "bridge": bridge, "from": a["fy"], "to": b["fy"], "net": sd(net),
                 "app": sd(d("approps")), "both": sd(d("approps") + d("transfers")), "no_one": sd(net - d("other")),
                 "rail": rail, "prev": prev["fy"] if prev else None, "next": self.years[idx + 1]["fy"] if idx + 1 < len(self.years) else None,

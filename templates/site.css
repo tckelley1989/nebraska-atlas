@@ -444,3 +444,4 @@ details.sess{border-top:1px solid var(--rule);padding:6px 0}details.sess>summary
 @media (max-width:640px){.dhead,.drow{grid-template-columns:minmax(0,1fr) auto}.wrow{grid-template-columns:110px minmax(0,1fr) 90px}.ctools{align-items:flex-start}.readout .ri{margin-left:0;margin-right:12px}}
 [hidden]{display:none!important}
 .lstrip{margin-top:16px}
+.headcard .hm{font-size:13px;opacity:.85}

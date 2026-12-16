@@ -6,7 +6,7 @@
 <p class="herolead">{{ L.lead }}</p>
 <div class="heads">
 {% for c in O.heads %}<a class="headcard{% if c.dark %} dark{% endif %}" href="{{ root }}{{ c.href }}">
-<span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span><span class="hl">{{ c.link }} ›</span></a>
+<span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span>{% if c.more %}<span class="hm">{{ c.more }}</span>{% endif %}<span class="hl">{{ c.link }} ›</span></a>
 {% endfor %}</div>
 <div class="chartcard" id="history">
 <div class="chead"><div><h2>Money in and money out, every year since 1997</h2>

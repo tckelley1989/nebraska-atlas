@@ -78,7 +78,7 @@ def test_every_spending_link_resolves(led):
 def test_nav_and_footer():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav[^>]*>(.*?)</nav>", t, re.S).group(1)
-    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "This budget", "Next budget", "Every year", "Revenue", "Transfers", "Departments", "The Legislature"]
+    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "This budget", "Next budget", "Every year", "Revenue", "Transfers", "Departments", "Fix the budget", "The Legislature"]
     assert 'aria-current="page"' in nav.split("This budget")[0]
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
     assert "An independent project by Tyler Kelley. Not an official source." in foot

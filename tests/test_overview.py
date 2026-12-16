@@ -114,3 +114,18 @@ def test_department_growth(O):
     assert abs(total - float(g["tot"]["chg"].replace("−", "-").replace("$", "").replace("M", "").replace(",", ""))) < 1
     html = (SITE / "spending.html").read_text(encoding="utf-8")
     assert 'id="growth"' in html and html.count("data-gtable=") == 2
+
+
+def test_fix_levers(O):
+    from atlas import fix
+    if not fix.available():
+        pytest.skip("no lever files in the bundle yet")
+    L = fix.levers(O)
+    b = L["base"]
+    pend = sum(sum(r["by"]) for r in L["requests"])
+    assert abs(b["variance_law"] - (b["variance_sheet"] + pend)) < 0.2
+    assert abs(sum(d["share"] for d in L["depts"]) - 1) < 1e-9
+    for i in range(2):
+        assert abs(sum(d["by"][i] for d in L["depts"]) - b["approps_law"][i]) < 0.5
+        assert abs(sum(t["by"][i] for t in L["taxes"]) + float(fix._read("ledger_revenue.csv")[-2 + i]["misc"]) / 1e6 - b["receipts"][i]) < 0.5
+    assert (SITE / "fix.html").exists() and (SITE / "data" / "fix_levers.json").exists()

@@ -63,3 +63,17 @@ def test_department_drilldown(O):
     assert x["areas"] and x["sessions"]
     html = (SITE / "spending" / "dept-025.html").read_text(encoding="utf-8")
     assert 'id="areas"' in html and 'id="sessions"' in html
+
+
+def test_current_law_gap_leaves_out_pending_requests(O):
+    nxt = O.year("FY2028-29")
+    pend = sum(y["pending"] for y in O.years if y["status"] != "closed" and overview.fy_start(y["fy"]) <= 2028)
+    assert abs(nxt["variance_law"] - (nxt["variance"] + pend)) < 0.01
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    assert overview.m1(nxt["variance_law"]) in html and "pending agency requests" in html
+
+
+def test_closed_year_uses_actual_receipts(O):
+    y = O.year("FY2025-26")
+    assert abs(y["receipts"] - 6741.0) < 0.1 and y["actual_note"]
+    assert abs(y["begin"] + y["netrev"] - y["approps"] - y["end"]) < 0.01

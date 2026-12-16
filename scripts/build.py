@@ -13,7 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
-from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers  # noqa: E402
+from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers, fix  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +27,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
 NAV = [("The Ledger", "index.html", "ledger"), ("This budget", "budget.html", "budget"), ("Next budget", "next.html", "next"),
        ("Every year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"), ("Transfers", "transfers.html", "transfers"),
-       ("Departments", "spending.html", "spending"),
+       ("Departments", "spending.html", "spending"), ("Fix the budget", "fix.html", "fix"),
        ("The Legislature", "session.html", "session")]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html")]
 
@@ -44,6 +44,7 @@ def main():
     shutil.copy(ROOT / "templates" / "dive.js", OUT / "assets" / "dive.js")
     shutil.copy(ROOT / "templates" / "measure.js", OUT / "assets" / "measure.js")
     shutil.copy(ROOT / "templates" / "ledger-chart.js", OUT / "assets" / "ledger-chart.js")
+    shutil.copy(ROOT / "templates" / "fix.js", OUT / "assets" / "fix.js")
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -108,6 +109,11 @@ def main():
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=O.budget_page())
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page())
+            if fix.available():
+                F = fix.page(O)
+                write("fix.html", "fix.html", title="Fix the budget", section="fix", F=F)
+                (OUT / "data").mkdir(parents=True, exist_ok=True)
+                (OUT / "data" / "fix_levers.json").write_text(F["json"], encoding="utf-8")
             if transfers.available():
                 write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page())
             write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P)

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Fix the budget</p>
+<h1 class="wide">Fix the budget</h1>
+<p class="herolead">Under current law, the next two-year budget ends {{ F.gap_law }} short of the 3% minimum reserve. Move the levers to close it. Every price comes from the Fiscal Office's own numbers. Nothing here predicts how people or businesses would react, and no plan is the right one: each lever shows who it touches.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<noscript><p class="lead">This tool needs JavaScript. Every lever's price is in <a href="{{ root }}data/fix_levers.json">fix_levers.json</a>.</p></noscript>
+<div class="fixgrid">
+<div class="fixlevers">
+<div class="fixbox"><p class="lead">Two doors take money out of the General Fund: <b>appropriations</b> to departments, approved in budget bills, and <b>cash transfers</b> that laws send to other funds. Both are levers here, along with taxes and the Cash Reserve.</p>
+<div class="presets"><span class="quiet">Try an example:</span>
+<button type="button" data-preset="cut5">Cut every department 5%</button>
+<button type="button" data-preset="half">Pay half of each transfer</button>
+<button type="button" data-preset="tax5">Raise income and sales tax 5%</button>
+<button type="button" data-preset="reserve">Draw the reserve, then cut 3%</button></div>
+<p class="note">Examples are combinations of the levers below, not bills. During the session, bills with fiscal notes load here the same way.</p></div>
+<div id="groups"></div>
+</div>
+<aside class="fixscore" aria-live="polite">
+<div class="score dark"><span class="hk">Your plan, FY2027-28 and FY2028-29</span>
+<div class="sv num" id="sv"></div><p id="ssub"></p>
+<div class="meter"><i class="mz"></i><i class="mf" id="mf"></i></div><div class="mlab"><span>−$2.5B</span><span>Reserve met</span><span>+$1.0B</span></div>
+<div id="tests"></div>
+<button type="button" id="reset" class="reset">Start over</button></div>
+<div class="score"><h3>Who your plan touches</h3><div id="who"></div>
+<p class="note">Two-year totals; requests also count FY2026-27. Static estimates: a tax change is a share of that tax's forecast, a department change a share of the forecast appropriations, and the minimum reserve stays at the sheet's ${{ "{:,.1f}".format(F.L.base.reserve_need) }}M.</p></div>
+</aside>
+</div>
+<section class="block"><h2 class="sect">Where the prices come from</h2>
+<ul class="srcs"><li>Baseline: {{ F.L.sources.sheet }}, without the agency requests that are not law yet ({{ F.gap_sheet }} with them).</li>
+<li>Taxes: {{ F.L.sources.taxes }}.</li><li>Departments: {{ F.L.sources.depts }}, applied to the sheet's forecast appropriations.</li>
+<li>Transfers: {{ F.L.sources.funds }}.</li><li>Cash Reserve: {{ F.L.sources.reserve }}.</li></ul>
+<p class="note">Every price, by lever and year: <a href="{{ root }}data/fix_levers.json">fix_levers.json</a>.</p></section>
+<script id="fix-data" type="application/json">{{ F.json|safe }}</script>
+<script src="{{ root }}assets/fix.js" defer></script>
+{% endblock %}

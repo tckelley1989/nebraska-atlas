@@ -16,6 +16,11 @@
 <h3 class="label">School finance findings</h3>
 <ol class="flist">{% for x in schools.findings %}<li><a href="{{ root }}findings.html#{{ x.slug }}">{{ x.headline }}</a></li>{% endfor %}</ol>
 </section>{% endif %}
+{% if XF %}<section class="block" id="two-doors">
+<div class="doors"><div class="door app"><span class="hk">Door 1 · Appropriation, {{ XF.fy }}</span><p><b class="num">{{ XF.app }}</b> from the General Fund by budget bill.</p></div>
+<div class="door xfer"><span class="hk">Door 2 · Cash transfer, {{ XF.fy }}</span><p><b class="num">{{ XF.xfer }}</b> more through the {{ XF.fund }}, which the General Fund fills by law. Total state support: <b class="num">{{ XF.total }}</b>.</p></div></div>
+<p class="note">{{ XF.note }} <a href="{{ root }}transfers.html#funds">How the fund works</a>.</p>
+</section>{% endif %}
 {% if X %}<section class="block" id="gf-history">
 <div class="shead"><h2 class="sect">General Fund since FY2008-09</h2><p class="quiet">{{ X.first }} to {{ X.last }}, {{ X.since }}</p></div>
 <div class="vbars2" role="img" aria-label="General Fund appropriations by fiscal year, FY2008-09 {{ X.first }} to FY2026-27 {{ X.last }}">

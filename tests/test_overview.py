@@ -91,3 +91,18 @@ def test_revenue_page(O):
     assert len(V["sessions"]) >= 25
     html = (SITE / "revenue.html").read_text(encoding="utf-8")
     assert html.count('data-rchart=') == 4 and 'id="laws"' in html
+
+
+def test_transfers_page(O):
+    from atlas import transfers
+    if not transfers.available():
+        pytest.skip("no transfer files in the bundle yet")
+    T = transfers.Transfers(O)
+    for r in T.rows:
+        assert abs(r["sptr"] + r["ptc"] + r["ccff"] + r["eff"] + r["other"] - r["total"]) < 0.05, r["fy"]
+    for a, b in zip(T.cr, T.cr[1:]):
+        assert abs(a["end"] - b["begin"]) < 0.001, b["fiscal_year"]
+    html = (SITE / "transfers.html").read_text(encoding="utf-8")
+    assert 'id="cash-reserve"' in html and html.count("fundcard ") == 4
+    ed = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
+    assert 'id="two-doors"' in ed and "Education Future Fund" in ed

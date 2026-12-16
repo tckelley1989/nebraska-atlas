@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Transfers</p>
+<h1 class="wide">Sent to other funds</h1>
+<p class="herolead">Money leaves the General Fund through two doors. An appropriation is spending a budget bill authorizes for a department. A cash transfer is money a law moves into another fund, which then pays property tax credits or aid. Both leave the General Fund the same way; this page is about the second door, and about the Cash Reserve.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block">
+<div class="doors">
+<div class="door app"><span class="hk">Door 1 · Appropriation</span><p><b>Spending a budget bill authorizes</b> for a department from the General Fund. The status sheet counts it as spending: <b class="num">{{ T.doors.approps }}</b> in FY2026-27 under current law, plus {{ T.doors.pending }} in agency requests not yet law.</p></div>
+<div class="door xfer"><span class="hk">Door 2 · Cash transfer</span><p><b>Cash a law moves</b> out of the General Fund into another fund, which then pays credits or aid. The status sheet subtracts it from revenue; the Ledger counts it as money out: <b class="num">{{ T.doors.transfers }}</b> in FY2026-27.</p></div>
+</div>
+<p class="note">In the Fiscal Office's words, transfers out "have the same effect as an appropriation in that they reduce available funds" (2026 budget report).</p>
+</section>
+
+<section class="block">
+<div class="revcards">{% for c in T.cards %}<div class="revcard"><span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span></div>{% endfor %}</div>
+<p class="note">Current and estimated years from the Fiscal Office's December 4, 2026 status sheet; FY2028-29 includes its $35.0M Education Future Fund shortfall line.</p>
+</section>
+
+<section class="block" id="by-fund">
+<div class="chartcard">
+<div class="chead"><div><h2>Transfers out by fund, every year</h2><p class="note">Point at a bar to read the year. Shaded years are estimates.</p></div>
+<div class="seg" role="group" aria-label="Units"><button type="button" data-tview="nominal" aria-pressed="true">Dollars of each year</button><button type="button" data-tview="real" aria-pressed="false">Adjusted for inflation</button></div></div>
+<div class="scroll rscroll">{% for name, ch in T.views.items() %}
+<svg class="rsvg" data-tchart="{{ name }}" viewBox="0 0 1200 310" role="img" aria-label="Stacked bars of General Fund transfers out by fund"{% if name != "nominal" %} hidden{% endif %}>
+<rect x="{{ ch.est_x }}" y="10" width="{{ ch.est_w }}" height="270" class="c-est"/>
+{% for g in ch.grid %}<line x1="64" x2="1190" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text>{% endfor %}
+{% for b in ch.bars %}<g class="rbar"><title>{{ b.tip }}</title>{% for s in b.segs %}<rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" class="fund-{{ s.cls }}{% if b.est %} est{% endif %}"/>{% endfor %}<rect x="{{ b.x }}" y="10" width="{{ b.w }}" height="270" class="c-hit"/></g>{% endfor %}
+{% for x in ch.xl %}<text x="{{ x.x }}" y="300" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg>{% endfor %}</div>
+<div class="clegend">{% for k in T["keys"] %}<span class="lg sq fund-{{ k.cls }}">{{ k.label }}</span>{% endfor %}</div>
+<p class="note">{{ T.src }}. Inflation uses BEA state and local government prices, in FY2025-26 dollars.</p>
+</div>
+</section>
+
+<section class="block" id="funds">
+<h2 class="sect">Where the money goes</h2>
+<div class="fundcards">{% for f in T.funds %}<div class="fundcard fund-b-{{ f.cls }}">
+<b class="fn">{{ f.name }}</b>
+<div class="fv"><div><span class="hk">FY2026-27</span><b class="num">{{ f.now }}</b></div><div><span class="hk">FY2028-29 est.</span><b class="num">{{ f.later }}</b></div></div>
+<dl><dt>Created by</dt><dd>{{ f.law }}</dd><dt>Who gets it</dt><dd>{{ f.who }}</dd><dt>How it's set</dt><dd>{{ f.how }}</dd><dt>Kind</dt><dd>{{ f.kind }}</dd><dt>First transfer</dt><dd>{{ f.first }}</dd></dl>
+</div>{% endfor %}</div>
+<p class="note">Fund amounts by year from the Fiscal Office's 2026 report, Table 13. Two of the four pay aid that a department would otherwise get by appropriation; see <a href="{{ root }}spending.html">Departments</a> for where each one lands.</p>
+</section>
+
+<section class="block" id="cash-reserve">
+<h2 class="sect">The Cash Reserve</h2>
+<p class="lead">The rainy-day fund. Money moved in is saved. Money drawn out is one-time: some goes back to the General Fund, and some is sent straight to other funds for projects{% for d in T.drawn %}{% if loop.first %}, such as {% elif loop.last %} and {% else %}, {% endif %}{{ d.v }} in {{ d.fy }}{% endfor %}. It peaked at {{ T.cr_peak_v }} in {{ T.cr_peak.fiscal_year }} and is estimated at {{ T.cr_now }} at the end of FY2026-27.</p>
+<div class="scroll rscroll"><svg class="rsvg" viewBox="0 0 1200 280" role="img" aria-label="Cash Reserve ending balance each year, and as a share of General Fund spending">
+{% for g in T.reserve.grid %}<line x1="64" x2="1130" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text><text x="1138" y="{{ g.y + 4 }}" class="c-axis">{{ g.pct }}</text>{% endfor %}
+{% for b in T.reserve.bars %}<rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" class="cr-bar{% if b.est %} est{% endif %}"><title>{{ b.tip }}</title></rect>{% endfor %}
+<path d="{{ T.reserve.line }}" class="cr-line"/>
+{% for x in T.reserve.xl %}<text x="{{ x.x }}" y="270" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg></div>
+<div class="clegend"><span class="lg sq cr-bar">Ending balance (left scale)</span><span class="lg cr-line">Balance as a share of General Fund spending (right scale)</span></div>
+<details class="sess"><summary><span><b>Every year since FY1983-84</b></span><span>flows in and out</span></summary>
+<div class="scroll"><table class="data">
+<thead><tr><th>Fiscal year</th><th class="num">Begins</th><th class="num">In: automatic and interest</th><th class="num">From the General Fund (+) or to it (−)</th><th class="num">To other funds</th><th class="num">Ends</th><th class="num">Share of spending</th></tr></thead>
+<tbody>{% for r in T.cr_rows %}<tr><td>{{ r.fy }}</td><td class="num">{{ r.begin }}</td><td class="num">{{ r.auto }}</td><td class="num">{{ r.gf }}</td><td class="num">{{ r.other }}</td><td class="num"><b>{{ r.end }}</b></td><td class="num">{{ r.pct }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">{{ T.cr_src }}. "To other funds" includes short-term cash-flow loans to the General Fund, which were repaid.</p>
+</details>
+</section>
+<script>
+(function () {
+  var bs = document.querySelectorAll("[data-tview]");
+  bs.forEach(function (b) { b.addEventListener("click", function () {
+    bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    document.querySelectorAll("[data-tchart]").forEach(function (s) { s.toggleAttribute("hidden", s.getAttribute("data-tchart") !== b.dataset.tview); });
+  }); });
+})();
+</script>
+{% endblock %}

@@ -199,9 +199,21 @@ class Overview:
         # a request in one year also lowers every later year's opening balance
         run = 0.0
         for rec in out:
+            prev = run
             run += rec["pending"]
-            rec["variance_law"] = rec["variance"] + run if rec["variance"] is not None and rec["status"] != "closed" else rec["variance"]
-            rec["pending_run"] = run if rec["status"] != "closed" else 0.0
+            open_ = rec["status"] != "closed"
+            rec["variance_sheet"] = rec["variance"]
+            rec["variance_law"] = rec["variance"] + run if rec["variance"] is not None and open_ else rec["variance"]
+            rec["pending_run"] = run if open_ else 0.0
+            rec["variance"] = rec["variance_law"]
+            if open_:
+                # every figure for an open year is current law; the requests stay visible as their own numbers
+                rec["approps_sheet"], rec["end_sheet"] = rec["approps"], rec["end"]
+                rec["approps"] -= rec["pending"]
+                rec["begin"] += prev
+                rec["end"] += run
+            else:
+                rec["approps_sheet"], rec["end_sheet"] = rec["approps"], rec["end"]
         return out
 
     def year(self, fy):
@@ -224,15 +236,25 @@ class Overview:
     def front(self):
         cur, nxt = self.year(CUR), self.year("FY2028-29")
         return {"heads": [
-            {"k": "This budget · ends June 30, 2027", "v": m1(cur["variance_law"]), "sub": "short of the 3% minimum reserve under current law",
-             "more": (m1(cur["variance"]) + " if pending agency requests of " + m1(cur["pending_run"]) + " are funded") if cur["pending_run"] else "",
+            {"k": "This budget · ends June 30, 2027", "v": m1(abs(cur["variance_law"])), "sub": ("short of" if cur["variance_law"] < 0 else "above") + " the 3% minimum reserve under current law",
+             "more": (m1(abs(cur["variance_sheet"])) + " short if pending agency requests of " + m1(cur["pending_run"]) + " are funded") if cur["pending_run"] else "",
              "link": "Full breakdown", "href": "budget.html", "dark": False},
-            {"k": "Next budget · FY2027-28 and FY2028-29", "v": m1(nxt["variance_law"]), "sub": "short of the reserve under current law, Fiscal Office estimate",
-             "more": (m1(nxt["variance"]) + " if pending agency requests of " + m1(nxt["pending_run"]) + " are funded") if nxt["pending_run"] else "",
+            {"k": "Next budget · FY2027-28 and FY2028-29", "v": m1(abs(nxt["variance_law"])), "sub": ("short of" if nxt["variance_law"] < 0 else "above") + " the reserve under current law, Fiscal Office estimate",
+             "more": (m1(abs(nxt["variance_sheet"])) + " short if pending agency requests of " + m1(nxt["pending_run"]) + " are funded") if nxt["pending_run"] else "",
              "link": "The current forecasts", "href": "next.html", "dark": False},
             {"k": "The Legislature · 110th, first session", "v": "Jan. 6, 2027", "sub": "convenes with both budgets in front of it",
              "more": "", "link": "Bills and key dates", "href": "session.html", "dark": True}],
-            "as_of": self.led.as_of_text(), "chart": self.chart_json()}
+            "as_of": self.led.as_of_text(), "chart": self.chart_json(), "reserve": self.reserve_note()}
+
+    def reserve_note(self):
+        """What 'short of the reserve' means, and whether the Cash Reserve could cover each gap."""
+        cur, nxt = self.year(CUR), self.year("FY2028-29")
+        L = self.led
+        crf_now, crf_next = (L.line("6", CUR, "cash_reserve") or 0) / 1e6, (L.line("6", "FY2028-29", "cash_reserve") or 0) / 1e6
+        need = cur["end_sheet"] - cur["variance_sheet"]
+        return {"end": m1(cur["end"]), "need": m1(need), "crf_now": m1(crf_now), "crf_next": m1(crf_next),
+                "covers_now": crf_now >= -cur["variance_law"], "covers_next": crf_next >= -nxt["variance_law"],
+                "gap_now": m1(abs(cur["variance_law"])), "gap_next": m1(abs(nxt["variance_law"]))}
 
     # --- this budget, line by line ---------------------------------------------------------------
 
@@ -264,13 +286,17 @@ class Overview:
         then = self.version(CUR, "2026")
         L = self.led
         cmp_rows = []
+        pend = self.year(CUR)["pending"]
+        now = dict(now, approps=now["approps"] - pend, end=now["end"] + pend)   # current law; requests on their own row
         for k, lab, sign in (("receipts", "Net receipts, including revenue bills", 1), ("transfers", "Transfers out", -1),
-                             ("netrev", "Net revenues", 1), ("approps", "Appropriations", -1), ("end", "Ending balance", 1)):
+                             ("netrev", "Net revenues", 1), ("approps", "Appropriations under current law", -1), ("end", "Ending balance under current law", 1)):
             d = now[k] - then[k]
             cmp_rows.append({"label": lab, "then": m1(then[k]), "now": m1(now[k]), "change": s1(d), "tone": tone(sign * d)})
+        if pend:
+            cmp_rows.append({"label": "Pending agency requests, not law yet", "then": "—", "now": m1(pend), "change": "", "tone": ""})
         return {"fy": CUR, "as_of": L.as_of_text(), "report": L.report, "compare": cmp_rows,
                 "lines": self.line_table([CUR], v), "end": m1(now["end"]),
-                "reserve": m1(L.line("24", CUR) / 1e6) if L.line("24", CUR) is not None else "—", "short": m1(L.line("25", CUR) / 1e6) if L.line("25", CUR) is not None else m1(now["variance"]), "short_law": m1(self.year(CUR)["variance_law"]), "pending": m1(self.year(CUR)["pending_run"]),
+                "reserve": m1(L.line("24", CUR) / 1e6) if L.line("24", CUR) is not None else "—", "short": m1(L.line("25", CUR) / 1e6) if L.line("25", CUR) is not None else m1(now["variance_sheet"]), "short_law": m1(self.year(CUR)["variance_law"]), "pending": m1(self.year(CUR)["pending_run"]),
                 "receipts": L.receipts_table(), "receipts_month": None}
 
     # --- the next budget ---------------------------------------------------------------------------
@@ -288,9 +314,9 @@ class Overview:
                 cells.append(m1(r["receipts"]) if r else "—")
             fc.append({"fy": fy, "cells": cells})
         ys = [self.year(f) for f in fys]
-        ongoing = [L.line("33", f) for f in fys]
+        ongoing = [(L.line("33", f) + 1e6 * self.year(f)["pending"]) if L.line("33", f) is not None else None for f in fys]
         return {"vint": [vintage_short(x) for x in vint], "forecast": fc, "lines": self.line_table(fys, v), "fys": fys,
-                "ends": [m1(y["end"]) for y in ys], "short": m1(ys[-1]["variance_law"]), "short_req": m1(ys[-1]["variance"]),
+                "ends": [m1(y["end"]) for y in ys], "short": m1(ys[-1]["variance_law"]), "short_req": m1(ys[-1]["variance_sheet"]),
                 "pending": m1(ys[-1]["pending_run"]),
                 "ongoing": [m1(x / 1e6) if x is not None else "—" for x in ongoing], "as_of": L.as_of_text(),
                 "growth": [(f, L.line("29", f)) for f in [CUR] + fys]}
@@ -338,7 +364,7 @@ class Overview:
         elif y["status"] != "closed" and y["pending_run"]:
             vl = y["variance_law"]
             reserve = ("Under current law, ends its two-year budget " + m1(abs(vl)) + (" short of" if vl < 0 else " above") + " the 3% minimum reserve; "
-                       + m1(abs(y["variance"])) + " short if the " + m1(y["pending_run"]) + " in pending agency requests are funded.")
+                       + m1(abs(y["variance_sheet"])) + " short if the " + m1(y["pending_run"]) + " in pending agency requests are funded.")
         else:
             reserve = ("Ends its two-year budget " + m1(abs(y["variance"])) + (" short of" if y["variance"] < 0 else " above") + " the 3% minimum reserve.")
         status = {"closed": "Closed year", "current": "Current year", "estimate": "Estimate"}[y["status"]]

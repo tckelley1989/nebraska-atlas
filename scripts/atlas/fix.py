@@ -24,6 +24,19 @@ FUNDS = [("School Property Tax Relief Fund", "School District Property Tax Relie
          ("Education Future Fund", "Education Future Fund", "School districts")]
 REQUEST_WHO = {"DHHS": "Health and Human Services clients", "Special Education": "School districts (special education)"}
 
+# What a reader should know before moving a lever. Facts only, with their source in the text.
+CAVEATS = {
+    "req:DHHS": "Includes rising costs of programs already in law, such as Medicaid and waivers. News reports put DHHS's November request "
+                "at about $1.3B before its proposed cuts and $650M after; DHHS said it still needs about $500M for those costs.",
+    "dept:025": "Most Medicaid spending draws federal matching money. A cut to the state's share generally gives up the federal match with it, "
+                "so services fall by more than the state saves.",
+    "dept:013": "Most of this is state aid to schools set by the TEEOSA formula in law. Cutting it takes a change to the formula, not only to the budget bill.",
+    "fund:School District Property Tax Relief Credit Fund": "These credits lower property tax bills. Skipping or cutting the transfer raises what property owners pay, unless the law is also changed.",
+    "fund:Property Tax Credit Fund": "These credits lower property tax bills. Skipping or cutting the transfer raises what property owners pay, unless the law is also changed.",
+    "fund:Community College Future Fund": "The amount is set in law (LB 243). Cutting it takes a change to that law, and colleges may turn to property taxes.",
+    "fund:Education Future Fund": "The fund pays school aid set in law (LB 681 and LB 583). Cutting the transfer takes a change to that law.",
+}
+
 
 def available() -> bool:
     return all((BUNDLE / n).exists() for n in ("ledger_revenue.csv", "ledger_transfers.csv", "ledger_cash_reserve.csv"))
@@ -45,18 +58,19 @@ def levers(O):
     for lab, by in req.items():
         who = next((w for k, w in REQUEST_WHO.items() if k.lower() in lab.lower()), "Agency clients")
         requests.append({"key": "r" + str(len(requests)), "name": lab.split("(")[0].strip(), "sub": lab,
-                         "by": [round(by.get(f, 0.0), 1) for f in [CUR] + YEARS], "who": who})
+                         "by": [round(by.get(f, 0.0), 1) for f in [CUR] + YEARS], "who": who,
+                         "caveat": next((c for k, c in CAVEATS.items() if k.startswith("req:") and k[4:].lower() in lab.lower()), "")})
     pend = [sum(r["by"][i] for r in requests) for i in range(3)]
 
     # the baseline under current law: the sheet without the pending requests
-    variance = y2["variance"]
+    variance = y2["variance_sheet"]
     base = {
         "sheet": sheet, "variance_sheet": round(variance, 1), "variance_law": round(variance + sum(pend), 1),
-        "ongoing_law": round(y2["netrev"] - (y2["approps"] - pend[2]), 1),
+        "ongoing_law": round(y2["netrev"] - y2["approps"], 1),
         "receipts": [round(y1["receipts"], 1), round(y2["receipts"], 1)],
         "transfers": [round(y1["transfers"], 1), round(y2["transfers"], 1)],
-        "approps_law": [round(y1["approps"] - pend[1], 1), round(y2["approps"] - pend[2], 1)],
-        "reserve_need": round(y2["end"] - variance, 1),
+        "approps_law": [round(y1["approps"], 1), round(y2["approps"], 1)],
+        "reserve_need": round(y2["end_sheet"] - variance, 1),
     }
 
     rev = {r["fiscal_year"]: r for r in _read("ledger_revenue.csv")}
@@ -69,7 +83,8 @@ def levers(O):
         v = O._agency(no, "Gen").get(CUR, 0.0)
         named += v
         depts.append({"key": "d_" + no, "name": name, "now": round(v, 1), "share": v / tot,
-                      "by": [round(a * v / tot, 1) for a in base["approps_law"]], "who": name})
+                      "by": [round(a * v / tot, 1) for a in base["approps_law"]], "who": name,
+                      "caveat": CAVEATS.get("dept:" + no, "")})
     other = tot - named
     depts.append({"key": "d_other", "name": "All other agencies", "now": round(other, 1), "share": other / tot,
                   "by": [round(a * other / tot, 1) for a in base["approps_law"]], "who": "Other agencies"})
@@ -77,7 +92,8 @@ def levers(O):
     tr = {}
     for r in _read("ledger_transfers.csv"):
         tr.setdefault(r["fund"], {})[r["fiscal_year"]] = float(r["value"]) / 1e6
-    funds = [{"key": "f_" + str(i), "name": name, "who": who, "by": [round(tr.get(f, {}).get(y, 0.0), 1) for y in YEARS]}
+    funds = [{"key": "f_" + str(i), "name": name, "who": who, "by": [round(tr.get(f, {}).get(y, 0.0), 1) for y in YEARS],
+              "caveat": CAVEATS.get("fund:" + name, "")}
              for i, (f, name, who) in enumerate(FUNDS)]
 
     # the Cash Reserve as the latest status sheet projects it (newer than the budget report's Table 5)

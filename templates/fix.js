@@ -10,18 +10,18 @@
 
   // each lever: id, name, sub, min, max, step, start, label(v), effect(v) -> per-year balance effect (last = FY2028-29), who, oneTime
   var G = [
-    { title: "Pending agency requests", note: "Not law yet. The status sheet counts them, which is how it reaches " + fm(B.variance_sheet, 0) + "; under current law the gap is " + fm(B.variance_law, 0) + ". Funding them adds appropriations.",
+    { title: "Pending agency requests", note: "Not law yet, but not optional wish lists either: some cover costs of programs already in law. The status sheet counts them, which is how it reaches " + fm(B.variance_sheet, 0) + "; under current law the gap is " + fm(B.variance_law, 0) + ". Funding them adds appropriations.",
       levers: L.requests.map(function (r) { return { id: r.key, name: r.name, sub: fm(r.by[0], 0) + " in " + L.cur + ", then " + fm(r.by[1], 0) + " and " + fm(r.by[2], 0), min: 0, max: 100, step: 10, start: 0,
-        label: function (v) { return v + "% funded"; }, minL: "Deny", maxL: "Fund all", who: r.who, kind: "spend",
+        label: function (v) { return v + "% funded"; }, minL: "Deny", maxL: "Fund all", who: r.who, kind: "spend", caveat: r.caveat,
         effect: function (v) { return r.by.map(function (b) { return -b * v / 100; }); } }; }) },
     { title: "Taxes", note: "Change what each tax collects. 1% of individual income tax is about " + fm((L.taxes[0].by[0] + L.taxes[0].by[1]) / 100, 0) + " over two years.",
       levers: L.taxes.map(function (t) { return { id: t.key, name: t.name, sub: "Forecast " + fm(t.by[0], 0) + " and " + fm(t.by[1], 0), min: -15, max: 15, step: 1, start: 0, label: pl, minL: "−15%", maxL: "+15%", who: t.who, kind: "tax",
         effect: function (v) { return t.by.map(function (b) { return b * v / 100; }); } }; }) },
     { title: "Door 1 · Appropriations to departments", note: "Spending a budget bill authorizes for an agency from the General Fund. Raise or cut each department from the forecast.",
-      levers: L.depts.map(function (d) { return { id: d.key, name: d.name, sub: fm(d.now, 0) + " in " + L.cur, min: -15, max: 10, step: 1, start: 0, label: pl, minL: "−15%", maxL: "+10%", who: d.who, kind: "spend",
+      levers: L.depts.map(function (d) { return { id: d.key, name: d.name, sub: fm(d.now, 0) + " in " + L.cur, min: -15, max: 10, step: 1, start: 0, label: pl, minL: "−15%", maxL: "+10%", who: d.who, kind: "spend", caveat: d.caveat,
         effect: function (v) { return d.by.map(function (b) { return -b * v / 100; }); } }; }) },
     { title: "Door 2 · Cash transfers to other funds", note: "Cash a law sends out of the General Fund to a fund that pays credits or aid. It leaves the General Fund the same as an appropriation. −100% skips the transfer.",
-      levers: L.funds.map(function (f) { return { id: f.key, name: f.name, sub: "Scheduled " + fm(f.by[0], 0) + " and " + fm(f.by[1], 0), min: -100, max: 20, step: 5, start: 0, label: pl, minL: "−100%", maxL: "+20%", who: f.who, kind: "spend",
+      levers: L.funds.map(function (f) { return { id: f.key, name: f.name, sub: "Scheduled " + fm(f.by[0], 0) + " and " + fm(f.by[1], 0), min: -100, max: 20, step: 5, start: 0, label: pl, minL: "−100%", maxL: "+20%", who: f.who, kind: "spend", caveat: f.caveat,
         effect: function (v) { return f.by.map(function (b) { return -b * v / 100; }); } }; }) },
     { title: "One-time money", note: "Closes this budget only. It does not repeat, so on its own it does nothing for the budget after.",
       levers: [{ id: "cr", name: "Draw on the Cash Reserve", sub: "Projected at " + fm(L.reserve, 0) + " in June 2029", min: 0, max: Math.floor(L.reserve / 25) * 25, step: 25, start: 0,
@@ -35,7 +35,7 @@
     box.innerHTML = "<div class='ghead'><h3>" + g.title + "</h3><b class='num' id='gt" + gi + "'></b></div><p class='note'>" + g.note + "</p>";
     g.levers.forEach(function (l) {
       var row = document.createElement("div"); row.className = "lever";
-      row.innerHTML = "<div class='ln'><b>" + l.name + "</b><span class='quiet'>" + l.sub + "</span></div>" +
+      row.innerHTML = "<div class='ln'><b>" + l.name + "</b><span class='quiet'>" + l.sub + "</span>" + (l.caveat ? "<span class='caveat'>" + l.caveat + "</span>" : "") + "</div>" +
         "<div class='lr'><input type='range' id='" + l.id + "' min='" + l.min + "' max='" + l.max + "' step='" + l.step + "' value='" + l.start + "' aria-label='" + l.name + "'>" +
         "<div class='rl'><span>" + l.minL + "</span><b id='" + l.id + "_v'></b><span>" + l.maxL + "</span></div></div><b class='num le' id='" + l.id + "_e'></b>";
       box.appendChild(row);

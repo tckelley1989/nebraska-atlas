@@ -30,9 +30,11 @@ def test_every_year_adds_up(O):
 def test_current_year_matches_the_status_sheet(O):
     led = O.led
     cur = O.year(overview.CUR)
-    assert abs(cur["end"] * 1e6 - led.line("23", overview.CUR)) < 2e5
+    assert abs(cur["end_sheet"] * 1e6 - led.line("23", overview.CUR)) < 2e5
+    # the site shows current law: the sheet's ending balance plus the pending requests not yet law
+    assert abs(cur["end"] - (cur["end_sheet"] + cur["pending_run"])) < 0.01
     assert abs(cur["netrev"] * 1e6 - led.line("14", overview.CUR)) < 2e5
-    assert abs(cur["approps"] * 1e6 - led.line("21", overview.CUR)) < 2e5
+    assert abs(cur["approps_sheet"] * 1e6 - led.line("21", overview.CUR)) < 2e5
 
 
 def test_year_bridge_adds_to_the_yearly_balance(O):
@@ -68,7 +70,8 @@ def test_department_drilldown(O):
 def test_current_law_gap_leaves_out_pending_requests(O):
     nxt = O.year("FY2028-29")
     pend = sum(y["pending"] for y in O.years if y["status"] != "closed" and overview.fy_start(y["fy"]) <= 2028)
-    assert abs(nxt["variance_law"] - (nxt["variance"] + pend)) < 0.01
+    assert abs(nxt["variance_law"] - (nxt["variance_sheet"] + pend)) < 0.01
+    assert nxt["variance"] == nxt["variance_law"]
     html = (SITE / "index.html").read_text(encoding="utf-8")
     assert overview.m1(nxt["variance_law"]) in html and "pending agency requests" in html
 

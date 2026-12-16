@@ -36,7 +36,9 @@ def test_revisions_chain_from_first_to_latest(P):
 
 def test_size_matches_the_status_line(P):
     led = ledger.Ledger()
-    assert P["size"]["gap"] == story.level(led.line("25", "FY2028-29") / 1e6)
+    pend = sum(v for (sec, ln, item, y), v in led.status.items() if sec == "general_fund" and ln in ("19", "20")
+               and y in ("FY2026-27", "FY2027-28", "FY2028-29")) / 1e6
+    assert P["size"]["gap"] == story.level(led.line("25", "FY2028-29") / 1e6 + pend)
 
 
 def test_signed_changes_carry_a_sign():

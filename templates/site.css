@@ -445,3 +445,20 @@ details.sess{border-top:1px solid var(--rule);padding:6px 0}details.sess>summary
 [hidden]{display:none!important}
 .lstrip{margin-top:16px}
 .headcard .hm{font-size:13px;opacity:.85}
+/* Revenue page */
+.revcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.revcard{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:6px;border-top:6px solid var(--ink);padding:14px 16px}
+.revcard.income{border-top-color:var(--tax-income)}.revcard.sales{border-top-color:var(--tax-sales)}.revcard.corp{border-top-color:var(--tax-corp)}.revcard.misc{border-top-color:var(--tax-misc)}
+.revcard .hk{font-stretch:var(--narrow);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--sub)}
+.revcard .hv{font-stretch:112%;font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}.revcard .hs{font-size:14px}
+.rsvg{width:100%;height:auto;display:block}
+.tax-income{fill:var(--tax-income)}.tax-sales{fill:var(--tax-sales)}.tax-corp{fill:var(--tax-corp)}.tax-misc{fill:var(--tax-misc)}
+rect.est{opacity:.55}.rbar:hover rect.c-hit{fill:var(--ink);opacity:.07}
+.lg.sq::before{height:12px;width:12px}.lg.tax-income::before{background:var(--tax-income)}.lg.tax-sales::before{background:var(--tax-sales)}
+.lg.tax-corp::before{background:var(--tax-corp)}.lg.tax-misc::before{background:var(--tax-misc)}
+.g-bar{fill:var(--change-6)}.g-bar.est{opacity:.5}.lg.g-bar::before{background:var(--change-6)}
+.g-dot{fill:var(--ink);stroke:#fff;stroke-width:1.5}.lg.dot::before{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:4px}
+tr.quiet td{color:var(--sub);font-style:italic}
+h3.sub{font-size:18px;margin:18px 0 8px}
+.rscroll .rsvg{min-width:720px}

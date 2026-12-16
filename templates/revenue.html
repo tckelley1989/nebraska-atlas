@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Revenue</p>
+<h1 class="wide">Where the money comes from</h1>
+<p class="herolead">The General Fund runs on four kinds of taxes. This page shows what each has brought in every year since {{ V.first }}, how much of each year's growth came from the economy and how much from changes in the law, and every revenue bill the Legislature passed since 1997.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block">
+<div class="revcards">{% for c in V.cards %}<div class="revcard {{ c.cls }}"><span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span></div>{% endfor %}</div>
+</section>
+
+<section class="block" id="by-tax">
+<div class="chartcard">
+<div class="chead"><div><h2>Net receipts by tax, every year</h2><p class="note">Point at a bar to read the year. Shaded years are the current forecast.</p></div>
+<div class="seg" role="group" aria-label="Units">
+<button type="button" data-rview="nominal" aria-pressed="true">Dollars of each year</button>
+<button type="button" data-rview="real" aria-pressed="false">Adjusted for inflation</button>
+<button type="button" data-rview="person" aria-pressed="false">Per person</button>
+<button type="button" data-rview="share" aria-pressed="false">Share of total</button></div></div>
+<div class="scroll rscroll">{% for name, ch in V.views.items() %}
+<svg class="rsvg" data-rchart="{{ name }}" viewBox="0 0 1200 330" role="img" aria-label="Stacked bars of General Fund net receipts by tax, {{ V.first }} to FY2028-29"{% if name != "nominal" %} hidden{% endif %}>
+<rect x="{{ ch.est_x }}" y="10" width="{{ ch.est_w }}" height="290" class="c-est"/>
+{% for g in ch.grid %}<line x1="64" x2="1190" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text>{% endfor %}
+{% for b in ch.bars %}<g class="rbar"><title>{{ b.tip }}</title>{% for s in b.segs %}<rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" class="tax-{{ s.cls }}{% if b.est %} est{% endif %}"/>{% endfor %}<rect x="{{ b.x }}" y="10" width="{{ b.w }}" height="290" class="c-hit"/></g>{% endfor %}
+{% for x in ch.xl %}<text x="{{ x.x }}" y="320" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg>
+{% endfor %}</div>
+<div class="clegend">{% for t in V.taxes %}<span class="lg sq tax-{{ t.cls }}">{{ t.label }}</span>{% endfor %}</div>
+<p class="note">Actual net receipts through {{ V.last_actual }} (Fiscal Office historical tables, its tax rate reviews, and the Department of Revenue); after that, {{ V.forecast_src }}. Inflation uses BEA state and local government prices, in FY2025-26 dollars.</p>
+</div>
+</section>
+
+<section class="block" id="mix">
+<h2 class="sect">The mix has shifted</h2>
+<div class="scroll"><table class="data">
+<thead><tr><th>Share of net receipts</th><th class="num">{{ V.first }}</th><th class="num">FY2018-19</th><th class="num">FY2026-27 forecast</th></tr></thead>
+<tbody>{% for m in V.mix %}<tr><td><span class="lg sq tax-{{ m.cls }}">{{ m.label }}</span></td><td class="num">{{ m.a }}</td><td class="num">{{ m.b }}</td><td class="num"><b>{{ m.c }}</b></td></tr>{% endfor %}</tbody></table></div>
+</section>
+
+<section class="block" id="economy-and-law">
+<h2 class="sect">Growth from the economy, and from the law</h2>
+<p class="lead">Each bar is the Fiscal Office's growth rate with tax law changes taken out: what the economy did. Each dot is the change as collected. A dot below its bar means law changes or one-time items took money out that year; a dot above it means they added money.</p>
+<div class="scroll rscroll"><svg class="rsvg" viewBox="0 0 1200 260" role="img" aria-label="Revenue growth by year: adjusted for law changes as bars, as collected as dots">
+{% for g in V.growth.grid %}<line x1="44" x2="1190" y1="{{ g.y }}" y2="{{ g.y }}" class="{{ 'c-zero' if g.zero else 'c-grid' }}"/><text x="38" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text>{% endfor %}
+{% for b in V.growth.bars %}<rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" class="g-bar{% if b.est %} est{% endif %}"><title>{{ b.tip }}</title></rect>{% endfor %}
+{% for d in V.growth.dots %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="5" class="g-dot"><title>{{ d.tip }}</title></circle>{% endfor %}
+{% for x in V.growth.xl %}<text x="{{ x.x }}" y="254" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg></div>
+<div class="clegend"><span class="lg sq g-bar">Growth with law changes taken out</span><span class="lg dot">Change as collected</span></div>
+<p class="note">Rate and base adjusted growth as printed by the Fiscal Office. Years without a printed rate show a dot only. The widest gaps below the economy: {% for g in V.growth.lows %}{{ g.fy }} ({{ g.gap }} points){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+</section>
+
+<section class="block" id="laws">
+<h2 class="sect">The laws that reshaped revenue</h2>
+<p class="lead">Every session's revenue bills, as the Fiscal Office scored them when they passed. These are estimates made at the time, not later actuals. Bills that move General Fund cash to another fund are marked as cash transfers: they leave the General Fund like spending and do not change a tax.</p>
+<h3 class="sub">The largest single bills since 1997</h3>
+<div class="scroll"><table class="data">
+<thead><tr><th>Session</th><th>Bill</th><th class="num">Fiscal year</th><th class="num">General Fund effect</th></tr></thead>
+<tbody>{% for b in V.largest %}<tr><td>{{ b.session }}</td><td>{{ b.label }}</td><td class="num">{{ b.fy }}</td><td class="num {{ b.tone }}-text"><b>{{ b.value }}</b></td></tr>{% endfor %}</tbody></table></div>
+<p class="note">Each bill's effect in the last year its table scored. A full phase-in can run later than that.</p>
+<h3 class="sub">Every session</h3>
+{% for s in V.sessions %}
+<details class="sess" id="{{ s.id }}"><summary><span><b>{{ s.title }}</b> · {{ s.n }} bill{{ '' if s.n == 1 else 's' }}</span><span class="num{% if s.tone %} {{ s.tone }}-text{% endif %}"><b>{{ s.net }}</b> in {{ s.last }}</span></summary>
+<div class="scroll"><table class="data">
+<thead><tr><th>Bill or item</th>{% for f in s.fys %}<th class="num">{{ f }}</th>{% endfor %}</tr></thead>
+<tbody>{% for l in s.lines %}<tr{% if l.kind == "note" %} class="quiet"{% endif %}><td>{{ l.label }}{% if l.tax %} <span class="tag">{{ l.tax }}</span>{% endif %}{% if l.kind == "transfer" %} <span class="tag">cash transfer</span>{% elif l.kind == "other" %} <span class="tag">not a bill</span>{% elif l.kind == "note" %} <span class="tag">gap to printed total</span>{% endif %}</td>{% for c in l.cells %}<td class="num {{ l.tones[loop.index0] }}-text">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="note">{{ s.source }}. Session net excludes cash transfers.</p>
+</details>
+{% endfor %}
+{% if V.gaps %}<p class="note">No revenue bill table for the {{ V.gaps|join(', ') }} session survives in the archive.</p>{% endif %}
+</section>
+
+<script>
+(function () {
+  var bs = document.querySelectorAll("[data-rview]");
+  bs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.querySelectorAll("[data-rchart]").forEach(function (s) { s.toggleAttribute("hidden", s.getAttribute("data-rchart") !== b.dataset.rview); });
+    });
+  });
+})();
+</script>
+{% endblock %}

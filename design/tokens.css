@@ -37,6 +37,12 @@
   --federal: #b8c6d2;      /* federal money */
   --none: #cfc8bc;         /* no data or not applicable */
 
+  /* Tax type (Revenue page): order carried by lightness, warm/cool split for sales against income */
+  --tax-income: #344a5c;   /* individual income tax */
+  --tax-sales: #b98a4e;    /* sales and use tax */
+  --tax-corp: #8fa7b6;     /* corporate income tax */
+  --tax-misc: #d8d0c3;     /* miscellaneous taxes and fees */
+
   /* Type */
   --font: 'Archivo', system-ui, sans-serif;
   --wide: 125%;            /* headlines and names, weight 800 */

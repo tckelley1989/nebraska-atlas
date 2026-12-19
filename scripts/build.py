@@ -44,6 +44,7 @@ def main():
     shutil.copy(ROOT / "templates" / "dive.js", OUT / "assets" / "dive.js")
     shutil.copy(ROOT / "templates" / "measure.js", OUT / "assets" / "measure.js")
     shutil.copy(ROOT / "templates" / "ledger-chart.js", OUT / "assets" / "ledger-chart.js")
+    shutil.copy(ROOT / "templates" / "export.js", OUT / "assets" / "export.js")
     shutil.copy(ROOT / "templates" / "fix.js", OUT / "assets" / "fix.js")
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),

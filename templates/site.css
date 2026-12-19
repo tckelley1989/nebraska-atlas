@@ -512,3 +512,4 @@ ul.srcs{padding-left:18px}ul.srcs li{margin:4px 0}
 @media (max-width:520px){.vbars{gap:1px}.vcol .bar{width:5px}.vcol span{font-size:8px}}
 .reservenote{font-size:15px;line-height:1.5;max-width:980px;margin:0 0 18px;opacity:.92}
 .lever .ln .caveat{font-size:12px;line-height:1.4;margin-top:4px;padding-left:8px;border-left:2px solid var(--change-1)}
+.xbtn{font:inherit;font-weight:700;font-size:13px;padding:4px 12px;min-height:32px;background:transparent;color:inherit;border:1.5px solid currentColor;cursor:pointer}.xbtn:hover,.xbtn:focus{background:var(--ink);color:var(--card)}.xrow{margin:10px 0 0}@media print{.xrow{display:none}}

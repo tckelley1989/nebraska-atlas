@@ -9,7 +9,7 @@
 <span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span>{% if c.more %}<span class="hm">{{ c.more }}</span>{% endif %}<span class="hl">{{ c.link }} ›</span></a>
 {% endfor %}</div>
 <p class="reservenote"><b>What "short of the reserve" means.</b> State law (Neb. Rev. Stat. 81-125.01) requires the Governor's and the Legislature's budgets to keep a reserve of at least 3% of appropriations. Short of it is not the same as running out of money: under current law this budget ends June 2027 with {{ O.reserve.end }} in the General Fund, below the {{ O.reserve.need }} the reserve calls for. The separate Cash Reserve is projected at {{ O.reserve.crf_now }} in June 2027, {% if O.reserve.covers_now %}enough to cover this budget's {{ O.reserve.gap_now }}{% else %}not enough to cover this budget's {{ O.reserve.gap_now }}{% endif %}, and at {{ O.reserve.crf_next }} in June 2029, {% if O.reserve.covers_next %}enough{% else %}not enough{% endif %} to cover the next budget's {{ O.reserve.gap_next }}.</p>
-<div class="chartcard" id="history">
+<div class="chartcard" id="history" data-source="Source: Legislative Fiscal Office, General Fund financial status reports, 1997 to {{ O.as_of }}.">
 <div class="chead"><div><h2>Money in and money out, every year since 1997</h2>
 <p class="quiet">General Fund net revenues against appropriations. Point at or tap a year to read it.</p></div>
 <div class="ctools"><div class="seg" role="group" aria-label="Units">

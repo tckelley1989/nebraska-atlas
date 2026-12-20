@@ -117,7 +117,7 @@ class Transfers:
         return {
             "doors": {"approps": m1(approps_law), "transfers": m1(cur["transfers"]), "pending": m1(cur["pending"])},
             "cards": [
-                {"k": "Sent to other funds, " + CUR, "v": m1(cur["transfers"]), "sub": f"{s1(cur['transfers'] - r19['total'])} from FY2018-19"},
+                {"k": "Transfers out, " + CUR, "v": m1(cur["transfers"]), "sub": f"{s1(cur['transfers'] - r19['total'])} from FY2018-19"},
                 {"k": "Share of net receipts, " + CUR, "v": f"{100 * cur['transfers'] / cur['receipts']:.1f}%", "sub": f"{100 * share(r19):.1f}% in FY2018-19"},
                 {"k": "Estimated for FY2028-29", "v": m1(nxt["transfers"]), "sub": f"{s1(nxt['transfers'] - cur['transfers'])} from {CUR}"}],
             "views": {v: self.chart(v) for v in ("nominal", "real")}, "funds": funds,

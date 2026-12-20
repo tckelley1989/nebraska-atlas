@@ -62,6 +62,11 @@ def level(x: float, unit: str = "M") -> str:
     return (MINUS if n < 0 else "") + f"${abs(n):,}{unit}"
 
 
+def level1(x: float) -> str:
+    """$1,149.7M: a level to one decimal, as the Fiscal Office prints it."""
+    return (MINUS if x < 0 else "") + f"${abs(x):,.1f}M"
+
+
 def tone(x: float) -> str:
     return "up" if round(x) > 0 else "down" if round(x) < 0 else ""
 
@@ -251,9 +256,9 @@ class Story:
         items.append(("Cash Reserve Fund balance projected for June 30, 2029", crf, False))
         items += [(f"{k}, both years (a request, not law yet)", v, False) for k, v in sorted(pend.items(), key=lambda kv: -kv[1])]
         mx = max(v for _, v, _ in items)
-        return {"gap": level(gap), "share_appr": f"{100 * -gap / appr:.1f}%", "appr": level(appr), "share_rev": f"{100 * -gap / rev:.1f}%",
-                "rev": level(rev), "per_res": f"${round(-gap * 1e6 / pop):,}", "pop_fy": TARGET,
-                "rows": [{"label": k, "value": level(v), "w": round(100 * v / mx, 1), "ref": ref} for k, v, ref in items],
+        return {"gap": level1(gap), "share_appr": f"{100 * -gap / appr:.1f}%", "appr": level1(appr), "share_rev": f"{100 * -gap / rev:.1f}%",
+                "rev": level1(rev), "per_res": f"${round(-gap * 1e6 / pop):,}", "pop_fy": TARGET,
+                "rows": [{"label": k, "value": level1(v), "w": round(100 * v / mx, 1), "ref": ref} for k, v, ref in items],
                 "as_of": L.as_of_text()}
 
     # --- property tax relief, counted both ways ----------------------------------------------------

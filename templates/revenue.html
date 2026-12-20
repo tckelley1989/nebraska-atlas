@@ -65,8 +65,8 @@
 <details class="sess" id="{{ s.id }}"><summary><span><b>{{ s.title }}</b> · {{ s.n }} bill{{ '' if s.n == 1 else 's' }}</span><span class="num{% if s.tone %} {{ s.tone }}-text{% endif %}"><b>{{ s.net }}</b> in {{ s.last }}</span></summary>
 <div class="scroll"><table class="data">
 <thead><tr><th>Bill or item</th>{% for f in s.fys %}<th class="num">{{ f }}</th>{% endfor %}</tr></thead>
-<tbody>{% for l in s.lines %}<tr{% if l.kind == "note" %} class="quiet"{% endif %}><td>{{ l.label }}{% if l.tax %} <span class="tag">{{ l.tax }}</span>{% endif %}{% if l.kind == "transfer" %} <span class="tag">cash transfer</span>{% elif l.kind == "other" %} <span class="tag">not a bill</span>{% elif l.kind == "note" %} <span class="tag">gap to printed total</span>{% endif %}</td>{% for c in l.cells %}<td class="num {{ l.tones[loop.index0] }}-text">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
-<p class="note">{{ s.source }}. Session net excludes cash transfers.</p>
+<tbody>{% for l in s.lines %}<tr{% if l.kind == "note" %} class="quiet"{% endif %}><td>{{ l.label }}{% if l.tax %} <span class="tag">{{ l.tax }}</span>{% endif %}{% if l.kind == "transfer" %} <span class="tag">cash transfer</span>{% elif l.kind == "other" %} <span class="tag">not a bill</span>{% elif l.kind == "note" %} <span class="tag">gap to printed total</span>{% endif %}</td>{% for c in l.cells %}<td class="num {{ l.tones[loop.index0] }}-text">{% if c not in ("$0.0M", "−$0.0M", "+$0.0M") %}{{ c }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="note">{{ s.source }}. Session net excludes cash transfers. A blank cell means no effect that year.</p>
 </details>
 {% endfor %}
 {% if V.gaps %}<p class="note">No revenue bill table for the {{ V.gaps|join(', ') }} session survives in the archive.</p>{% endif %}

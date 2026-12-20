@@ -26,7 +26,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
 NAV = [("The Ledger", "index.html", "ledger"), ("This budget", "budget.html", "budget"), ("Next budget", "next.html", "next"),
-       ("Every year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"), ("Transfers", "transfers.html", "transfers"),
+       ("Year by year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"), ("Transfers out", "transfers.html", "transfers"),
        ("Departments", "spending.html", "spending"), ("Fix the budget", "fix.html", "fix"),
        ("The Legislature", "session.html", "session")]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html"), ("Methods and data", "methods.html")]
@@ -116,7 +116,7 @@ def main():
                 (OUT / "data").mkdir(parents=True, exist_ok=True)
                 (OUT / "data" / "fix_levers.json").write_text(F["json"], encoding="utf-8")
             if transfers.available():
-                write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page())
+                write("transfers.html", "transfers.html", title="Transfers out", section="transfers", T=transfers.Transfers(O).page())
             write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P)
             for y_ in O.years:
                 write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))

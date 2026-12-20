@@ -21,11 +21,11 @@
 {% endfor %}
 </div>
 <div class="sgrid3">
-<div><h3 class="sh3">Transfers out</h3><p>Transfers out grew from {{ F.transfers_then }} in {{ P.how.cols[0].base }} to {{ F.transfers_now }} in {{ H.target }}. Of that, {{ F.relief_now }} goes to the two property tax credit funds. The Community College Future Fund gets {{ F.ccff_now }} and the Education Future Fund {{ F.eff_now }}. The Fiscal Office notes that a transfer out affects the balance the same way an appropriation does.</p></div>
+<div><h3 class="sh3">Transfers out</h3><p>Transfers out grew from {{ F.transfers_then }} in {{ P.how.cols[0].base }} to {{ F.transfers_now }} in the enacted {{ H.target }} budget. Of that, {{ F.relief_now }} goes to the two property tax credit funds. The Community College Future Fund gets {{ F.ccff_now }} and the Education Future Fund {{ F.eff_now }}. The Fiscal Office notes that a transfer out affects the balance the same way an appropriation does.</p></div>
 <div><h3 class="sh3">Receipts</h3><p>Receipts rose {{ F.receipts_nom }} in dollars of each year since {{ P.how.cols[0].base }}. Per resident after inflation, they fell.</p></div>
-<div><h3 class="sh3">Appropriations</h3><p>Appropriations went from {{ F.appr_then }} to {{ F.appr_now }}, up {{ F.appr_pct }} in dollars of each year. Over the same years prices rose {{ F.price_pct }} and population {{ F.pop_pct }}.</p></div>
+<div><h3 class="sh3">Appropriations</h3><p>Appropriations went from {{ F.appr_then }} in {{ P.how.cols[0].base }} to {{ F.appr_now }} in the enacted {{ H.target }} budget, up {{ F.appr_pct }} in dollars of each year. Over the same years prices rose {{ F.price_pct }} and population {{ F.pop_pct }}.</p></div>
 </div>
-<p class="note">The page shows both ways of counting spending because both are in use. One-time adjustments ({{ F.one_time_now }} in {{ H.target }}) are Cash Reserve transfers and transfers in, plus revenue bills recorded outside receipts. {{ H.target }} is the enacted budget{% if H.projected %}, and its price and population figures are projections{% endif %}. Budget figures are from the Fiscal Office's reports. Prices are BEA's index for state and local government, and population is from the Census Bureau. <a href="{{ root }}methods.html#downloads">Data</a></p>
+<p class="note">The page shows both ways of counting spending because both are in use. One-time adjustments ({{ F.one_time_now }} in {{ H.target }}) are Cash Reserve transfers and transfers in, plus revenue bills recorded outside receipts. {{ H.target }} figures are the enacted budget, so they differ a little from the Fiscal Office's latest status on This budget{% if H.projected %}, and its price and population figures are projections{% endif %}. Budget figures are from the Fiscal Office's reports. Prices are BEA's index for state and local government, and population is from the Census Bureau. <a href="{{ root }}methods.html#downloads">Data</a></p>
 </section>
 
 {% endmacro %}

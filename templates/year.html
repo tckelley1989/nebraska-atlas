@@ -2,7 +2,7 @@
 {% from "_lines.html" import lines %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Every year · {{ Y.fy }}</p>
+<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Year by year · {{ Y.fy }}</p>
 <h1 class="wide">{{ Y.fy }}</h1>
 <p class="herolead"><span class="ybadge {{ Y.st }}">{{ Y.status }}</span> {{ Y.note }}</p>
 </div></section>
@@ -36,6 +36,7 @@
 </div>
 <section class="block">
 <h2 class="sect">Every line, as last printed</h2>
-{{ lines(Y.lines, [Y.fy]) }}
+{% if Y.st == "current" %}<p>The full line-by-line status for this year is on <a href="{{ root }}budget.html">This budget</a>, with what changed since the 2026 session and receipts so far.</p>
+{% else %}{{ lines(Y.lines, [Y.fy]) }}{% endif %}
 </section>
 {% endblock %}

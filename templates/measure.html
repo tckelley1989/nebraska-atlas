@@ -94,7 +94,7 @@
 <tbody>{% for r in tested %}<tr data-x="{{ r.key }}"{% if r.holds %} class="holds"{% endif %}><td><a href="#s5" class="plotlink" data-x="{{ r.key }}"><b>{{ r.name }}</b></a>{% if r.lever %} <span class="tag">{% if r.key == "lc2_unused_share" %}Board choice{% else %}Board sets{% endif %}</span>{% endif %}</td><td class="num">{{ r.rho_f }}</td><td>{{ r.bar|safe }}</td><td>{{ r.word }}</td><td>{% if r.holds %}<b>Stronger than chance</b>{% else %}<span class="quiet">Could be chance</span>{% endif %}</td><td class="num">{{ r.n }}</td></tr>{% endfor %}</tbody></table></div>
 <details><summary>How the test works</summary><p>Each measure is compared with {{ short_lc }} by rank (Spearman), so a few extreme {{ nouns }} cannot drive the result. A result counts as stronger than chance only if it survives the Holm correction at 5% across all {{ m }}.
 {% if within_all %} All that hold also hold within {{ gname }}s, so none is just a gap between {{ gname }}s: {{ holds_within }}.{% elif holds_within %} Within {{ gname }}s: {{ holds_within }}; where that falls below half the overall figure, the pattern is mostly a gap between {{ gname }}s.{% endif %}
-All {{ m }} are listed; select a measure to plot it below.{% if few %} Too few {{ nouns }} to test (under {{ min_n }}): {% for r in few %}{{ r.name }} ({{ r.n }}){% if not loop.last %}, {% endif %}{% endfor %}.{% endif %} Methods section 5.</p></details>
+{% if m %}All {{ m }} are listed. Select a measure to plot it below.{% endif %}{% if few %} Too few {{ nouns }} to test (under {{ min_n }}): {% for r in few %}{{ r.name }} ({{ r.n }}){% if not loop.last %}, {% endif %}{% endfor %}.{% endif %} Methods section 5.</p></details>
 </section>
 
 <section class="dstep" aria-labelledby="s5"><div class="dhead"><div><p class="label">Up close</p><h2 id="s5">Which {{ nouns }} break the pattern?</h2></div></div>
@@ -110,7 +110,7 @@ All {{ m }} are listed; select a measure to plot it below.{% if few %} Too few {
 <div class="sc" data-i="js" hidden><p class="dlead" id="sc-js-lead"></p><div id="sc-js"></div></div>
 <p class="note">Labeled: the five {{ nouns }} furthest from the line, and the {{ noun }} you follow.</p>{% endif %}
 </section>
-<p class="note">Methods sections 1.1, 5 and 8 · How the formula and the tests work: <a href="{{ root }}how.html">How it works</a> · Terms: <a href="{{ root }}about.html#terms">Key terms</a>.</p>
+<p class="note">Methods sections 1.1, 5 and 8 · How the formula and the tests work: <a href="{{ root }}how.html">How it works</a> · Terms: <a href="{{ root }}methods.html#terms">Key terms</a>.</p>
 </section>
 {% endif %}
 </div>

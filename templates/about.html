@@ -4,7 +4,7 @@
 <p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · About · data built {{ built }}</p>
 <h1 class="wide">How the Ledger works</h1>
 <p class="herolead">The Nebraska Ledger reports the numbers behind the state budget, from the agencies that publish them. This page says where those numbers come from and how they are checked, so you can check them yourself.</p>
-<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="#read">Reading the pages</a><a href="#terms">Key terms</a><a href="#measures">Measures</a><a href="#methods">Methods</a><a href="#downloads">Downloads</a><a href="#sources">Source list</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="{{ root }}methods.html">Methods and data</a></nav>
 </div></section>
 {% endblock %}
 {% block main %}
@@ -26,7 +26,7 @@
 <li><b>Nebraska Department of Education.</b> State aid certifications and each school system's annual financial report.</li>
 <li><b>Federal statistical agencies.</b> Jobs and income from BLS and BEA, and population from the Census Bureau.</li>
 </ul>
-<p>Each table names its source. The <a href="#sources">source list</a> at the bottom of this page names each file the site reads. Nothing here rests on private data, leaked documents or anonymous tips.</p>
+<p>Each table names its source. The <a href="{{ root }}methods.html#sources">source list</a> names each file the site reads. Nothing here rests on private data, leaked documents or anonymous tips.</p>
 </section>
 
 <section class="block" id="counting">
@@ -43,7 +43,7 @@
 <section class="block" id="checks">
 <h2 class="sect">How figures are checked</h2>
 <p>A pipeline downloads each source's files on a schedule and keeps a copy of each file it reads. After it builds the figures, a separate audit computes the published numbers a second time from those raw files. If the two runs disagree on any number, the site doesn't update.</p>
-<p>No number on the site is typed by hand, including the numbers in sentences. Code computes them from files you can download under <a href="#downloads">Downloads</a>, and each file comes with a checksum.</p>
+<p>No number on the site is typed by hand, including the numbers in sentences. Code computes them from files you can <a href="{{ root }}methods.html#downloads">download</a>, and each file comes with a checksum.</p>
 </section>
 
 <section class="block" id="forecasts">
@@ -58,7 +58,7 @@
 
 <section class="block" id="legislation">
 <h2 class="sect">Legislation</h2>
-<p>A bill's page says what the bill does and who introduced it. It gives the bill's status and its estimated cost or savings. It doesn't say whether the bill is good policy.</p>
+<p>A bill summary on the Ledger says what the bill does and who introduced it. It gives the bill's status and its estimated cost or savings. It doesn't say whether the bill is good policy.</p>
 <p><b>Fiscal effect.</b> The figure comes from the Legislative Fiscal Office's fiscal note. The headline number is the bill's net effect on the General Fund in the first fiscal year after the session. Other years and funds appear when the note includes them. When an amendment changes the fiscal note, the page updates the figure and its date.</p>
 </section>
 
@@ -80,72 +80,9 @@
 <p><b>Use of AI.</b> AI tools help write the code that builds the site, and they draft text that Tyler edits. They are never a source. Each figure comes from the public sources above and passes the audit before it goes up. Tyler is responsible for everything on the site, including any error an AI tool introduced.</p>
 </section>
 
-<section class="block" id="read">
-<h2 class="sect">Reading the pages</h2>
-<div class="two">
-<div>
-<p><b>The Ledger</b> is the state's General Fund: money in, money out, the reserve and the gap. <b>Departments</b> breaks spending down by area, department and program. Every county and every school system has a map for each measure and a profile page of its own.</p>
-<p>Each county and school system profile leads with eight key measures. The diamond on each tile places it among all systems or all counties, lowest at the left; the tick marks the median. Hover over or tab to a measure's name for its definition.</p>
-<p>Every change carries a sign. Money over time is in 2019 dollars unless the label says otherwise.</p>
-</div>
-<div>
-<p class="label">Color</p>
-<p class="legend"><span><span class="sw change7-1"></span><span class="sw change7-2"></span><span class="sw change7-3"></span></span> Fell
-<span><span class="sw change7-4"></span></span> About the same
-<span><span class="sw change7-5"></span><span class="sw change7-6"></span><span class="sw change7-7"></span></span> Rose</p>
-<p class="legend"><span>{% for i in range(1, 7) %}<span class="sw howmuch6-{{ i }}"></span>{% endfor %}</span> How much: less to more</p>
-<p class="legend"><span class="sw state"></span> State money <span class="sw" style="background:var(--credits)"></span> Property tax credits <span class="sw" style="background:var(--local)"></span> Local money</p>
-<p class="quiet">Rust means down and slate means up; neither means good or bad. Each map uses one color ramp with its legend on screen, and the breaks are fixed, so a place changes color only when its data changes.</p>
-</div>
-</div>
+<section class="block" id="more">
+<h2 class="sect">Methods and data</h2>
+<p>How to read the pages, the definitions of key terms and the formula for each measure are on the <a href="{{ root }}methods.html">Methods and data</a> page. It also has the data files and the full source list.</p>
 </section>
-
-<section class="block" id="terms">
-<h2 class="sect">Key terms</h2>
-<p>How Nebraska school finance names its parts. Two values are easy to confuse: <a href="#t-taxable-valuation">taxable valuation</a> is what levies and taxes apply to, and <a href="#t-school-adjusted-valuation">school adjusted valuation</a> is used only inside the aid formula.</p>
-{% for g in terms %}
-<div class="scroll"><table class="data gloss terms">
-<thead><tr><th>{{ g.name }}</th><th>Definition</th></tr></thead>
-<tbody>{% for r in g.rows %}<tr id="{{ r.anchor }}"><td><b>{{ r.term }}</b></td><td>{{ r.definition }}</td></tr>{% endfor %}</tbody>
-</table></div>
-{% endfor %}
-</section>
-
-<section class="block" id="measures">
-<h2 class="sect">Measures</h2>
-<p>{{ glossary[0].n }} county measures and {{ glossary[1].n }} school system measures. Key measures are marked.</p>
-{% for lv in glossary %}
-<h3 class="mh">{{ lv.title }}</h3>
-{% for g in lv.groups %}
-<div class="scroll"><table class="data gloss">
-<thead><tr><th>{{ g.name }}</th><th>Definition</th><th>Source and period</th></tr></thead>
-<tbody>{% for r in g.rows %}<tr id="{{ r.anchor }}"><td><b>{{ r.label }}</b>{% if r.key_indicator == "yes" %} <span class="key">Key</span>{% endif %}</td><td>{{ r.note }}{% if r.small_n_note %} <span class="quiet">{{ r.small_n_note }}.</span>{% endif %}</td><td class="quiet">{{ r.source }}. {{ r.period }}{% if r.preliminary %}; {{ r.preliminary }}{% endif %}.</td></tr>{% endfor %}</tbody>
-</table></div>
-{% endfor %}
-{% endfor %}
-</section>
-
-<section class="block methods" id="methods">
-<h2 class="sect">Methods</h2>
-<p>These rules apply to every measure. A measure that needs an exception has it written here and in the registry before the build uses it.</p>
-{{ methods|safe }}
-</section>
-
-<section class="block" id="downloads">
-<h2 class="sect">Downloads</h2>
-<p>The same files the site is built from. They open in Excel. Each profile page also has a one-page CSV of its own numbers and a PDF.</p>
-<div class="scroll"><table class="data">
-<thead><tr><th>File</th><th>What it holds</th><th class="num">Rows</th><th class="num">Size</th></tr></thead>
-<tbody>{% for d in files %}<tr><td><a href="{{ root }}data/{{ d.name }}" download>{{ d.name }}</a></td><td>{{ d.desc }}</td><td class="num">{{ d.rows }}</td><td class="num">{{ d.size }}</td></tr>{% endfor %}</tbody>
-</table></div>
-<p class="quiet">Built from <code>nebraska-economy</code> commit {{ commit[:7] }} on {{ built }}. Each file's SHA-256 checksum is in <a href="{{ root }}data/manifest.json">manifest.json</a>.</p>
-</section>
-
-<section class="block" id="sources">
-<h2 class="sect">Source list</h2>
-<div class="scroll"><table class="data">
-<thead><tr><th>Source</th><th>Used for</th></tr></thead>
-<tbody>{% for s in sources %}<tr><td>{{ s.name }}</td><td class="quiet">{{ s.levels }}</td></tr>{% endfor %}</tbody>
-</table></div>
-</section>
+<script>(function(){var h=location.hash.slice(1);if(h&&!document.getElementById(h))location.replace("methods.html#"+h);})();</script>
 {% endblock %}

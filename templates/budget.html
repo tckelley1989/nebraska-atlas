@@ -3,7 +3,7 @@
 <section class="hero"><div class="wrap">
 <p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · This budget · {{ B.fy }}</p>
 <h1 class="wide">This budget, line by line</h1>
-<p class="herolead">The current fiscal year runs July 1, 2026 to June 30, 2027. The Legislature enacted it in 2025 and adjusted it in 2026; the Fiscal Office has updated it since with the October forecast, last year's carryover and the cost requests it lists.</p>
+<p class="herolead">The current fiscal year runs July 1, 2026 to June 30, 2027. The Legislature passed this budget in 2025 and adjusted it in 2026. Since then the Fiscal Office has updated it for the October forecast, and it now lists cost requests that no law has funded yet.</p>
 </div></section>
 {% endblock %}
 {% block main %}
@@ -13,11 +13,11 @@
 <thead><tr><th></th><th class="num">Enacted, 2026 session</th><th class="num">{{ B.as_of }}</th><th class="num">Change</th></tr></thead>
 <tbody>{% for r in B.compare %}<tr><td>{{ r.label }}</td><td class="num">{{ r.then }}</td><td class="num"><b>{{ r.now }}</b></td><td class="num {{ r.tone }}-text"><b>{{ r.change }}</b></td></tr>
 {% endfor %}</tbody></table></div>
-<p class="note">Color shows each change's effect on the balance: a rise in appropriations is shown in rust. Net receipts include revenue bills, which some versions print on their own line. For what the appropriations go to, see <a href="{{ root }}spending.html">Departments</a>.</p>
+<p class="note">Color shows how each change moved the balance, so a rise in appropriations shows in rust. Net receipts include revenue bills, which some versions print on a separate line. For what the money pays for, see <a href="{{ root }}spending.html">Departments</a>.</p>
 </section>
 {% from "_lines.html" import lines %}
 <section class="block">
-<h2 class="sect">Every line of the latest status</h2>
+<h2 class="sect">The latest status, line by line</h2>
 {{ lines(B.lines, [B.fy]) }}
 <table class="data ltot"><tbody>
 <tr class="bold total"><td>Ending balance</td><td class="num down-text">{{ B.end }}</td></tr>
@@ -31,6 +31,6 @@
 <thead><tr><th>Receipts, year to date</th><th class="num">This year</th><th class="num">Vs. forecast</th><th class="num">Vs. last year</th></tr></thead>
 <tbody>{% for r in B.receipts %}<tr{% if r.total %} class="bold total"{% endif %}><td>{{ r.label }}</td><td class="num">{{ r.value }}</td><td class="num {{ r.vf_tone }}-text">{{ r.vs_forecast }}</td><td class="num {{ r.vl_tone }}-text">{{ r.vs_last }}</td></tr>
 {% endfor %}</tbody></table></div>
-<p class="note">Net of refunds, from the Department of Revenue's monthly report.</p>
+<p class="note">Receipts after refunds, from the Department of Revenue's monthly report.</p>
 </section>
 {% endblock %}

@@ -104,6 +104,6 @@ def test_structure_statewide_then_departments():
 
 
 def test_state_downloads_listed_on_about():
-    t = (SITE / "about.html").read_text(encoding="utf-8")
+    t = (SITE / "methods.html").read_text(encoding="utf-8")
     for name in ledger.FILES:
         assert name in t and (SITE / "data" / name).exists(), name

@@ -14,14 +14,14 @@
 <p class="quiet">General Fund net revenues against appropriations. Tap a year for its numbers.</p></div>
 <div class="ctools"><div class="seg" role="group" aria-label="Units">
 <button type="button" data-unit="nominal" aria-pressed="true">Dollars of each year</button><button type="button" data-unit="real" aria-pressed="false">Adjusted for inflation</button><button type="button" data-unit="person" aria-pressed="false">Per person</button></div>
-<div class="chips" role="group" aria-label="Add to the chart"><span class="quiet">Add:</span>
+<div class="chips" role="group" aria-label="Add to the chart"><span class="quiet">Show</span>
 <button type="button" data-layer="tot" aria-pressed="false">Transfers out</button><button type="button" data-layer="bal" aria-pressed="false">Ending balance</button><button type="button" data-layer="ev" aria-pressed="false">Recessions and laws</button></div></div></div>
 <div id="lchart" class="lchart" role="img" aria-label="General Fund net revenues and appropriations, FY1996-97 to FY2028-29. Appropriations run above net revenues from FY2023-24 through the estimates for FY2028-29."></div>
 <div class="clegend"><span class="lg rev">Net revenues</span><span class="lg app">Appropriations</span><span class="lg tot" hidden>Appropriations plus transfers out</span><span class="lg gapd">Appropriations above net revenues</span><span class="lg gapu">Net revenues above appropriations</span><span class="lg rec" hidden>Recession</span><span id="unitnote" class="quiet"></span></div>
 <div class="readout" id="readout" aria-live="polite"></div>
 <div id="lstrip" class="lstrip" hidden></div>
 <ol id="lawkey" class="lawkey" hidden></ol>
-<p class="note" id="lnote" hidden>Recession dates from the National Bureau of Economic Research, shaded by the fiscal years they touch. Ending balances are the Fiscal Office's, as last printed; the reserve test applies at the end of each two-year budget.</p>
+<p class="note" id="lnote" hidden>Recession dates from the National Bureau of Economic Research, shaded by the fiscal years they touch. Ending balances are the Fiscal Office's, as last printed. The reserve test applies at the end of each two-year budget.</p>
 <noscript><p class="note">The chart needs JavaScript. The figures for each year are on its own page under <a href="{{ root }}years/FY2026-27.html">Year by year</a>.</p></noscript>
 </div>
 </div></section>
@@ -34,6 +34,6 @@
 <ul class="contents">
 {% for t in tiles %}<li><a href="{{ root }}{{ t.href }}">{{ t.title }}</a><span>{{ t.text }}</span></li>
 {% endfor %}</ul>
-<p class="note">Figures come from the Legislative Fiscal Office's status of {{ O.as_of }} and its budget reports since 1997, with receipts from the Department of Revenue and school data from NDE. The sources and data files for each page are listed on the <a href="{{ root }}about.html#downloads">About</a> page.</p>
+<p class="note">Figures come from the Legislative Fiscal Office's status of {{ O.as_of }} and its budget reports since 1997, with receipts from the Department of Revenue and school data from NDE. The sources and data files for each page are listed on the <a href="{{ root }}methods.html#downloads">About</a> page.</p>
 </section>
 {% endblock %}

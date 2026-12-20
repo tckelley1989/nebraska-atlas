@@ -280,8 +280,8 @@
       anchor.setAttribute("data-xport", "");
       var row = document.createElement("p");
       row.className = "dlrow xrow";
-      row.innerHTML = '<span class="quiet">Download this chart</span> <button type="button" class="xbtn" data-f="png">PNG</button> ' +
-        '<button type="button" class="xbtn" data-f="svg">SVG</button>';
+      row.innerHTML = '<span class="quiet">Download <button type="button" class="xbtn" data-f="png">PNG</button> or ' +
+        '<button type="button" class="xbtn" data-f="svg">SVG</button></span>';
       row.addEventListener("click", function (e) {
         var b = e.target.closest(".xbtn");
         if (b) download(anchor, b.getAttribute("data-f"));

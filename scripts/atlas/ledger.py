@@ -11,7 +11,7 @@ pipeline/build_budget.py):
 
 Every session's summary covers two fiscal years and a short session revises the long session's
 second year, so for each fiscal year the latest session that covers it is the one used.
-Editorial words (the headline and the leads) are placeholders for the editor to write.
+Editorial words: the front page headline and lead are the editor's; other pages have no lead until one is written.
 """
 import csv
 import re
@@ -40,8 +40,8 @@ TAXES = [("sales_use", "Sales and use tax"), ("individual", "Individual income t
 FUND_COLS = ["General", "Cash", "Federal", "Revolving"]  # the rest (NCCF, VCCF, Trust) show as Other
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
-PLACEHOLDER_HEADLINE = "[Your headline]"
-PLACEHOLDER_LEAD = "[Your one-line lead]"
+FRONT_HEADLINE = "Nebraska's General Fund, from the Fiscal Office's own reports"
+FRONT_LEAD = "Where the budget stands, how it got here, and every bill that changes it."
 
 
 def _read(name):
@@ -209,7 +209,7 @@ class Ledger:
         areas, area_total = self.areas()
         status16 = self.line("16", self.fy)
         return {"kicker": f"State of Nebraska · General Fund · {self.fy} · receipts through {month_name(self.month)}",
-                "headline": PLACEHOLDER_HEADLINE, "lead": PLACEHOLDER_LEAD, "fy": self.fy,
+                "headline": FRONT_HEADLINE, "lead": FRONT_LEAD, "fy": self.fy,
                 "ledger_tiles": self.tiles(), "receipts": self.receipts_table(), "areas": areas, "area_total": area_total,
                 "area_gap": short(area_total["raw"] - status16) if abs(area_total["raw"] - status16) > 1 else "",
                 "func_session": self.func_session, "balance": self.balance(), "history": self.general_fund_history(),
@@ -246,7 +246,7 @@ class Ledger:
 
     def spending(self):
         areas, total = self.areas()
-        return {"fy": self.fy, "lead": PLACEHOLDER_LEAD, "areas": areas, "area_total": total,
+        return {"fy": self.fy, "lead": "", "areas": areas, "area_total": total,
                 "departments": self.departments(), "func_session": self.func_session}
 
     def area_page(self, name):
@@ -271,7 +271,7 @@ class Ledger:
         mx = max(v for _, v in hist.values())
         history = [{"fy": f, "value": short(hist[f][1]), "w": round(100 * hist[f][1] / mx, 1)} for f in fys]
         share = f"{100 * a['raw'] / total['raw']:.1f}%"
-        return {"name": name, "slug": a["slug"], "fy": fy, "prev": prev, "lead": PLACEHOLDER_LEAD,
+        return {"name": name, "slug": a["slug"], "fy": fy, "prev": prev, "lead": "",
                 "tiles": [{"short": f"General Fund, {fy}", "value": a["value"], "tone": "", "meta": f"{a['last']} in {prev}"},
                           {"short": "Change from last year", "value": a["vs_last"], "tone": a["tone"], "meta": f"{prev} to {fy}"},
                           {"short": "Share of the General Fund", "value": share, "tone": "", "meta": f"of {total['value']} by area"}],
@@ -317,7 +317,7 @@ class Ledger:
                                  "gf": short(p["gf"]) if p["gf"] else "", "all": short(p["all"])})
         mix = [{"fund": c_, "value": short(now.get(c_, 0)), "share": f"{100 * now.get(c_, 0) / tot:.0f}%",
                 "w": round(100 * now.get(c_, 0) / tot, 1)} for c_ in cols if tot and now.get(c_, 0) > 0]
-        return {"id": aid, "name": name, "fy": fy, "prev": prev, "lead": PLACEHOLDER_LEAD,
+        return {"id": aid, "name": name, "fy": fy, "prev": prev, "lead": "",
                 "tiles": [{"short": f"All funds, {fy}", "value": short(tot), "tone": "", "meta": f"{short(tot0)} in {prev}"},
                           {"short": "Change from last year", "value": c, "tone": tone(c), "meta": f"{prev} to {fy}, all funds"},
                           {"short": f"General Fund, {fy}", "value": short(gf), "tone": "",

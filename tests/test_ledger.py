@@ -59,11 +59,13 @@ def test_department_all_funds_add_to_the_state_total(led):
     assert abs(gf - led.line("16", led.fy)) <= 1, "DAS agency General Fund should match the Fiscal Office's current-law line 16"
 
 
-def test_editorial_text_stays_a_placeholder():
-    for p in [SITE / "index.html", SITE / "spending.html"] + list((SITE / "spending").glob("*.html")):
+def test_editor_words_on_the_front_and_no_placeholders_anywhere():
+    front = (SITE / "index.html").read_text(encoding="utf-8")
+    assert "Nebraska&#39;s General Fund, from the Fiscal Office&#39;s own reports" in front or ledger.FRONT_HEADLINE in front
+    assert ledger.FRONT_LEAD in front
+    for p in SITE.rglob("*.html"):
         t = p.read_text(encoding="utf-8")
-        assert ledger.PLACEHOLDER_LEAD in t, p.name
-    assert ledger.PLACEHOLDER_HEADLINE in (SITE / "index.html").read_text(encoding="utf-8")
+        assert "[Your headline]" not in t and "[Your one-line lead]" not in t, p.name
 
 
 def test_every_spending_link_resolves(led):

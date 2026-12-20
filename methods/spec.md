@@ -117,6 +117,20 @@ Source: `school_spending.csv` and `school_reserves.csv` from the pipeline (`conf
 6. Fixed costs. Administration, buildings and transportation per student fall as systems grow, because much of each is a fixed cost spread over more students. The Relationships tab explains that pattern by mechanism; it is not tested as a finding.
 7. Statewide figures add every district that filed, merged or not, over the same districts' ADM.
 
+## 11. The state budget
+
+Source: the Legislative Fiscal Office's General Fund financial status sheets and budget reports, through the pipeline (`sources/lfo_budget/` in `nebraska-economy`), read on the site by `scripts/atlas/overview.py`, `statement.py` and `story.py`.
+
+1. One status for the current year. Every page that shows the current fiscal year uses the Fiscal Office's latest status sheet, named with its date wherever its figures appear. Closed years use the last printed actuals. When a new status is posted, every page moves to it in the same build.
+2. The ledger statement is the status sheet as one column: unobligated beginning balance, plus net receipts, minus transfers out, plus transfers in from the Cash Reserve, minus appropriations under current law, equals the ending balance; the ending balance minus the 3% minimum reserve (Neb. Rev. Stat. 81-125.01) is the gap. The lines must add to the printed ending balance and gap within $0.2M, the rounding of the sheet, or the build stops (`statement.check()`).
+3. Two ways money leaves. An appropriation is spending a budget bill authorizes for a department. A cash transfer is money a law moves to another fund. The status sheet subtracts transfers from revenue; the Ledger counts them as money out and shows both counts wherever the count changes the answer.
+4. Current law first. The gap leads with current law. Agency requests that are not yet law are shown on the next line, never folded into the headline figure.
+5. How we got here splits the change in the yearly balance (net revenues minus appropriations) between two years into receipts, transfers out, appropriations and one-time items, per resident in FY2025-26 dollars. Real dollars use BEA's state and local government price index; CPI-U is kept as a check. The four parts add to the change.
+6. What each bill moves. Each bill is tagged with the statement line it changes, from its latest readable fiscal note. Revenue: its General Fund revenue cells are not zero. Appropriations: its General Fund expenditure cells are not zero. Transfers: its title moves money between funds. A bill can carry more than one tag. `registry/bill_lines.csv` replaces the rule for a bill, with the reason written beside it.
+7. Fiscal notes are never added up. A note prices one bill as drafted when it was written, bills overlap, and most never pass. Each amount is shown for its bill with the date of its note; the Fiscal Office's status carries the official total of what passed.
+8. While a session is open, bill lists show bills still moving, ranked by the size of their General Fund effect. After the end-of-session motion that postpones every pending bill, they show the new laws.
+9. Latest lists dated facts from `registry/updates.csv`, each linked to the page that holds its numbers, newest first.
+
 ## Open items for v2
 
 None. Closed November 25, 2026:

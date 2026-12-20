@@ -12,10 +12,21 @@ from __future__ import annotations
 import csv
 import json
 import re
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
 
 from .ledger import BUNDLE, short
 
 FILES = ("bills.csv", "bill_actions.csv")
+NOTE_VALUES = "fiscal_note_values.csv"
+OVERRIDES = Path(__file__).resolve().parents[2] / "registry" / "bill_lines.csv"
+# Which line of the ledger statement a bill moves, read from its latest fiscal note. A bill can move more than one.
+#   Revenue         its General Fund revenue cells are not zero
+#   Appropriations  its General Fund expenditure cells are not zero
+#   Transfers       its title moves money between funds ("transfer")
+# registry/bill_lines.csv overrides the rule for a bill, with a reason.
+LINES = {"revenue": "Revenue", "appropriations": "Appropriations", "transfers": "Transfers"}
 # stage in bills.csv -> (group shown on the page, order)
 GROUPS = [
     ("Became law", ("signed", "law without signature", "veto overridden")),
@@ -76,6 +87,50 @@ def group_of(stage: str) -> str:
     return next((g for g, stages in GROUPS if stage in stages), "Introduced")
 
 
+def note_totals(leg: str) -> dict:
+    """bill -> {"expenditures": $, "revenue": $}: absolute General Fund cells of the bill's latest readable note."""
+    if not (BUNDLE / NOTE_VALUES).exists():
+        return {}
+    latest = {b["bill"]: b["fiscal_note"] for b in _read("bills.csv") if b["legislature"] == leg}
+    out: dict = defaultdict(lambda: {"expenditures": 0.0, "revenue": 0.0})
+    for x in _read(NOTE_VALUES):
+        if x["legislature"] == leg and x["fund"] == "general" and x["amount"] and x["version"] == latest.get(x["bill"]):
+            out[x["bill"]][x["direction"]] += abs(float(x["amount"]))
+    return out
+
+
+def overrides() -> dict:
+    if not OVERRIDES.exists():
+        return {}
+    with open(OVERRIDES, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    out = {}
+    for r in rows:
+        keys = [k.strip() for k in r["lines"].split(";") if k.strip()]
+        bad = [k for k in keys if k not in LINES]
+        if bad or not r.get("why", "").strip():
+            raise ValueError(f"bill_lines.csv {r['legislature']} {r['bill']}: lines must be {sorted(LINES)} and a reason is required")
+        out[(r["legislature"], r["bill"])] = keys
+    return out
+
+
+def lines_of(b: dict, totals: dict, over: dict) -> list[str]:
+    key = (b["legislature"], b["bill"])
+    if key in over:
+        return over[key]
+    t = totals.get(b["bill"], {"expenditures": 0, "revenue": 0})
+    title = b["title"].lower()
+    transfer = "transfer" in title
+    out = []
+    if t["revenue"]:
+        out.append("revenue")
+    if t["expenditures"]:
+        out.append("appropriations")
+    if transfer:
+        out.append("transfers")
+    return out
+
+
 def page() -> dict:
     bills = _read("bills.csv")
     actions = _read("bill_actions.csv")
@@ -105,14 +160,23 @@ def page() -> dict:
             return float(v)
         return None
 
-    enacted = [b for b in bills if b["stage"] in LAW]
-    priced = sorted((b for b in enacted if effect(b) is not None and effect(b) != 0), key=lambda b: -abs(effect(b)))
-    largest = [{"bill": b["bill"], "url": bill_url(b["bill"], b["legislature"]), "title": brief(b["title"], 110),
+    totals, over = note_totals(str(leg)), overrides()
+    moves = lambda b: [LINES[k] for k in lines_of(b, totals, over)]
+
+    def row(b):
+        return {"bill": b["bill"], "url": bill_url(b["bill"], b["legislature"]), "title": brief(b["title"], 110),
                 "full": b["title"], "introducer": b["introducer"] + (f" (at the request of the {b['at_request_of']})"
                                                                      if b["at_request_of"] else ""),
-                "effect": signed(effect(b)), "tone": "up" if effect(b) > 0 else "down",
+                "effect": signed(effect(b)), "tone": "up" if effect(b) > 0 else "down", "moves": moves(b),
                 "note": date_text(b["fiscal_note_submitted"][:10]) if b["fiscal_note_submitted"] else ""}
-               for b in priced[:15]]
+
+    enacted = [b for b in bills if b["stage"] in LAW]
+    priced = sorted((b for b in enacted if effect(b) is not None and effect(b) != 0), key=lambda b: -abs(effect(b)))
+    largest = [row(b) for b in priced[:15]]
+    # Bills still moving, priced by their latest fiscal note: what the session has in front of it.
+    open_stages = {s_ for g, st in GROUPS if g not in ("Became law", "Vetoed", "Indefinitely postponed") for s_ in st}
+    pending = sorted((b for b in bills if b["stage"] in open_stages and effect(b) not in (None, 0)), key=lambda b: -abs(effect(b)))
+    proposed = [row(b) for b in pending[:15]]
     words = sum(1 for b in enacted if effect(b) is None and b["fiscal_note"])
     no_note = sum(1 for b in enacted if not b["fiscal_note"])
     zero = sum(1 for b in enacted if effect(b) == 0)
@@ -133,10 +197,19 @@ def page() -> dict:
     name = f"{ordinal(leg)} Legislature, {SESSION_NAME[session]}"
     span = (f"{date_text(days[0]).rsplit(',', 1)[0]} to {date_text(days[-1])}" if days[0][:4] == days[-1][:4]
             else f"{date_text(days[0])} to {date_text(days[-1])}")
-    lead = (f"The {ordinal(leg)} Legislature's {SESSION_NAME[session].lower()} met from {span}. Senators introduced {new:,} bills and took up {len(bills) - new:,} more carried over "
-            f"from {year - 1}. Of those, {law:,} became law" + (f" and the Governor vetoed {vetoed:,}." if vetoed else "."))
+    # A session ends when the Legislature postpones every pending bill in one motion on its last day.
+    ended = postponed > 0
+    carried = len(bills) - new
+    if ended:
+        lead = (f"The {ordinal(leg)} Legislature's {SESSION_NAME[session].lower()} met from {span}. Senators introduced {new:,} bills"
+                + (f" and took up {carried:,} more carried over from {year - 1}" if carried else "")
+                + f". Of those, {law:,} became law" + (f" and the Governor vetoed {vetoed:,}." if vetoed else "."))
+    else:
+        lead = (f"The {ordinal(leg)} Legislature's {SESSION_NAME[session].lower()} convened {date_text(days[0])}. Through {date_text(days[-1])}, "
+                f"senators have introduced {new:,} bills" + (f" and have {carried:,} more carried over from {year - 1}" if carried else "")
+                + (f". {law:,} have become law so far." if law else "."))
     return {"name": name, "year": year, "legislature": leg, "fy": fy, "lead": lead, "days": len(days),
             "first": date_text(days[0]), "last": date_text(days[-1]), "total": len(bills), "new": new, "law": law,
             "vetoed": vetoed, "groups": groups, "largest": largest, "words": words, "no_note": no_note, "zero": zero,
-            "enacted": len(enacted), "latest": latest[:25], "latest_more": max(len(latest) - 25, 0),
+            "enacted": len(enacted), "proposed": proposed, "ended": ended, "latest": latest[:25], "latest_more": max(len(latest) - 25, 0),
             "latest_date": date_text(last) if last else "", "postponed": postponed, "finder": json.dumps(finder, separators=(",", ":"))}

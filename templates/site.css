@@ -605,3 +605,5 @@ a.sline:hover .slab{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.navrow nav{gap:0 16px;font-size:15px;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.navrow nav a{padding:12px 0}.navrow nav a[aria-current]{padding-bottom:9px}.navrow .cta{margin:0 0 10px}.lead2{gap:32px}.upd-date{min-width:64px}}
 .badge{background:#fff;border:1px solid var(--line);color:var(--ink)}.badge.state{border-color:var(--state)}
 .selbox{background:#fff;border:1px solid var(--line)}.ybadge{background:#fff;border:1px solid var(--line);color:var(--ink)}.ybadge.current,.ybadge.estimate{color:#fff;border-color:transparent}
+.moves{font-size:13px;font-weight:600;color:var(--kick);white-space:nowrap}
+@media (max-width:640px){.moves{white-space:normal}}

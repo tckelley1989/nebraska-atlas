@@ -19,12 +19,22 @@
 <p class="note">Each bill's stage is its furthest step in the Legislature's own history of the bill. A bill the Legislature does not pass by the end of a two-year Legislature is indefinitely postponed.</p>
 </section>
 
+{% if not P.ended and P.proposed %}<section class="block" id="proposed">
+<h2 class="sect">Bills in front of the session with the largest General Fund effect</h2>
+<div class="scroll"><table class="data bills">
+<thead><tr><th>Bill</th><th>What it does</th><th>Moves</th><th class="sm-hide">Introduced by</th><th class="num">General Fund, {{ P.fy }}</th><th class="sm-hide">Fiscal note</th></tr></thead>
+<tbody>
+{% for b in P.proposed %}<tr><td><a href="{{ b.url }}">{{ b.bill }}</a></td><td title="{{ b.full }}">{{ b.title }}</td><td class="moves">{{ b.moves|join(", ") }}</td><td class="sm-hide">{{ b.introducer }}</td><td class="num nowrap {{ b.tone }}-text">{{ b.effect }}</td><td class="sm-hide">{{ b.note }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">Bills not yet law, from each bill's latest fiscal note. Moves names the line of the <a href="{{ root }}index.html#statement">ledger statement</a> a bill changes: Revenue when its note changes General Fund revenue, Appropriations when it changes General Fund spending, Transfers when the bill moves money between funds. These amounts are not added up.</p>
+</section>{% endif %}
+
 {% if P.largest %}<section class="block" id="effects">
 <h2 class="sect">New laws with the largest General Fund effect</h2>
 <div class="scroll"><table class="data bills">
-<thead><tr><th>Bill</th><th>What it does</th><th class="sm-hide">Introduced by</th><th class="num">General Fund, {{ P.fy }}</th><th class="sm-hide">Fiscal note</th></tr></thead>
+<thead><tr><th>Bill</th><th>What it does</th><th>Moves</th><th class="sm-hide">Introduced by</th><th class="num">General Fund, {{ P.fy }}</th><th class="sm-hide">Fiscal note</th></tr></thead>
 <tbody>
-{% for b in P.largest %}<tr><td><a href="{{ b.url }}">{{ b.bill }}</a></td><td title="{{ b.full }}">{{ b.title }}</td><td class="sm-hide">{{ b.introducer }}</td><td class="num nowrap {{ b.tone }}-text">{{ b.effect }}</td><td class="sm-hide">{{ b.note }}</td></tr>
+{% for b in P.largest %}<tr><td><a href="{{ b.url }}">{{ b.bill }}</a></td><td title="{{ b.full }}">{{ b.title }}</td><td class="moves">{{ b.moves|join(", ") }}</td><td class="sm-hide">{{ b.introducer }}</td><td class="num nowrap {{ b.tone }}-text">{{ b.effect }}</td><td class="sm-hide">{{ b.note }}</td></tr>
 {% endfor %}</tbody></table></div>
 <p class="note">General Fund revenue less General Fund spending in {{ P.fy }}, the first fiscal year after the session, from each bill's latest fiscal note by the Legislative Fiscal Analyst: a plus helps the General Fund balance, a minus costs it. Of the session's {{ P.enacted }} new laws, {{ P.zero }} have a note showing no General Fund effect that year, {{ P.words }} have a note that describes the amount in words (SEE BELOW) rather than in the table, and {{ P.no_note }} have no note.</p>
 <p class="note">These amounts are not added up. A note prices a bill as drafted when the note was written, which can come before its last amendments, and the budget bills' notes do not net the way other bills' do. The <a href="{{ root }}index.html">state's ledger</a> carries the Fiscal Office's own total for the session's bills.</p>

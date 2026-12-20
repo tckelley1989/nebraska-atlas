@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Fix the budget</p>
-<h1 class="wide">Fix the budget</h1>
-<p class="herolead">Under current law, the next two-year budget ends {{ F.gap_law }} short of the 3% minimum reserve. Move the levers to close it. Every price comes from the Fiscal Office's own numbers. Nothing here predicts how people or businesses would react, and no plan is the right one: each lever shows who it touches.</p>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · Balance the Budget</p>
+<h1 class="wide">Balance the Budget</h1>
+<p class="herolead">Under current law, the next two-year budget ends {{ F.gap_law|replace("−", "") }} short of the 3% minimum reserve. Move the levers to close it. Every price comes from the Fiscal Office's own numbers. Nothing here predicts how people or businesses would react, and no plan is the right one: each lever shows who it touches.</p>
 </div></section>
 {% endblock %}
 {% block main %}

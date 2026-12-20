@@ -2,7 +2,7 @@
 {% from "_ledger.html" import ltiles %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · <a href="{{ root }}spending.html">Departments</a> · Agency {{ D.id }} · {{ D.fy }}</p>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}spending.html">Spending</a> · Agency {{ D.id }} · {{ D.fy }}</p>
 <h1 class="wide">{{ D.name }}</h1>
 {% if D.lead %}<p class="herolead">{{ D.lead }}</p>{% endif %}
 </div></section>

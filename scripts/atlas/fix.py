@@ -1,4 +1,4 @@
-"""Fix the budget: every lever's price, in one dataset, and the page that runs on it.
+"""Balance the Budget: every lever's price, in one dataset, and the page that runs on it.
 
 Everything is priced from files already in the bundle, so the tool and the rest of the site always agree:
   the latest status sheet (receipts, transfers, appropriations, pending agency requests, the reserve test),

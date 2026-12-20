@@ -61,8 +61,8 @@ def test_department_all_funds_add_to_the_state_total(led):
 
 def test_editor_words_on_the_front_and_no_placeholders_anywhere():
     front = (SITE / "index.html").read_text(encoding="utf-8")
-    assert "Nebraska&#39;s General Fund, from the Fiscal Office&#39;s own reports" in front or ledger.FRONT_HEADLINE in front
-    assert ledger.FRONT_LEAD in front
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", front, re.S).group(1)
+    assert re.fullmatch(r"Nebraska’s budget is \$[\d,.]+ million short of its minimum reserve", h1), h1
     for p in SITE.rglob("*.html"):
         t = p.read_text(encoding="utf-8")
         assert "[Your headline]" not in t and "[Your one-line lead]" not in t, p.name
@@ -80,8 +80,9 @@ def test_every_spending_link_resolves(led):
 def test_nav_and_footer():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav[^>]*>(.*?)</nav>", t, re.S).group(1)
-    assert re.findall(r">([^<]+)</a>", nav) == ["The Ledger", "This budget", "Next budget", "Every year", "Revenue", "Transfers", "Departments", "Fix the budget", "The Legislature"]
-    assert 'aria-current="page"' in nav.split("This budget")[0]
+    assert re.findall(r">([^<]+)</a>", nav) == ["Budget", "Revenue", "Spending", "The Legislature"]
+    assert 'aria-current="page"' in nav.split("Revenue")[0]
+    assert '>Balance the Budget</a>' in t and "Fix the budget" not in t
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
     assert "An independent project by Tyler Kelley. Not an official source." in foot
     assert 'href="how.html"' in foot and 'href="about.html"' in foot and 'href="findings.html"' in foot
@@ -95,15 +96,42 @@ def test_structure_statewide_then_departments():
     edu = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
     assert 'href="../schools.html"' in edu and edu.count('href="../findings.html#') >= 8
     nav = lambda p: re.search(r"<nav[^>]*>(.*?)</nav>", (SITE / p).read_text(encoding="utf-8"), re.S).group(1)
-    for p, parent in (("schools.html", "Departments"), ("system/28-0001.html", "Departments"), ("how.html", "Departments"),
-                      ("counties.html", "The Ledger"), ("county/31055.html", "The Ledger"), ("findings.html", "The Ledger")):
+    for p, parent in (("schools.html", "Spending"), ("system/28-0001.html", "Spending"), ("how.html", "Spending"),
+                      ("transfers.html", "Spending"), ("budget.html", "Budget"), ("next.html", "Budget"),
+                      ("counties.html", "Budget"), ("county/31055.html", "Budget"), ("findings.html", "Budget")):
         cur = re.search(r'aria-current="[^"]+">([^<]+)<', nav(p))
         assert cur and cur.group(1) == parent, p
     crumb = re.search(r'<p class="crumb">(.*?)</p>', (SITE / "schools" / "aid_ps.html").read_text(encoding="utf-8")).group(1)
-    assert "Departments" in crumb and "Education" in crumb
+    assert "Spending" in crumb and "Education" in crumb
 
 
 def test_state_downloads_listed_on_about():
     t = (SITE / "methods.html").read_text(encoding="utf-8")
     for name in ledger.FILES:
         assert name in t and (SITE / "data" / name).exists(), name
+
+
+def test_statement_adds_up_and_shows_on_each_hub():
+    """The ledger statement reconciles line by line, and the front page, Revenue, Spending and Transfers all carry it,
+    each hub with its own line marked."""
+    import sys
+    sys.path.insert(0, str(SITE.parent / "scripts"))
+    from atlas import ledger as L, overview, statement
+    S = statement.build(overview.Overview(L.Ledger()).budget_page())
+    v = {l["label"]: statement.money(l["v"]) for l in S["lines"]}
+    end = v["Beginning balance"] + v["Net receipts"] - v["Transfers out"] + v["Transfers in"] - v["Appropriations"]
+    assert abs(end - v["Ending balance"]) <= statement.TOLERANCE
+    assert abs(v["Ending balance"] - v["3% minimum reserve"] - statement.money(S["result"]["v"])) <= statement.TOLERANCE
+    for page, on in (("index.html", None), ("revenue.html", "Net receipts"), ("spending.html", "Appropriations"),
+                     ("transfers.html", "Transfers out")):
+        t = (SITE / page).read_text(encoding="utf-8")
+        assert 'class="stmt' in t and S["result"]["v"] in t, page
+        if on:
+            assert re.search(r'class="sline on"[^>]*>.*?<span class="slab">' + on, t, re.S), page
+
+
+def test_updates_feed_is_dated_and_linked():
+    t = (SITE / "index.html").read_text(encoding="utf-8")
+    latest = re.search(r'<section class="block" id="latest">(.*?)</section>', t, re.S).group(1)
+    for href in re.findall(r'href="([^"#]+)"', latest):
+        assert (SITE / href).exists(), href

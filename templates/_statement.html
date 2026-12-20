@@ -1,0 +1,9 @@
+{# The ledger statement. highlight: the key of the line(s) this page is about, or none on the front page. #}
+{% macro statement(S, root, highlight=None) %}
+<div class="stmt{% if highlight %} focus{% endif %}">
+{% for l in S.lines %}<a class="sline{% if l.strong %} strong{% endif %}{% if highlight and l.key == highlight %} on{% endif %}" href="{{ root }}{{ l.href }}">
+<span class="op" aria-hidden="true">{{ l.op }}</span><span class="sl"><span class="slab">{{ l.label }}</span><span class="ssub">{{ l.sub }}</span></span><span class="sv">{{ l.v }}</span></a>
+{% endfor %}<div class="sline result"><span class="op" aria-hidden="true">=</span><span class="sl"><span class="slab">{{ S.result.label }}</span></span><span class="sv">{{ S.result.v }}</span></div>
+<p class="note">Fiscal Office status of {{ S.as_of }}, {{ S.fy }}.</p>
+</div>
+{% endmacro %}

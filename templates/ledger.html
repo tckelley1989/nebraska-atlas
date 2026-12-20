@@ -1,15 +1,62 @@
 {% extends "base.html" %}
+{% from "_statement.html" import statement %}
 {% block hero %}
 <section class="hero lhero"><div class="wrap">
-<p class="crumb">Fiscal Office status of {{ O.as_of }}</p>
+<div class="lead2">
+<div class="lead2-text">
+<p class="kick">{{ L.kicker }}</p>
 <h1 class="wide">{{ L.headline }}</h1>
 <p class="herolead">{{ L.lead }}</p>
-<div class="heads">
-{% for c in O.heads %}<a class="headcard{% if c.dark %} dark{% endif %}" href="{{ root }}{{ c.href }}">
-<span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span>{% if c.more %}<span class="hm">{{ c.more }}</span>{% endif %}<span class="hl">{{ c.link }}</span></a>
+<a class="more" href="{{ root }}moved.html">See how we got here →</a>
+</div>
+<figure class="gapbars" role="img" aria-label="Short of the 3 percent minimum reserve: {{ G.law }} under current law, {{ G.pending }} with pending requests">
+<figcaption class="gb-title">Short of the 3% minimum reserve</figcaption>
+<div class="gb"><div class="gb-row"><span>Current law</span><b>{{ G.law }}</b></div><div class="gb-track"><div class="gb-bar law" style="width:{{ G.law_w }}%"></div></div></div>
+<div class="gb"><div class="gb-row"><span>With pending requests</span><b>{{ G.pending }}</b></div><div class="gb-track"><div class="gb-bar pend" style="width:100%"></div></div></div>
+<p class="note">Fiscal Office status of {{ O.as_of }}</p>
+</figure>
+</div>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block" id="statement">
+<h2 class="sect">How the gap adds up</h2>
+<div class="stmtrow">
+{{ statement(S, root) }}
+<aside class="balance">
+<p class="kick">Balance the Budget</p>
+<p class="bal-text">The next budget starts {{ O.reserve.gap_next }} short. Move the levers and watch the bottom line move.</p>
+<a class="btn-light" href="{{ root }}fix.html">Try it</a>
+</aside>
+</div>
+<p class="note">The separate Cash Reserve is projected at {{ O.reserve.crf_now }} on June 30, {{ O.reserve_year }}. The next budget, FY2027-28 and FY2028-29, starts {{ O.reserve.gap_next }} short under the Fiscal Office estimate. <a href="{{ root }}next.html">The next budget</a></p>
+</section>
+
+{% if U %}<section class="block" id="latest">
+<h2 class="sect">Latest</h2>
+{% for u in U %}{% if loop.first %}<a class="upd feat" href="{{ root }}{{ u.href }}"><div class="upd-art">{{ u.art|safe }}</div><div><p class="upd-meta">{{ u.date }}, {{ u.year }} · <span>{{ u.tag }}</span></p><h3>{{ u.headline }}</h3><p class="upd-sum">{{ u.summary }}</p></div></a>
+{% else %}<a class="upd" href="{{ root }}{{ u.href }}"><span class="upd-date">{{ u.date }}, {{ u.year }}</span><div><p class="upd-meta"><span>{{ u.tag }}</span></p><h3>{{ u.headline }}</h3></div></a>
+{% endif %}{% endfor %}
+</section>{% endif %}
+
+<section class="block" id="parts">
+<h2 class="sect">Follow each part</h2>
+<div class="sections">
+{% for c in C %}<a class="part" href="{{ root }}{{ c.href }}">{{ c.art|safe }}<p class="upd-meta"><span>{{ c.kick }}</span></p><h3>{{ c.title }}</h3><p>{{ c.text }}</p></a>
 {% endfor %}</div>
-<p class="reservenote"><b>What "short of the reserve" means.</b> State law requires the Governor's and the Legislature's budgets to leave a reserve of at least 3% of appropriations (Neb. Rev. Stat. 81-125.01). The General Fund doesn't run out. Under current law it ends June 2027 with {{ O.reserve.end }}, short of the {{ O.reserve.need }} the reserve requires. The separate Cash Reserve is projected at {{ O.reserve.crf_now }} in June 2027, which {% if O.reserve.covers_now %}covers{% else %}doesn't cover{% endif %} this budget's {{ O.reserve.gap_now }}. By June 2029 it is projected at {{ O.reserve.crf_next }}, which {% if O.reserve.covers_next %}covers{% else %}doesn't cover{% endif %} the next budget's {{ O.reserve.gap_next }}.</p>
-<div class="chartcard" id="history" data-source="Source: Legislative Fiscal Office, General Fund financial status reports, 1997 to {{ O.as_of }}.">
+</section>
+
+{% if Q %}<section class="block" id="bills">
+<div class="sect-row"><h2 class="sect">Largest General Fund effects, {{ Q.name }}</h2><span class="quiet">Fiscal Analyst estimates, per bill</span></div>
+<div class="scroll"><table class="data bills">
+<thead><tr><th>Bill</th><th>What it does</th><th class="num">General Fund effect</th></tr></thead>
+<tbody>{% for b in Q.largest[:3] %}<tr><th scope="row"><a href="{{ b.url }}">{{ b.bill }}</a></th><td class="bt">{{ b.title }}</td><td class="num"><b>{{ b.effect }}</b><span class="quiet nd">Fiscal note of {{ b.note }}</span></td></tr>
+{% endfor %}</tbody></table></div>
+<a class="more" href="{{ root }}session.html">Every bill and key date →</a>
+</section>{% endif %}
+
+<section class="block" id="history">
+<div class="chartcard" id="historycard" data-source="Source: Legislative Fiscal Office, General Fund financial status reports, 1997 to {{ O.as_of }}.">
 <div class="chead"><div><h2>Money in and money out, every year since 1997</h2>
 <p class="quiet">General Fund net revenues against appropriations. Tap a year for its numbers.</p></div>
 <div class="ctools"><div class="seg" role="group" aria-label="Units">
@@ -24,13 +71,12 @@
 <p class="note" id="lnote" hidden>Recession dates from the National Bureau of Economic Research, shaded by the fiscal years they touch. Ending balances are the Fiscal Office's, as last printed. The reserve test applies at the end of each two-year budget.</p>
 <noscript><p class="note">The chart needs JavaScript. The figures for each year are on its own page under <a href="{{ root }}years/FY2026-27.html">Year by year</a>.</p></noscript>
 </div>
-</div></section>
+</section>
 <script id="ledger-data" type="application/json">{{ O.chart|safe }}</script>
 <script src="{{ root }}assets/ledger-chart.js" defer></script>
-{% endblock %}
-{% block main %}
+
 <section class="block" id="explore">
-<h2 class="sect">Inside the Ledger</h2>
+<h2 class="sect">More in the Ledger</h2>
 <ul class="contents">
 {% for t in tiles %}<li><a href="{{ root }}{{ t.href }}">{{ t.title }}</a><span>{{ t.text }}</span></li>
 {% endfor %}</ul>

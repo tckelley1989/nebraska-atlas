@@ -48,7 +48,7 @@ def test_no_dashes_or_semicolons_in_prose():
 
 
 def test_the_check_reads_prose():
-    assert any("short of the reserve" in t for t in prose("index.html"))
+    assert any("short of its minimum reserve" in t for t in prose("index.html"))
 
 
 def test_no_bracketed_placeholders():

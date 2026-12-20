@@ -1,12 +1,17 @@
 {% extends "base.html" %}
+{% from "_statement.html" import statement %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Transfers</p>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}spending.html">Spending</a> · Transfers</p>
 <h1 class="wide">Sent to other funds</h1>
 <p class="herolead">Money leaves the General Fund through two doors. An appropriation is spending a budget bill authorizes for a department. A cash transfer is money a law moves into another fund, which then pays property tax credits or aid. Both leave the General Fund the same way; this page is about the second door, and about the Cash Reserve.</p>
 </div></section>
 {% endblock %}
 {% block main %}
+{% if ST %}<section class="block" id="statement">
+<h2 class="sect">Where transfers sit in the budget</h2>
+{{ statement(ST, root, "transfers") }}
+</section>{% endif %}
 <section class="block">
 <div class="doors">
 <div class="door app"><span class="hk">Door 1 · Appropriation</span><p><b>Spending a budget bill authorizes</b> for a department from the General Fund. The status sheet counts it as spending: <b class="num">{{ T.doors.approps }}</b> in FY2026-27 under current law, plus {{ T.doors.pending }} in agency requests not yet law.</p></div>
@@ -43,7 +48,7 @@
 <div class="fv"><div><span class="hk">FY2026-27</span><b class="num">{{ f.now }}</b></div><div><span class="hk">FY2028-29 est.</span><b class="num">{{ f.later }}</b></div></div>
 <dl><dt>Created by</dt><dd>{{ f.law }}</dd><dt>Who gets it</dt><dd>{{ f.who }}</dd><dt>How it's set</dt><dd>{{ f.how }}</dd><dt>Kind</dt><dd>{{ f.kind }}</dd><dt>First transfer</dt><dd>{{ f.first }}</dd></dl>
 </div>{% endfor %}</div>
-<p class="note">Fund amounts by year from the Fiscal Office's 2026 report, Table 13. Two of the four pay aid that a department would otherwise get by appropriation; see <a href="{{ root }}spending.html">Departments</a> for where each one lands.</p>
+<p class="note">Fund amounts by year from the Fiscal Office's 2026 report, Table 13. Two of the four pay aid that a department would otherwise get by appropriation; see <a href="{{ root }}spending.html">Spending</a> for where each one lands.</p>
 </section>
 
 <section class="block" id="cash-reserve">

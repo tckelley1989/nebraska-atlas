@@ -1,12 +1,18 @@
 {% extends "base.html" %}
+{% from "_statement.html" import statement %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Departments · {{ S.fy }}</p>
-<h1 class="wide">Departments</h1>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · Spending · {{ S.fy }}</p>
+<h1 class="wide">Spending</h1>
+<p class="herolead">Money leaves the General Fund two ways: appropriations to departments, below, and <a href="{{ root }}transfers.html">transfers to other funds</a>.</p>
 {% if S.lead %}<p class="herolead">{{ S.lead }}</p>{% endif %}
 </div></section>
 {% endblock %}
 {% block main %}
+{% if ST %}<section class="block" id="statement">
+<h2 class="sect">Where appropriations sit in the budget</h2>
+{{ statement(ST, root, "appropriations") }}
+</section>{% endif %}
 {% if DL %}<section class="block" id="largest">
 <h2 class="sect">The largest General Fund agencies</h2>
 <div class="dlist">

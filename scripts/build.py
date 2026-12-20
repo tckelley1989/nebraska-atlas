@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
+from atlas import statement, updates, art  # noqa: E402
 from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers, fix  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
@@ -25,10 +26,10 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 0H30V15Z" fill="#4b6777"/><path d="M15 0L15 15H30Z" fill="#f3eee6"/>'
          '<path d="M0 15H15V30Z" fill="#f3eee6"/><path d="M0 15V30H15Z" fill="#4b6777"/>'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
-NAV = [("The Ledger", "index.html", "ledger"), ("This budget", "budget.html", "budget"), ("Next budget", "next.html", "next"),
-       ("Every year", "years/FY2026-27.html", "years"), ("Revenue", "revenue.html", "revenue"), ("Transfers", "transfers.html", "transfers"),
-       ("Departments", "spending.html", "spending"), ("Fix the budget", "fix.html", "fix"),
+# Four sections and one tool. Every other page sits under one of them (base.html maps each page's section to its parent).
+NAV = [("Budget", "index.html", "ledger"), ("Revenue", "revenue.html", "revenue"), ("Spending", "spending.html", "spending"),
        ("The Legislature", "session.html", "session")]
+CTA = ("Balance the Budget", "fix.html", "fix")
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html"), ("Methods and data", "methods.html")]
 
 
@@ -50,7 +51,7 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     built = datetime.fromisoformat(a.manifest["built_utc"]).strftime("%B %-d, %Y")
-    common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, foot=FOOT, built=built)
+    common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, cta=CTA, foot=FOOT, built=built)
 
     def write(path, template, **ctx):
         depth = path.count("/")
@@ -106,17 +107,35 @@ def main():
                      text="The 2027 session's bills and what each one does to the General Fund."),
                 dict(href="counties.html", title="County economies",
                      text="Population and jobs in each of the 93 counties, with income and property taxes alongside.")]
-            write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=O.front(), tiles=tiles)
-            write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=O.budget_page())
+            B = O.budget_page()
+            S = statement.build(B)              # fails the build if the status lines stop adding up
+            OF = O.front()
+            OF["reserve_year"] = int(B["fy"][2:6]) + 1
+            law, pend = statement.money(B["short_law"]), statement.money(B["short"])
+            G = dict(law=f"${abs(law):,.1f}M", pending=f"${abs(pend):,.1f}M", law_w=round(100 * law / pend, 1))
+            L = dict(kicker=f"This budget · ends June 30, {OF['reserve_year']}",
+                     headline=f"Nebraska’s budget is ${abs(law):,.1f} million short of its minimum reserve",
+                     lead=(f"That is the gap under current law. Funding pending agency requests of {B['pending']} "
+                           f"would push it to ${abs(pend):,.1f} million."))
+            C = [dict(href="revenue.html", art=art.svg("revenue"), kick="Revenue", title="Money coming in",
+                      text="Taxes and receipts, the forecast, and the bills that change them."),
+                 dict(href="spending.html", art=art.svg("spending"), kick="Spending · Appropriations", title="Money budgeted for departments",
+                      text="What each department gets, over time, with state aid to schools under Education."),
+                 dict(href="transfers.html", art=art.svg("transfers"), kick="Spending · Transfers", title="Money moved in and out of the General Fund",
+                      text="Transfers both ways, kept apart from appropriations.")]
+            Q = session.page() if session.available() else None
+            write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=L, O=OF, S=S, G=G, C=C,
+                  U=updates.load(), Q=Q, tiles=tiles)
+            write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=B)
             if revenue.available():
-                write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page())
+                write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page(), ST=S)
             if fix.available():
                 F = fix.page(O)
-                write("fix.html", "fix.html", title="Fix the budget", section="fix", F=F)
+                write("fix.html", "fix.html", title="Balance the Budget", section="fix", F=F)
                 (OUT / "data").mkdir(parents=True, exist_ok=True)
                 (OUT / "data" / "fix_levers.json").write_text(F["json"], encoding="utf-8")
             if transfers.available():
-                write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page())
+                write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page(), ST=S)
             write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P)
             for y_ in O.years:
                 write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))
@@ -127,7 +146,8 @@ def main():
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=None, tiles=[])
         TR = transfers.Transfers(O) if O and transfers.available() else None
         DG = [O.dept_growth(b, transfers.dept_xfers(TR)) for b in ("FY2018-19", "FY2008-09")] if O else None
-        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None, DG=DG)
+        write("spending.html", "spending.html", title="Departments", section="spending", S=led.spending(), DL=O.dept_list() if O else None, DG=DG,
+              ST=statement.build(O.budget_page()) if O else None)
         if session.available():
             write("session.html", "session.html", title="The Legislature", section="session", P=session.page(), W=overview.WATCH,
                   description="Every bill in the Nebraska Legislature's latest session: where it stands, who introduced it "

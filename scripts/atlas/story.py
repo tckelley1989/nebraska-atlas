@@ -81,10 +81,20 @@ def bars(items, scale=None):
              "side": "neg" if v < 0 else "pos"} for k, v in items]
 
 
+# The bridge file's current year comes from the last budget report. When the Fiscal Office posts a newer status, the
+# front page, the statement and the year pages use it, so this page must too: use_status() puts that status's
+# lines in the current year's row, in dollars of the year, FY2025-26 dollars and per resident, with the same
+# deflator and population the year pages use. Without it the site would show two splits of the same change.
+STATUS_COLS = {"net_receipts": "receipts", "transfers_out": "transfers", "other_revenue_adjustments": "other",
+               "gf_appropriations": "approps", "gf_net_revenues": "netrev"}
+
+
 class Story:
-    def __init__(self, led):
+    def __init__(self, led, O=None):
         self.led = led
         self.bridge = {r["fiscal_year"]: r for r in _read("ledger_bridge.csv")}
+        if O is not None:
+            self.use_status(O)
         self.rev = _read("ledger_revisions.csv")
         self.est = _read("ledger_estimates.csv")
         self.ongoing = _read("ledger_ongoing.csv")
@@ -92,6 +102,20 @@ class Story:
         self.transfers = defaultdict(dict)
         for r in _read("ledger_transfers.csv"):
             self.transfers[r["fiscal_year"]][r["fund"]] = float(r["value"])
+
+    def use_status(self, O):
+        y = O.year(TARGET)
+        row = dict(self.bridge[TARGET])
+        vals = {c: y[k] * 1e6 for c, k in STATUS_COLS.items()}
+        vals["balance"] = vals["gf_net_revenues"] - vals["gf_appropriations"]
+        for c, v in vals.items():
+            row[c] = v
+            row[c + "_real"] = v * y["rf"]
+            row[c + "_real_per_resident"] = v * y["rf"] / y["pop"]
+        row["population"] = y["pop"]
+        row["source_report"] = f"status {O.front()['as_of']}"
+        self.bridge[TARGET] = row
+        self.status_as_of = O.front()["as_of"]
 
     def b(self, fy, col):
         return float(self.bridge[fy][col] or 0)

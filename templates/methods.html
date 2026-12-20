@@ -12,7 +12,7 @@
 <h2 class="sect">Reading the pages</h2>
 <div class="two">
 <div>
-<p><b>The Ledger</b> is the state's General Fund: money in, money out, the reserve and the gap. <b>Departments</b> breaks spending down by area, department and program. Every county and every school system has a map for each measure and a profile page of its own.</p>
+<p><b>Budget</b> is the state's General Fund: the ledger statement, the gap to the minimum reserve and how it got there. <b>Revenue</b> is money coming in. <b>Spending</b> is money going out, as appropriations to departments and as transfers to other funds. <b>The Legislature</b> follows each session's bills and what each one moves. <b>Balance the Budget</b> lets you change the lines yourself. Every county and every school system has a map for each measure and a profile page of its own.</p>
 <p>Each county and school system profile leads with eight key measures. The diamond on each tile places it among all systems or all counties, lowest at the left; the tick marks the median. Hover over or tab to a measure's name for its definition.</p>
 <p>Every change carries a sign. Money over time is in 2019 dollars unless the label says otherwise.</p>
 </div>
@@ -23,7 +23,7 @@
 <span><span class="sw change7-5"></span><span class="sw change7-6"></span><span class="sw change7-7"></span></span> Rose</p>
 <p class="legend"><span>{% for i in range(1, 7) %}<span class="sw howmuch6-{{ i }}"></span>{% endfor %}</span> How much: less to more</p>
 <p class="legend"><span class="sw state"></span> State money <span class="sw" style="background:var(--credits)"></span> Property tax credits <span class="sw" style="background:var(--local)"></span> Local money</p>
-<p class="quiet">Rust means down and slate means up; neither means good or bad. Each map uses one color ramp with its legend on screen, and the breaks are fixed, so a place changes color only when its data changes.</p>
+<p class="quiet">On budget pages, terracotta marks a shortfall below the minimum reserve and is used for nothing else. On maps, rust means down and slate means up; neither means good or bad. Each map uses one color ramp with its legend on screen, and the breaks are fixed, so a place changes color only when its data changes.</p>
 </div>
 </div>
 </section>

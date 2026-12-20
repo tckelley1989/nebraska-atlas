@@ -79,7 +79,7 @@
 <article class="tile"><h3>of FY2027-29 net revenues ({{ Z.rev }})</h3><p class="big">{{ Z.share_rev }}</p></article>
 <article class="tile"><h3>per resident, at the {{ Z.pop_fy }} population estimate</h3><p class="big">{{ Z.per_res }}</p></article>
 </div>
-<div class="bars">
+<div class="bars" role="img" aria-label="Sizes compared with the shortfall: {% for z in Z.rows %}{{ z.label }} {{ z.value }}; {% endfor %}">
 {% for z in Z.rows %}<div class="brow"><span class="bl">{{ z.label }}</span><div class="btrack"><div class="bar {{ 'ink' if z.ref else 'state' }}" style="width:{{ z.w }}%"></div></div><b>{{ z.value }}</b></div>
 {% endfor %}</div>
 <p class="note">Sizes only, from different parts of the ledger; some overlap, and none is ranked or recommended. The dark bar is the shortfall. Fiscal Office status of {{ Z.as_of }}; credit fund transfers from the 2026 session report.</p>

@@ -46,12 +46,17 @@
 {% endfor %}</div>
 </section>
 
-{% if Q %}<section class="block" id="bills">
-<div class="sect-row"><h2 class="sect">Largest General Fund effects, {{ Q.name }}</h2><span class="quiet">Fiscal Analyst estimates, per bill</span></div>
+{% set QB = Q.proposed if (Q and not Q.ended and Q.proposed) else (Q.largest if Q else []) %}
+{% if QB %}<section class="block" id="bills">
+<div class="sect-row"><h2 class="sect">{% if Q and not Q.ended and Q.proposed %}Biggest bills in front of the {{ Q.name }}{% else %}Largest General Fund effects, {{ Q.name }}{% endif %}</h2><span class="quiet">Fiscal Analyst estimates, per bill, {{ Q.fy }}</span></div>
 <div class="scroll"><table class="data bills">
-<thead><tr><th>Bill</th><th>What it does</th><th class="num">General Fund effect</th></tr></thead>
-<tbody>{% for b in Q.largest[:3] %}<tr><th scope="row"><a href="{{ b.url }}">{{ b.bill }}</a></th><td class="bt">{{ b.title }}</td><td class="num"><b>{{ b.effect }}</b><span class="quiet nd">Fiscal note of {{ b.note }}</span></td></tr>
+<thead><tr><th>Bill</th><th>What it does</th><th>Moves</th><th class="num">General Fund effect</th></tr></thead>
+<tbody>{% for b in QB[:3] %}<tr><th scope="row"><a href="{{ b.url }}">{{ b.bill }}</a></th><td class="bt">{{ b.title }}</td><td class="moves">{{ b.moves|join(", ") }}</td><td class="num"><b>{{ b.effect }}</b><span class="quiet nd">Fiscal note of {{ b.note }}</span></td></tr>
 {% endfor %}</tbody></table></div>
+<a class="more" href="{{ root }}session.html">Every bill and key date →</a>
+</section>{% elif Q %}<section class="block" id="bills">
+<div class="sect-row"><h2 class="sect">{{ Q.name }}</h2></div>
+<p>{{ Q.lead }} No bill has a priced fiscal note yet.</p>
 <a class="more" href="{{ root }}session.html">Every bill and key date →</a>
 </section>{% endif %}
 

@@ -10,7 +10,7 @@
   var PROPS = ["fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "opacity",
     "fill-opacity", "stroke-opacity", "font-size", "font-weight", "font-family", "font-style", "text-anchor",
     "dominant-baseline", "letter-spacing"];
-  var SITE = "The Nebraska Ledger · tckelley1989.github.io/nebraska-atlas";
+  var SITE = "The Nebraska Ledger · tckelley1989.github.io/nebraska-ledger";
 
   function mk(tag, attrs, text) {
     var e = document.createElementNS(NS, tag);

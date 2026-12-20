@@ -135,3 +135,11 @@ def test_updates_feed_is_dated_and_linked():
     latest = re.search(r'<section class="block" id="latest">(.*?)</section>', t, re.S).group(1)
     for href in re.findall(r'href="([^"#]+)"', latest):
         assert (SITE / href).exists(), href
+
+
+def test_asset_links_carry_a_version_stamp():
+    """A browser that cached an older stylesheet must fetch the new one, so every CSS and JS link is stamped."""
+    for p in ("index.html", "revenue.html", "system/28-0001.html"):
+        t = (SITE / p).read_text(encoding="utf-8")
+        links = re.findall(r'assets/[^"]+\.(?:css|js)[^"]*"', t)
+        assert links and all("?v=" in l for l in links), p

@@ -41,7 +41,7 @@ def page_data(level, key):
     """The page's own data merged with the shared files it loads, as dive.js does."""
     t = mpage(level, key).read_text(encoding="utf-8")
     d = json.loads(re.search(r'<script id="dive-data" type="application/json">(.*?)</script>', t, re.S).group(1))
-    for src in re.findall(r'<script src="\.\./assets/(dive-(?:places|formula|ptax)[a-z-]*\.js)"', t):
+    for src in re.findall(r'<script src="\.\./assets/(dive-(?:places|formula|ptax)[a-z-]*\.js)(?:\?v=[0-9a-f]+)?"', t):
         body = (SITE / "assets" / src).read_text(encoding="utf-8")
         shared = json.loads(body[body.index("=") + 1:-1])
         for c, p in d["places"].items():

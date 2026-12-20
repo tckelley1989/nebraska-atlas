@@ -83,29 +83,29 @@ def main():
         P = story.Story(led).page() if story.available() else None
         O = overview.Overview(led) if overview.available() else None
         if O:
-            tiles = [
-                dict(href="moved.html", title="How we got here", fig=P["moved"]["median"] if P else "", cls="rust",
-                     text="What changed the balance. The figure is the typical move in a two-year budget's balance from its first estimate to its last, since 1997."),
-                dict(href="years/FY2026-27.html", title="Every year since 1997", fig=f"{len(O.years)} years", cls="rust",
-                     text="Each fiscal year's ledger, line by line, and what changed between it and today."),
-                dict(href="budget.html", title="This budget, line by line", fig=O.budget_page()["compare"][3]["now"], cls="ink",
-                     text="FY2026-27 appropriations, every line of the latest status, and receipts so far."),
-                dict(href="next.html", title="The next budget", fig=O.next_page()["short"], cls="ink",
-                     text="The FY2027-29 forecasts, line by line, and how big the gap is."),
-                dict(href="revenue.html", title="Where the money comes from", fig=revenue.Revenue(O).page()["cards"][1]["v"] + " income tax" if revenue.available() else "", cls="slate",
-                     text="Receipts by tax since 1997, growth from the economy and from law changes, and every session's revenue bills."),
-                dict(href="transfers.html", title="Sent to other funds", fig=overview.m1(O.year("FY2026-27")["transfers"]), cls="ink",
-                     text="Cash the law moves out of the General Fund for property tax credits and aid, and the Cash Reserve."),
-                dict(href="spending.html", title="Where the money goes", fig=f"{len(overview.DEPTS)} largest agencies", cls="slate",
-                     text="Each department: what it spends on, its programs and what each session changed."),
-                dict(href="property-tax.html", title="Property tax relief", fig=P["ptax"]["now_share"] if P else "", cls="tan",
-                     text="State credits as a share of all local property taxes levied, read as spending and as a tax cut."),
-                dict(href="spending/dept-013.html", title="Education and state aid to schools", fig="244 systems", cls="teal",
-                     text="TEEOSA, special education and each school system's page."),
-                dict(href="session.html", title="The Legislature", fig="Jan. 6, 2027", cls="ink",
-                     text="Bills, their General Fund effect, and the key dates of the 2027 session."),
-                dict(href="counties.html", title="The economy that pays for it", fig="93 counties", cls="slate",
-                     text="Population, jobs, wages, income and property taxes for every county.")]
+            tiles = [   # the front page's table of contents
+                dict(href="moved.html", title="How we got here",
+                     text="What changed the yearly balance since FY2018-19, and how far each budget's estimate has moved since 1997."),
+                dict(href="budget.html", title="This budget, line by line",
+                     text="The Fiscal Office's latest status for FY2026-27, with receipts so far this year."),
+                dict(href="next.html", title="The next budget",
+                     text="The forecast for FY2027-28 and FY2028-29, and the size of the gap."),
+                dict(href="years/FY2026-27.html", title="Year by year",
+                     text=f"The ledger for each of the {len(O.years)} fiscal years since 1997."),
+                dict(href="revenue.html", title="Where the money comes from",
+                     text="Receipts by tax since 1997, and the revenue bills passed in each session."),
+                dict(href="transfers.html", title="Transfers out",
+                     text="Money the law moves out of the General Fund, most of it for property tax credits."),
+                dict(href="spending.html", title="Where the money goes",
+                     text=f"The {len(overview.DEPTS)} largest agencies, their programs and what each session changed."),
+                dict(href="property-tax.html", title="Property tax relief",
+                     text="The state's credits counted two ways, as spending and as a tax cut."),
+                dict(href="spending/dept-013.html", title="Education and state aid to schools",
+                     text="School aid through TEEOSA, with a page for each of the 244 school systems."),
+                dict(href="session.html", title="The Legislature",
+                     text="The 2027 session's bills and what each one does to the General Fund."),
+                dict(href="counties.html", title="County economies",
+                     text="Population and jobs in each of the 93 counties, with income and property taxes alongside.")]
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=O.front(), tiles=tiles)
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=O.budget_page())
             if revenue.available():

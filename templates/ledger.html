@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block hero %}
 <section class="hero lhero"><div class="wrap">
-<p class="crumb">Nebraska's General Fund · status of {{ O.as_of }}</p>
+<p class="crumb">Fiscal Office status of {{ O.as_of }}</p>
 <h1 class="wide">{{ L.headline }}</h1>
 <p class="herolead">{{ L.lead }}</p>
 <div class="heads">
 {% for c in O.heads %}<a class="headcard{% if c.dark %} dark{% endif %}" href="{{ root }}{{ c.href }}">
-<span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span>{% if c.more %}<span class="hm">{{ c.more }}</span>{% endif %}<span class="hl">{{ c.link }} ›</span></a>
+<span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span>{% if c.more %}<span class="hm">{{ c.more }}</span>{% endif %}<span class="hl">{{ c.link }}</span></a>
 {% endfor %}</div>
-<p class="reservenote"><b>What "short of the reserve" means.</b> State law (Neb. Rev. Stat. 81-125.01) requires the Governor's and the Legislature's budgets to keep a reserve of at least 3% of appropriations. Short of it is not the same as running out of money: under current law this budget ends June 2027 with {{ O.reserve.end }} in the General Fund, below the {{ O.reserve.need }} the reserve calls for. The separate Cash Reserve is projected at {{ O.reserve.crf_now }} in June 2027, {% if O.reserve.covers_now %}enough to cover this budget's {{ O.reserve.gap_now }}{% else %}not enough to cover this budget's {{ O.reserve.gap_now }}{% endif %}, and at {{ O.reserve.crf_next }} in June 2029, {% if O.reserve.covers_next %}enough{% else %}not enough{% endif %} to cover the next budget's {{ O.reserve.gap_next }}.</p>
+<p class="reservenote"><b>What "short of the reserve" means.</b> State law requires the Governor's and the Legislature's budgets to leave a reserve of at least 3% of appropriations (Neb. Rev. Stat. 81-125.01). The General Fund doesn't run out. Under current law it ends June 2027 with {{ O.reserve.end }}, short of the {{ O.reserve.need }} the reserve requires. The separate Cash Reserve is projected at {{ O.reserve.crf_now }} in June 2027, which {% if O.reserve.covers_now %}covers{% else %}doesn't cover{% endif %} this budget's {{ O.reserve.gap_now }}. By June 2029 it is projected at {{ O.reserve.crf_next }}, which {% if O.reserve.covers_next %}covers{% else %}doesn't cover{% endif %} the next budget's {{ O.reserve.gap_next }}.</p>
 <div class="chartcard" id="history" data-source="Source: Legislative Fiscal Office, General Fund financial status reports, 1997 to {{ O.as_of }}.">
 <div class="chead"><div><h2>Money in and money out, every year since 1997</h2>
-<p class="quiet">General Fund net revenues against appropriations. Point at or tap a year to read it.</p></div>
+<p class="quiet">General Fund net revenues against appropriations. Tap a year for its numbers.</p></div>
 <div class="ctools"><div class="seg" role="group" aria-label="Units">
 <button type="button" data-unit="nominal" aria-pressed="true">Dollars of each year</button><button type="button" data-unit="real" aria-pressed="false">Adjusted for inflation</button><button type="button" data-unit="person" aria-pressed="false">Per person</button></div>
 <div class="chips" role="group" aria-label="Add to the chart"><span class="quiet">Add:</span>
@@ -22,7 +22,7 @@
 <div id="lstrip" class="lstrip" hidden></div>
 <ol id="lawkey" class="lawkey" hidden></ol>
 <p class="note" id="lnote" hidden>Recession dates from the National Bureau of Economic Research, shaded by the fiscal years they touch. Ending balances are the Fiscal Office's, as last printed; the reserve test applies at the end of each two-year budget.</p>
-<noscript><p class="note">The chart needs JavaScript. Every year's figures are on its own page under <a href="{{ root }}years/FY2026-27.html">Every year</a>.</p></noscript>
+<noscript><p class="note">The chart needs JavaScript. The figures for each year are on its own page under <a href="{{ root }}years/FY2026-27.html">Year by year</a>.</p></noscript>
 </div>
 </div></section>
 <script id="ledger-data" type="application/json">{{ O.chart|safe }}</script>
@@ -30,10 +30,10 @@
 {% endblock %}
 {% block main %}
 <section class="block" id="explore">
-<h2 class="sect">Explore the ledger</h2>
-<div class="tilesx">
-{% for t in tiles %}<a class="xtile {{ t.cls }}" href="{{ root }}{{ t.href }}"><b>{{ t.title }}</b><span class="xfig">{{ t.fig }}</span><span class="quiet">{{ t.text }}</span><span class="hl">Open ›</span></a>
-{% endfor %}</div>
-<p class="note">Figures from the Legislative Fiscal Office's status of {{ O.as_of }} and its budget reports since 1997, the Department of Revenue and NDE. Every page lists its sources and links its data on the <a href="{{ root }}about.html#downloads">About</a> page.</p>
+<h2 class="sect">Inside the Ledger</h2>
+<ul class="contents">
+{% for t in tiles %}<li><a href="{{ root }}{{ t.href }}">{{ t.title }}</a><span>{{ t.text }}</span></li>
+{% endfor %}</ul>
+<p class="note">Figures come from the Legislative Fiscal Office's status of {{ O.as_of }} and its budget reports since 1997, with receipts from the Department of Revenue and school data from NDE. The sources and data files for each page are listed on the <a href="{{ root }}about.html#downloads">About</a> page.</p>
 </section>
 {% endblock %}

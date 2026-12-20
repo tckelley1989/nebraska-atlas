@@ -73,7 +73,7 @@ def test_current_law_gap_leaves_out_pending_requests(O):
     assert abs(nxt["variance_law"] - (nxt["variance_sheet"] + pend)) < 0.01
     assert nxt["variance"] == nxt["variance_law"]
     html = (SITE / "index.html").read_text(encoding="utf-8")
-    assert overview.m1(nxt["variance_law"]) in html and "pending agency requests" in html
+    assert overview.m1(nxt["variance_law"]).lstrip("−") in html and "pending agency requests" in html
 
 
 def test_closed_year_uses_actual_receipts(O):

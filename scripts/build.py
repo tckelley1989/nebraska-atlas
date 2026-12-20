@@ -92,8 +92,8 @@ def main():
         econ = [x for x in fl if x["topic"] == "economy"]
         schools_ctx = {"findings": [x for x in fl if x["topic"] == "schools" and not x["synthesis"]]}
         econ_tiles = [t for t, r in zip(state_tiles, a.key_eight("county")) if r["key"] != "sch_aid_ps"]   # school aid lives under Education
-        P = story.Story(led).page() if story.available() else None
         O = overview.Overview(led) if overview.available() else None
+        P = story.Story(led, O).page() if story.available() else None   # current year from the same status as O
         if O:
             tiles = [   # the front page's table of contents
                 dict(href="moved.html", title="How we got here",

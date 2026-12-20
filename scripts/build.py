@@ -13,6 +13,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
+import hashlib
+import re
 from atlas import statement, updates, art  # noqa: E402
 from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers, fix  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
@@ -30,6 +32,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
 NAV = [("Budget", "index.html", "ledger"), ("Revenue", "revenue.html", "revenue"), ("Spending", "spending.html", "spending"),
        ("The Legislature", "session.html", "session")]
 CTA = ("Balance the Budget", "fix.html", "fix")
+ASSET_LINK = re.compile(r'(assets/[^"?]+\.(?:css|js))"')
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html"), ("Methods and data", "methods.html")]
 
 
@@ -53,9 +56,17 @@ def main():
     built = datetime.fromisoformat(a.manifest["built_utc"]).strftime("%B %-d, %Y")
     common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, cta=CTA, foot=FOOT, built=built)
 
+    # Every stylesheet and script link carries a version stamp, so a browser holding an older copy fetches the new one.
+    stamp = hashlib.sha1()
+    for f in sorted(list((ROOT / "templates").glob("*.css")) + list((ROOT / "templates").glob("*.js")) + [ROOT / "design" / "tokens.css"]):
+        stamp.update(f.read_bytes())
+    stamp.update(a.manifest["built_utc"].encode())
+    asset_v = stamp.hexdigest()[:10]
+
     def write(path, template, **ctx):
         depth = path.count("/")
         html = env.get_template(template).render(root="../" * depth, **common, **ctx)
+        html = ASSET_LINK.sub(lambda m: f'{m.group(1)}?v={asset_v}"', html)
         (OUT / path).write_text(html, encoding="utf-8")
 
     f = facts.build(a)

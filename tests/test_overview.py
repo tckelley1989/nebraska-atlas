@@ -57,7 +57,7 @@ def test_front_page_chart_data(O):
     m = re.search(r'<script id="ledger-data" type="application/json">(.*?)</script>', html, re.S)
     d = json.loads(m.group(1))
     assert len(d["years"]) == len(O.years) and d["years"][d["cur"]]["fy"] == overview.CUR
-    assert html.count('class="headcard') == 3
+    assert html.count('class="sline') == 8 and 'class="stmt"' in html
 
 
 def test_department_drilldown(O):

@@ -1,12 +1,17 @@
 {% extends "base.html" %}
+{% from "_statement.html" import statement %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">The Ledger</a> · Revenue</p>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · Revenue</p>
 <h1 class="wide">Where the money comes from</h1>
 <p class="herolead">The General Fund runs on four kinds of taxes. This page shows what each has brought in every year since {{ V.first }}, how much of each year's growth came from the economy and how much from changes in the law, and every revenue bill the Legislature passed since 1997.</p>
 </div></section>
 {% endblock %}
 {% block main %}
+{% if ST %}<section class="block" id="statement">
+<h2 class="sect">Where revenue sits in the budget</h2>
+{{ statement(ST, root, "revenue") }}
+</section>{% endif %}
 <section class="block">
 <div class="revcards">{% for c in V.cards %}<div class="revcard {{ c.cls }}"><span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span></div>{% endfor %}</div>
 </section>

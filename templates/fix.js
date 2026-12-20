@@ -1,4 +1,4 @@
-// Fix the budget. Every price is in #fix-data (scripts/atlas/fix.py); this file only adds them up.
+// Balance the Budget. Every price is in #fix-data (scripts/atlas/fix.py); this file only adds them up.
 (function () {
   var L = JSON.parse(document.getElementById("fix-data").textContent);
   var MINUS = "−", B = L.base, state = {};

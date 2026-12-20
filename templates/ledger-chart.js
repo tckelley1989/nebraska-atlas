@@ -147,7 +147,7 @@
     var box = document.getElementById("readout");
     box.innerHTML = "<div><b class='ry'>" + y.fy + "</b> <span class='quiet'>" + st + "</span>" +
       items.map(function (x) { return " <span class='ri'><span class='quiet'>" + x[0] + "</span> <b class='" + x[2] + "'>" + x[1] + "</b></span>"; }).join("") +
-      "</div><a class='ropen' href='years/" + y.fy + ".html'>Open " + y.fy + " ›</a>";
+      "</div><a class='ropen' href='years/" + y.fy + ".html'>" + y.fy + " in full</a>";
   }
 
   function strip() {

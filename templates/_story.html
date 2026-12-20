@@ -1,8 +1,8 @@
 {% macro how(P, root) %}
 {% set H = P.how %}{% set F = H.facts %}
 <section class="block" id="how-we-got-here">
-<div class="shead"><h2 class="sect">How did we get here</h2><p class="quiet">{{ H.target }} against two starting years</p></div>
-<p class="slead">What changed the General Fund's yearly balance, per resident, after inflation. Rust lowered the balance; slate raised it.</p>
+<div class="shead"><h2 class="sect">What changed the balance</h2><p class="quiet">{{ H.target }} against two starting years</p></div>
+<p class="slead">Each bar is one part of the budget's effect on the General Fund's yearly balance, per resident after inflation. Rust bars lowered the balance and slate bars raised it.</p>
 <div class="sgrid">
 {% for c in H.cols %}
 <div class="lcard">
@@ -21,11 +21,11 @@
 {% endfor %}
 </div>
 <div class="sgrid3">
-<div><h3 class="sh3">Transfers out</h3><p>{{ F.transfers_then }} in {{ P.how.cols[0].base }}, {{ F.transfers_now }} in {{ H.target }}: {{ F.relief_now }} to the two property tax credit funds, {{ F.ccff_now }} to the Community College Future Fund and {{ F.eff_now }} to the Education Future Fund. The Fiscal Office notes that transfers out have the same effect on the balance as an appropriation.</p></div>
-<div><h3 class="sh3">Receipts</h3><p>Up {{ F.receipts_nom }} in dollars of each year since {{ P.how.cols[0].base }}, and lower per resident after inflation.</p></div>
-<div><h3 class="sh3">Appropriations</h3><p>{{ F.appr_then }} to {{ F.appr_now }}, up {{ F.appr_pct }} in dollars of each year, while prices rose {{ F.price_pct }} and population {{ F.pop_pct }}.</p></div>
+<div><h3 class="sh3">Transfers out</h3><p>Transfers out grew from {{ F.transfers_then }} in {{ P.how.cols[0].base }} to {{ F.transfers_now }} in {{ H.target }}. Of that, {{ F.relief_now }} goes to the two property tax credit funds. The Community College Future Fund gets {{ F.ccff_now }} and the Education Future Fund {{ F.eff_now }}. The Fiscal Office notes that a transfer out affects the balance the same way an appropriation does.</p></div>
+<div><h3 class="sh3">Receipts</h3><p>Receipts rose {{ F.receipts_nom }} in dollars of each year since {{ P.how.cols[0].base }}. Per resident after inflation, they fell.</p></div>
+<div><h3 class="sh3">Appropriations</h3><p>Appropriations went from {{ F.appr_then }} to {{ F.appr_now }}, up {{ F.appr_pct }} in dollars of each year. Over the same years prices rose {{ F.price_pct }} and population {{ F.pop_pct }}.</p></div>
 </div>
-<p class="note">Both ways of counting spending are shown because both are in use. One-time adjustments are Cash Reserve transfers, transfers in and revenue bills recorded outside receipts ({{ F.one_time_now }} in {{ H.target }}). {{ H.target }} is the enacted budget{% if H.projected %}, and its price and population figures are projected{% endif %}. Fiscal Office budget reports; BEA state and local government price index; Census population estimates. <a href="{{ root }}about.html#downloads">Data</a></p>
+<p class="note">The page shows both ways of counting spending because both are in use. One-time adjustments ({{ F.one_time_now }} in {{ H.target }}) are Cash Reserve transfers and transfers in, plus revenue bills recorded outside receipts. {{ H.target }} is the enacted budget{% if H.projected %}, and its price and population figures are projections{% endif %}. Budget figures are from the Fiscal Office's reports. Prices are BEA's index for state and local government, and population is from the Census Bureau. <a href="{{ root }}methods.html#downloads">Data</a></p>
 </section>
 
 {% endmacro %}
@@ -33,8 +33,8 @@
 {% macro moved(P, root) %}
 {% set M = P.moved %}
 <section class="block" id="how-budgets-moved">
-<div class="shead"><h2 class="sect">How each budget moved</h2><p class="quiet">every two-year budget since 1997-99</p></div>
-<p class="slead">The Fiscal Office's first estimate of each budget's ending excess or shortfall against the 3% minimum reserve (open), every later estimate (marks) and the last one printed (filled). Of {{ M.n_done }} finished budgets, {{ M.n_better }} ended better than first estimated and {{ M.n_worse }} worse; the median move was {{ M.median }}. Moves include the actions lawmakers took to close gaps, so they show how far the number travels, not how wrong a forecast was. Open a budget to see what moved it.</p>
+<div class="shead"><h2 class="sect">How each budget moved</h2><p class="quiet">two-year budgets since 1997-99</p></div>
+<p class="slead">Each line runs from the Fiscal Office's first estimate of a budget's ending balance against the 3% reserve (open dot) to the last one it printed (filled dot). The marks are the estimates in between. Of {{ M.n_done }} finished budgets, {{ M.n_better }} ended better than first estimated and {{ M.n_worse }} ended worse. The median move was {{ M.median }}. The moves include what lawmakers did to close gaps, so they measure how far the number traveled rather than how far off a forecast was. Open a budget to see what moved it.</p>
 <div class="estrip"><span></span><div class="eaxis"><span style="left:0">−$2.1B</span><span style="left:{{ M.zero_x }}%" class="ez">0</span><span style="right:0">+$1.6B</span></div><span></span></div>
 {% for b in M.budgets %}
 <details class="ebud">
@@ -42,12 +42,12 @@
 <span class="etrack" aria-hidden="true"><i class="ezero" style="left:{{ M.zero_x }}%"></i><i class="eline {{ b.move_tone }}" style="left:{{ b.x_left }}%;width:{{ b.x_w }}%"></i>{% for x in b.x_marks %}<i class="emark" style="left:{{ x }}%"></i>{% endfor %}<i class="edot open" style="left:{{ b.x_first }}%"></i><i class="edot" style="left:{{ b.x_last }}%"></i></span>
 <span class="etext">{{ b.first }} → {{ b.last }}{% if not b.closed %} <em>(open)</em>{% endif %}</span></summary>
 <div class="ebody">
-<p class="quiet">{{ b.years }}. First estimate: {{ b.first_when }}. Latest: {{ b.last_when }}. Millions of dollars of each year.</p>
+<p class="quiet">{{ b.years }}. First estimate {{ b.first_when }}, latest {{ b.last_when }}. Millions of dollars of each year.</p>
 <div class="dbars">
 {% for x in b.bars %}<div class="drow2"><span>{{ x.label }}</span><div class="dneg">{% if x.side == 'neg' %}<i class="bar {{ x.tone }}" style="width:{{ x.w }}%"></i>{% endif %}</div><div class="dpos">{% if x.side == 'pos' %}<i class="bar {{ x.tone }}" style="width:{{ x.w }}%"></i>{% endif %}</div><b class="{{ x.tone }}-text">{{ x.value }}</b></div>
 {% endfor %}</div>
-{% if b.table_short %}<p class="quiet">The bars and table cover the versions that print both years of this budget, ending at {{ b.table_last }}. Later versions print only its last year, up to {{ "the actual result" if b.closed else "the latest estimate" }} of {{ b.last }}.</p>{% endif %}
-{% if b.law %}<p>Of the revenue change, new revenue law that the Fiscal Office scores on its own lines accounts for {{ b.law }} million{% if b.law_n < b.n %}, in the {{ b.law_n }} of {{ b.n }} revisions where it is listed separately{% endif %}.</p>{% endif %}
+{% if b.table_short %}<p class="quiet">The bars and table stop at {{ b.table_last }}, the last version that printed both years of this budget. Later versions printed only its second year, ending at {{ "the actual result" if b.closed else "the latest estimate" }} of {{ b.last }}.</p>{% endif %}
+{% if b.law %}<p>New revenue law accounts for {{ b.law }}M of the revenue change.{% if b.law_n < b.n %} The Fiscal Office listed it separately in {{ b.law_n }} of {{ b.n }} revisions.{% endif %}</p>{% endif %}
 <div class="scroll"><table class="data">
 <thead><tr><th>From, to</th><th class="num">Revenue</th><th class="num">of which new law</th><th class="num">Cash Reserve</th><th class="num">Spending</th><th class="num">Opening balance</th><th class="num">Reserve rule</th><th class="num">Change</th><th class="num">After</th></tr></thead>
 <tbody>{% for s in b.steps %}<tr><td>{{ s.when }}</td><td class="num {{ s.cells[0].tone }}-text">{{ s.cells[0].v }}</td><td class="num {{ s.law_tone }}-text"><span class="quiet">{{ s.law }}</span></td>{% for c in s.cells[1:] %}<td class="num {{ c.tone }}-text">{{ c.v }}</td>{% endfor %}<td class="num {{ s.change_tone }}-text"><b>{{ s.change }}</b></td><td class="num {{ s.after_tone }}-text"><b>{{ s.after }}</b></td></tr>
@@ -55,7 +55,7 @@
 </div>
 </details>
 {% endfor %}
-<p class="note">Each column is the change in that part of the Fiscal Office's table between two versions, signed by its effect on the balance. Revenue combines receipts, transfers out and other revenue lines, because the split between receipts and transfers out changed in the 2025 report. "In receipts" means that report folded the session's bills into its receipts line, so law and forecast cannot be separated there. Spending includes the Fiscal Office's placeholder for growth in the next budget; spending below that placeholder is not a cut from the year before. Columns may not add exactly because of rounding.</p>
+<p class="note">Each column is the change in that part of the Fiscal Office's table between two versions, signed by its effect on the balance. Revenue combines receipts and transfers out with the other revenue lines, because the 2025 report changed how it split receipts from transfers out. "In receipts" means that report folded the session's bills into its receipts line, so law and forecast cannot be separated there. Spending includes the Fiscal Office's placeholder for growth in the next budget. Spending below that placeholder doesn't mean a cut from the year before. Columns may not add exactly because of rounding.</p>
 </section>
 
 {% endmacro %}
@@ -64,7 +64,7 @@
 <div class="sgrid">
 <section class="block" id="ongoing">
 <h2 class="sect">One-time or every year</h2>
-<p>The Fiscal Office's own comparison of ongoing revenues with appropriations leaves out one-time money such as Cash Reserve draws. A shortfall here comes back each year until revenue or spending changes.</p>
+<p>The Fiscal Office's comparison of ongoing revenues with appropriations leaves out one-time money such as Cash Reserve draws. A shortfall here comes back each year until revenue or spending changes.</p>
 <div class="vbars" role="img" aria-label="Ongoing revenues against appropriations by fiscal year: {% for g in P.ongoing %}{{ g.fy }} {{ g.value }} million{% if g.est %} (estimate){% endif %}; {% endfor %}">
 {% for g in P.ongoing %}<div class="vcol"><div class="vup">{% if g.v > 0 %}<i class="bar up{% if g.est %} est{% endif %}" style="height:{{ g.h }}px"></i>{% endif %}</div><div class="vaxis"></div><div class="vdn">{% if g.v < 0 %}<i class="bar down{% if g.est %} est{% endif %}" style="height:{{ g.h }}px"></i>{% endif %}</div><span>{{ g.short }}</span></div>
 {% endfor %}</div>
@@ -75,14 +75,14 @@
 <section class="block" id="size">
 <h2 class="sect">How big the gap is</h2>
 <div class="tiles stiles">
-<article class="tile"><h3>of FY2027-29 appropriations ({{ Z.appr }})</h3><p class="big">{{ Z.share_appr }}</p></article>
-<article class="tile"><h3>of FY2027-29 net revenues ({{ Z.rev }})</h3><p class="big">{{ Z.share_rev }}</p></article>
-<article class="tile"><h3>per resident, at the {{ Z.pop_fy }} population estimate</h3><p class="big">{{ Z.per_res }}</p></article>
+<article class="tile"><h3>Share of FY2027-29 appropriations ({{ Z.appr }})</h3><p class="big">{{ Z.share_appr }}</p></article>
+<article class="tile"><h3>Share of FY2027-29 net revenues ({{ Z.rev }})</h3><p class="big">{{ Z.share_rev }}</p></article>
+<article class="tile"><h3>Per resident, at the {{ Z.pop_fy }} population estimate</h3><p class="big">{{ Z.per_res }}</p></article>
 </div>
 <div class="bars" role="img" aria-label="Sizes compared with the shortfall: {% for z in Z.rows %}{{ z.label }} {{ z.value }}; {% endfor %}">
 {% for z in Z.rows %}<div class="brow"><span class="bl">{{ z.label }}</span><div class="btrack"><div class="bar {{ 'ink' if z.ref else 'state' }}" style="width:{{ z.w }}%"></div></div><b>{{ z.value }}</b></div>
 {% endfor %}</div>
-<p class="note">Sizes only, from different parts of the ledger; some overlap, and none is ranked or recommended. The dark bar is the shortfall. Fiscal Office status of {{ Z.as_of }}; credit fund transfers from the 2026 session report.</p>
+<p class="note">These sizes come from different parts of the ledger and are here for comparison only. Some of them overlap. The dark bar is the shortfall. Fiscal Office status of {{ Z.as_of }}, with credit fund transfers from the 2026 session report.</p>
 </section>
 </div>
 
@@ -93,14 +93,14 @@
 <section class="block" id="property-tax-relief">
 <div class="shead"><h2 class="sect">Property tax relief, counted both ways</h2><p class="quiet">tax years 2009 to {{ T.now_y }}</p></div>
 <div class="sgrid">
-<div class="lcard"><h3 class="sh3">Read as state spending</h3><p>General Fund transfers to the two property tax credit funds were {{ T.then_cr }} in {{ T.then_fy }} and {{ T.now_cr }} in {{ T.now_fy }}. They leave the General Fund like an appropriation and are not available for other uses.</p></div>
+<div class="lcard"><h3 class="sh3">Read as state spending</h3><p>General Fund transfers to the two property tax credit funds were {{ T.then_cr }} in {{ T.then_fy }} and {{ T.now_cr }} in {{ T.now_fy }}. They leave the General Fund the way an appropriation does, and the money can't be used for anything else.</p></div>
 <div class="lcard"><h3 class="sh3">Read as a tax cut</h3><p>The credits pay part of property owners' bills. They equal {{ T.now_share }} of the {{ T.now_lev }} of local property taxes levied for tax year {{ T.now_y }}, and {{ T.then_share }} of {{ T.then_lev }} for {{ T.then_y }}.</p></div>
 </div>
 <div class="pbars" role="img" aria-label="Local property taxes levied and the share covered by state credit fund transfers, by tax year: {% for q in T.bars %}{{ q.y }} {{ q.lev }} million levied, {{ q.cr }} million credits; {% endfor %}">
 {% for q in T.bars %}<div class="pcol"><div class="ptrack"><div class="bar local" style="height:{{ q.h_lev }}%"><i class="bar credits" style="height:{{ q.h_cr }}%"></i></div></div><span>{{ q.short }}</span></div>
 {% endfor %}</div>
 <div class="legend"><div><span class="sw" style="background:var(--local)"></span>Local property taxes levied</div><div><span class="sw" style="background:var(--credits)"></span>Part matched by state credit fund transfers</div></div>
-<p class="note">Millions of dollars of each year. Taxes levied are the Department of Revenue's totals for all local governments (Property Assessment Division annual reports, Table 2), counted before credits and including the homestead exemption tax loss. Transfers are to the School Property Tax Relief Fund and the Property Tax Credit Fund (Fiscal Office 2026 report, Table 13), paired with the tax year that ends in that fiscal year; payment timing differs by a few months.</p>
+<p class="note">Millions of dollars of each year. Taxes levied are the Department of Revenue's totals for all local governments (Property Assessment Division annual reports, Table 2), counted before credits and including the homestead exemption tax loss. Transfers are to the School Property Tax Relief Fund and the Property Tax Credit Fund (Fiscal Office 2026 report, Table 13). Each fiscal year is paired with the tax year that ends in it, though the payments arrive a few months apart.</p>
 </section>
 {% endmacro %}
 

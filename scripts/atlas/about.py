@@ -157,5 +157,5 @@ def search_index(a):
             idx.append({"n": t["town"], "k": "Town", "x": a.systems_xw[t["system_code"]]["display_name"], "u": f"system/{t['system_code']}.html"})
     for g in terms():
         for r in g["rows"]:
-            idx.append({"n": r["term"], "k": "Term", "x": g["name"], "u": f"about.html#{r['anchor']}"})
+            idx.append({"n": r["term"], "k": "Term", "x": g["name"], "u": f"methods.html#{r['anchor']}"})
     return idx

@@ -29,7 +29,7 @@ def test_every_bundle_csv_is_described_and_published():
     from atlas import about, ledger, story, overview, revenue, transfers
     files = {**about.FILES, **ledger.downloads(), **story.downloads(), **overview.downloads(), **revenue.downloads(), **transfers.downloads()}  # state budget files: ledger.py and story.py
     assert set(files) == {p.name for p in BUNDLE.glob("*.csv")}
-    html = (SITE / "about.html").read_text(encoding="utf-8")
+    html = (SITE / "methods.html").read_text(encoding="utf-8")
     for name in files:
         assert (SITE / "data" / name).read_bytes() == (BUNDLE / name).read_bytes(), name
         assert f'data/{name}"' in html, name
@@ -37,13 +37,13 @@ def test_every_bundle_csv_is_described_and_published():
 
 
 def test_about_lists_every_measure_once():
-    html = (SITE / "about.html").read_text(encoding="utf-8")
+    html = (SITE / "methods.html").read_text(encoding="utf-8")
     for r in registry():
         assert html.count(f'id="m-{r["level"]}-{r["key"]}"') == 1, r["key"]
 
 
 def test_methods_render_without_internal_notes():
-    html = (SITE / "about.html").read_text(encoding="utf-8")
+    html = (SITE / "methods.html").read_text(encoding="utf-8")
     assert "Open items" not in html and "```" not in html and "Write the rule here" not in html
     for n in range(1, 10):
         assert re.search(rf'<h3 class="mh">{n}\. ', html), n
@@ -97,13 +97,13 @@ def test_key_terms():
     assert len({r["term"].lower() for r in rows}) == len(rows)
     from atlas import about
     assert {r["group"] for r in rows} <= set(about.TERM_GROUPS)
-    t = (SITE / "about.html").read_text(encoding="utf-8")
+    t = (SITE / "methods.html").read_text(encoding="utf-8")
     search = (SITE / "assets" / "search-index.js").read_text(encoding="utf-8")
     for r in rows:
         a = about.term_anchor(r["term"])
         if r["status"] == "approved":
             assert t.count(f'id="{a}"') == 1, r["term"]
-            assert f"about.html#{a}" in search, r["term"]
+            assert f"methods.html#{a}" in search, r["term"]
         else:
             assert f'id="{a}"' not in t, r["term"]
     for r in rows:

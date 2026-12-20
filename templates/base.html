@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ root }}assets/site.css">
 </head>
 <body>
-{% if draft %}<div class="draft">Preview. The Nebraska Ledger opens with the 2027 session; figures and pages may still change.</div>{% endif %}
+{% if draft %}<div class="draft">Preview. Figures and pages may change before the Ledger opens with the 2027 session.</div>{% endif %}
 <header class="band"><div class="wrap head">
 <a class="brand" href="{{ root }}index.html">{{ quilt|safe }}<span>THE NEBRASKA LEDGER</span></a>
 {% set parent = {"schools": "spending", "how": "spending", "counties": "ledger", "findings": "ledger"}.get(section, section) %}

@@ -3824,3 +3824,5 @@ build_date,previous_build,file,key,column,old,new
 2026-12-11,2026-11-26,school_outcomes.csv,93-0083 2025-26,child_poverty_pct_saipe,4.166667,5.027933
 2026-12-11,2026-11-26,school_outcomes.csv,93-0096 2025-26,child_poverty_pct_saipe,6.444444,5.970149
 2026-12-11,2026-11-26,school_outcomes.csv,state 2025-26,child_poverty_pct_saipe,10.629309,10.013808
+2026-12-21,2026-11-25,deflators.csv,2026,calendar_year_deflator,,0.767392
+2026-12-21,2026-11-25,deflators.csv,2026,school_year_deflator,0.771949,0.769346

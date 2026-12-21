@@ -1,7 +1,7 @@
 {
-  "built_utc": "2026-12-15T03:03:34+00:00",
+  "built_utc": "2026-12-21T21:52:19+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "4935224fe80281a1e63906536962710c0786e902",
+  "source_commit": "8d1526e1e18b3ae50d68c802c05a502a9c723ab3",
   "files": {
     "bill_actions.csv": {
       "bytes": 663135,
@@ -36,12 +36,12 @@
       "sha256": "638aa310fbbe8dbf4df8faf0f5f6a5b4f9c29222845faa54da30b36c17c04b4d"
     },
     "data_sd.js": {
-      "bytes": 1591180,
-      "sha256": "203bff257d44819f3f54b950cd0e5f45f36436ca63cc102d3ba4828b1820e297"
+      "bytes": 1591175,
+      "sha256": "835a26f86e8e0b6b5b29bab6afff48f1d1ba4ee5fd8d4ae4d7c137ac447c7eb3"
     },
     "deflators.csv": {
-      "bytes": 687,
-      "sha256": "29cdc5d4406f5a252db1afdbea32927247d86fc8f57cf4710407edb6dcfcf19a"
+      "bytes": 695,
+      "sha256": "3ede15154af55e4152ea9e173ccd424bbe850f3105db41a2f984353e8e5053d7"
     },
     "district_county_weights.csv": {
       "bytes": 40902,
@@ -71,6 +71,58 @@
       "bytes": 133882,
       "sha256": "3556aa8ea00d9dddabeb18f533f74e81114edd0dad2e6c2901a0d88837bb90bd"
     },
+    "ledger_agencies.csv": {
+      "bytes": 1329241,
+      "sha256": "815b6f28b36b0517ee610587e732f2fa54480362369eabd043341e4f85cc5767"
+    },
+    "ledger_bridge.csv": {
+      "bytes": 13330,
+      "sha256": "5688848f4a8236872910f2d6a5918d315264cb48bb4b69dbeee75c3fd113c8d2"
+    },
+    "ledger_cash_reserve.csv": {
+      "bytes": 7113,
+      "sha256": "340c085c64b08b2f269fc9bfee26b19272653b7037843d301d3470fff7a0ae6b"
+    },
+    "ledger_changes.csv": {
+      "bytes": 287406,
+      "sha256": "01caeec1478524d0021db2dd038f6195005dfcb0511ae7910f3054f872e6daa3"
+    },
+    "ledger_estimates.csv": {
+      "bytes": 5560,
+      "sha256": "fac947df0bd36c13d0e6bf89ee0cf2d46a57dd33553e68fc27ef8ca04365e75f"
+    },
+    "ledger_major_areas.csv": {
+      "bytes": 118816,
+      "sha256": "a45d2d453c20417e5d2b709814e5487412016218e634565898053ad08b8274e3"
+    },
+    "ledger_ongoing.csv": {
+      "bytes": 7039,
+      "sha256": "6cdde0e8932bca8d801b5fe847bb56dba3c8db059f7c004d1280f6ea26ee562e"
+    },
+    "ledger_property_tax.csv": {
+      "bytes": 2707,
+      "sha256": "a6d8ebe0aee02689dde9ddd4712819adfb61baafbb55450fdec3c5d675afd7d8"
+    },
+    "ledger_revenue.csv": {
+      "bytes": 7036,
+      "sha256": "363bd9026cf15c38da8b9f75258ff85105d22a3588e3c09610b7bebcaab31f2c"
+    },
+    "ledger_revenue_bills.csv": {
+      "bytes": 170356,
+      "sha256": "ea7dd47c80a7717083972048fbbad420e7147be117fb5e18533a1e42f7c8d8e6"
+    },
+    "ledger_revisions.csv": {
+      "bytes": 7799,
+      "sha256": "64bbf5707d47283e3516cd12162d29ded2ddbb493e2b73a4cf86ff5051f5f599"
+    },
+    "ledger_status_lines.csv": {
+      "bytes": 301881,
+      "sha256": "a184f6a7dc865c87080a3a770dfeed7ad5de0de8e6b6ef6337e8380014ed8289"
+    },
+    "ledger_transfers.csv": {
+      "bytes": 19592,
+      "sha256": "b563d3c7f7bf0e1b639136a99d17dd997da2f539220a40cceaa48ba365696335"
+    },
     "property_taxes.csv": {
       "bytes": 463858,
       "sha256": "4ce12b742b8d5c76ef1148e151ca26170260e7dcd46afba51609c18117b50f00"
@@ -80,8 +132,8 @@
       "sha256": "84ab9e06fce3b9b94d1e28a68ccaa2532cf625c5522043e8b38fe9e748cdae5b"
     },
     "revisions.csv": {
-      "bytes": 386082,
-      "sha256": "c96b8335da389a543cd2218432314a9af030612e33986a66c9a5df9481ef45ea"
+      "bytes": 386236,
+      "sha256": "0a66e00496ee621c531e1f72f82b579dbab4ea1a9266ce0fec9c2570aaa43f7b"
     },
     "school_formula.csv": {
       "bytes": 29926,

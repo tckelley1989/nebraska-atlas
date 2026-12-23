@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
 import hashlib
 import re
-from atlas import statement, updates, art, local  # noqa: E402
+from atlas import statement, updates, art, local, local_map  # noqa: E402
 from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers, fix  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
@@ -50,6 +50,7 @@ def main():
     shutil.copy(ROOT / "templates" / "ledger-chart.js", OUT / "assets" / "ledger-chart.js")
     shutil.copy(ROOT / "templates" / "export.js", OUT / "assets" / "export.js")
     shutil.copy(ROOT / "templates" / "fix.js", OUT / "assets" / "fix.js")
+    shutil.copy(ROOT / "templates" / "local-map.js", OUT / "assets" / "local-map.js")
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -142,6 +143,10 @@ def main():
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=B)
             if local.available():
                 write("local.html", "local.html", title="Local property taxes", section="local", LP=local.Local().page(), ST=S)
+                LM = local_map.build(a, maps)
+                (OUT / "local").mkdir(parents=True, exist_ok=True)
+                (OUT / "assets" / "local-map-data.js").write_text(LM["js"], encoding="utf-8")
+                write("local/map.html", "local-map.html", title="Local map", section="local", LM=LM)
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page(), ST=S)
             if fix.available():

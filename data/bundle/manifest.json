@@ -1,7 +1,7 @@
 {
-  "built_utc": "2026-12-21T21:52:19+00:00",
+  "built_utc": "2026-12-23T18:59:14+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "8d1526e1e18b3ae50d68c802c05a502a9c723ab3",
+  "source_commit": "a36f6ea6244b489c5f162a69658d00a93843e344",
   "files": {
     "bill_actions.csv": {
       "bytes": 663135,
@@ -59,6 +59,10 @@
       "bytes": 121356,
       "sha256": "b5e4ddfb289dcf1a1b471550c6346b922881158aed04169cc11d4c161ec68027"
     },
+    "geo_local.js": {
+      "bytes": 530843,
+      "sha256": "47fbfebad253338b92fb2a69eb9f68d8356c645e6ae9b79f819d531812fac4a4"
+    },
     "geo_sd.js": {
       "bytes": 1182138,
       "sha256": "d79194b67bfe92f4ebf8d962097caf248ab16e2cf069911aac93cfc8472b0a02"
@@ -76,8 +80,8 @@
       "sha256": "815b6f28b36b0517ee610587e732f2fa54480362369eabd043341e4f85cc5767"
     },
     "ledger_bridge.csv": {
-      "bytes": 13330,
-      "sha256": "5688848f4a8236872910f2d6a5918d315264cb48bb4b69dbeee75c3fd113c8d2"
+      "bytes": 13334,
+      "sha256": "454e7561c01d984edc1174fcb44267744003172a762c36157dd954bacc69befb"
     },
     "ledger_cash_reserve.csv": {
       "bytes": 7113,
@@ -122,6 +126,10 @@
     "ledger_transfers.csv": {
       "bytes": 19592,
       "sha256": "b563d3c7f7bf0e1b639136a99d17dd997da2f539220a40cceaa48ba365696335"
+    },
+    "local_subdivisions.csv": {
+      "bytes": 3292897,
+      "sha256": "51ce3a1137a1fff10d1eb39ece0deebf0a400dd7bbcace3d1b98dcaaf1335c30"
     },
     "property_taxes.csv": {
       "bytes": 463858,

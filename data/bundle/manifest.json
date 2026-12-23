@@ -1,7 +1,7 @@
 {
-  "built_utc": "2026-12-23T18:59:14+00:00",
+  "built_utc": "2026-12-23T19:44:13+00:00",
   "source_repo": "nebraska-economy",
-  "source_commit": "a36f6ea6244b489c5f162a69658d00a93843e344",
+  "source_commit": "131700d21c3829f9f4dfaa02291b5927d588dafd",
   "files": {
     "bill_actions.csv": {
       "bytes": 663135,
@@ -16,8 +16,8 @@
       "sha256": "0cb6174660f83660ea2d62ec6bf924b5564fe9f83c64b29bec2ffebc505b5205"
     },
     "county_detail.json": {
-      "bytes": 2467749,
-      "sha256": "631b5baa9e5b430e8c0df3a7ec16d853dbb0f0b57a36f095e906b6f546408862"
+      "bytes": 2467892,
+      "sha256": "406d6c28acd0d81ad2f4e2d65dc1a4d67d8000f374966ec4f1a11ddbb38100e2"
     },
     "county_industry_jobs.csv": {
       "bytes": 88114,
@@ -61,7 +61,7 @@
     },
     "geo_local.js": {
       "bytes": 530843,
-      "sha256": "47fbfebad253338b92fb2a69eb9f68d8356c645e6ae9b79f819d531812fac4a4"
+      "sha256": "739cd982ef4ca68d7d0967da9383c35eb2217b49dde8cf09819d171ce5aa7318"
     },
     "geo_sd.js": {
       "bytes": 1182138,
@@ -132,16 +132,16 @@
       "sha256": "51ce3a1137a1fff10d1eb39ece0deebf0a400dd7bbcace3d1b98dcaaf1335c30"
     },
     "property_taxes.csv": {
-      "bytes": 463858,
-      "sha256": "4ce12b742b8d5c76ef1148e151ca26170260e7dcd46afba51609c18117b50f00"
+      "bytes": 463861,
+      "sha256": "b8cbd382244013b00d3936982be39992cc0660b5c2114e126942cf6dab5fdcc9"
     },
     "property_taxes_by_class.csv": {
       "bytes": 703135,
       "sha256": "84ab9e06fce3b9b94d1e28a68ccaa2532cf625c5522043e8b38fe9e748cdae5b"
     },
     "revisions.csv": {
-      "bytes": 386236,
-      "sha256": "0a66e00496ee621c531e1f72f82b579dbab4ea1a9266ce0fec9c2570aaa43f7b"
+      "bytes": 393476,
+      "sha256": "89a64d1cd36dea3fa52faf43ed9cf4b565772c2b6cde8c2c43a44e0323a2daa8"
     },
     "school_formula.csv": {
       "bytes": 29926,

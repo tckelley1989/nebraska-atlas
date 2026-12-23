@@ -59,6 +59,7 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     built = datetime.fromisoformat(a.manifest["built_utc"]).strftime("%B %-d, %Y")
+    FAQ = {}                      # figures the About page's common questions quote, filled as the pages are built
     common = dict(draft=DRAFT, quilt=QUILT, nav=NAV, cta=CTA, foot=FOOT, built=built)
 
     # Every stylesheet and script link carries a version stamp, so a browser holding an older copy fetches the new one.
@@ -143,10 +144,17 @@ def main():
                  dict(href="transfers.html", art=art.svg("transfers"), kick="Spending · Transfers", title="Money moved in and out of the General Fund",
                       text="Transfers both ways, kept apart from appropriations.")]
             Q = session.page() if session.available() else None
+            nx = O.year("FY2028-29")
+            FAQ["next_law"], FAQ["as_of"] = f"${abs(nx['variance_law']):,.1f} million", O.led.as_of_text()
+            if nx["pending_run"]:
+                FAQ["pending"], FAQ["next_sheet"] = f"${nx['pending_run']:,.1f} million", f"${abs(nx['variance_sheet']):,.1f} million"
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=L, O=OF, S=S, G=G, C=C,
                   U=updates.load(), Q=Q, tiles=tiles)
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=B)
             if local.available():
+                LO = local.Local()
+                r = LO.row(local.STATE, LO.last)
+                FAQ["credit_share"], FAQ["credits"], FAQ["credit_year"] = f"{100 * r['credits'] / r['total']:.1f}%", f"${r['credits'] / 1e6:,.1f} million", LO.last
                 write("local.html", "local.html", title="Local property taxes", section="local",
                       description="What Nebraska's local governments levy in property taxes and how much the state's credits pay, by type of government and county, since 2015.", LP=local.Local().page(), ST=S)
                 LM = local_map.build(a, maps)
@@ -242,7 +250,7 @@ def main():
 
     files = about.downloads(OUT)
     shutil.copy(ROOT / "data" / "bundle" / "manifest.json", OUT / "data" / "manifest.json")
-    write("about.html", "about.html", title="About", section="about", corrections=about.corrections())
+    write("about.html", "about.html", title="About", section="about", corrections=about.corrections(), FAQ=FAQ)
     write("methods.html", "methods.html", title="Methods and data", section="about", glossary=about.glossary(a), terms=about.terms(),
           methods=about.methods_html(), files=files, sources=about.sources(a), commit=a.manifest["source_commit"])
     (OUT / "assets" / "search-index.js").write_text(

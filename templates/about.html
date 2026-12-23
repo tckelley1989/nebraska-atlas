@@ -4,10 +4,34 @@
 <p class="crumb"><a href="{{ root }}index.html">Budget</a> · About · data built {{ built }}</p>
 <h1 class="wide">How the Ledger works</h1>
 <p class="herolead">The Nebraska Ledger reports the numbers behind the state budget, from the agencies that publish them. This page says where those numbers come from and how they are checked, so you can check them yourself.</p>
-<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#reuse">Reuse</a><a href="#independence">Independence</a><a href="{{ root }}methods.html">Methods and data</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#questions">Questions</a><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#reuse">Reuse</a><a href="#independence">Independence</a><a href="{{ root }}methods.html">Methods and data</a></nav>
 </div></section>
 {% endblock %}
 {% block main %}
+<section class="block" id="questions">
+<h2 class="sect">Common questions</h2>
+<dl class="faq">
+<dt>Is the Ledger official?</dt>
+<dd>No. It's an independent project. Every figure comes from the office that published it, and each page names that office.</dd>
+{% if FAQ.next_law %}<dt>Why does the Ledger say {{ FAQ.next_law }} short when the news says about $2 billion?</dt>
+<dd>Both come from the same Fiscal Office estimate, dated {{ FAQ.as_of }}. Under current law, the next two-year budget is {{ FAQ.next_law }} short of the minimum reserve.{% if FAQ.pending %} Agencies have also asked for {{ FAQ.pending }} more that isn't law yet. If every request were funded, the shortfall would be {{ FAQ.next_sheet }}.{% endif %} <a href="{{ root }}next.html">The next budget</a> shows both.</dd>{% endif %}
+<dt>What is the minimum reserve?</dt>
+<dd>State law requires each budget to carry a reserve of at least 3% of its appropriations (Neb. Rev. Stat. 81-125.01). Short on the Ledger means short of that floor, not out of money.</dd>
+<dt>Why does the Ledger count transfers as money out?</dt>
+<dd>The Fiscal Office's status sheet subtracts transfers from revenue. In its own words, they "have the same effect as an appropriation." Most of the money pays property tax credits and school aid. <a href="{{ root }}transfers.html">Transfers</a> follows each fund.</dd>
+{% if FAQ.credit_share %}<dt>Why does a state budget site cover property taxes?</dt>
+<dd>The state now pays {{ FAQ.credit_share }} of local property taxes through credits, {{ FAQ.credits }} for tax year {{ FAQ.credit_year }}. Those credits are one of the largest items leaving the General Fund. <a href="{{ root }}local.html">Local</a> has the detail.</dd>{% endif %}
+<dt>How often does it update?</dt>
+<dd>Bills and their status update every weekday morning. Budget, revenue and local data update each Monday when the sources have published something new. Every page shows the date its data was built.</dd>
+<dt>Can I use a chart or a figure?</dt>
+<dd>Yes. Credit The Nebraska Ledger, thenebraskaledger.com. Every chart's download already carries that credit. <a href="#reuse">Reuse and credit</a> has the terms.</dd>
+<dt>Who runs it, and who pays for it?</dt>
+<dd>Tyler Kelley runs it on his own time. It has no outside funding and no ads.</dd>
+<dt>I found an error. What do I do?</dt>
+<dd>Message <a href="https://x.com/NebraskaLedger">@NebraskaLedger</a> on X or open an issue in the <a href="https://github.com/tckelley1989/nebraska-ledger/issues">public code repository</a>. Corrections are made on the page and listed in the <a href="#corrections">log</a>.</dd>
+</dl>
+</section>
+
 <section class="block" id="covers">
 <h2 class="sect">What the Ledger covers</h2>
 <p>The Ledger starts with the General Fund, the state account that pays for most of what Nebraska government does. It tracks the money coming in and the money going out, along with the forecast the budget is built on. Through the 2027 session it follows the Legislature's decisions and shows how each one moves the numbers.</p>

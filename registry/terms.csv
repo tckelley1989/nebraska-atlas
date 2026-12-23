@@ -47,3 +47,17 @@ Students,Average daily membership (ADM),"The average number of students enrolled
 Reading the measure pages,Tier,"Metropolitan, micropolitan or rural, by the county's Census area.",draft
 Reading the measure pages,Size band,"Districts grouped by formula students: under 200, 200 to 499, 500 to 999, 1,000 to 4,999, and 5,000 or more.",draft
 Reading the measure pages,Median and middle half,The median is the middle value; the middle half is the range holding the middle 50% of places.,draft
+Budget,Biennium,The two fiscal years the Legislature budgets together. The 2027 session sets FY2027-28 and FY2028-29. The even-year session adjusts that budget.,approved
+Budget,General Fund,The state account fed mostly by income and sales taxes that pays for most of what state government does.,approved
+Budget,Net receipts,"Taxes and fees collected after refunds, the way the Department of Revenue reports them.",approved
+Budget,Appropriation,Spending a budget bill authorizes for a department.,approved
+Budget,Transfer,"Money a law moves out of the General Fund into another fund, or into it from the Cash Reserve.",approved
+Budget,Ending balance,"What is left in the General Fund on June 30 after receipts, appropriations and transfers.",approved
+Budget,Minimum reserve,"The floor state law sets for the ending balance, at least 3% of appropriations (Neb. Rev. Stat. 81-125.01).",approved
+Budget,Cash Reserve,"The state's rainy-day fund, separate from the General Fund. The Legislature can move money into it or draw it out.",approved
+Budget,Current law,What the budget looks like with only what has already been enacted.,approved
+Budget,Pending requests,Money agencies have asked for that isn't law yet. The Fiscal Office lists these apart from current law.,approved
+Budget,Deficit request,"An agency's request to add money to the current budget, which the Legislature takes up in the even-year session.",approved
+Budget,Forecasting Board,"The Nebraska Economic Forecasting Advisory Board. It meets in February and October each year and in April of odd years, and its forecast of General Fund receipts is the revenue the budget is built on.",approved
+Budget,Status sheet,"The Fiscal Office's General Fund financial status, the source of the Ledger's statement.",approved
+Budget,Fiscal note,"The Fiscal Office's estimate of what a bill costs or saves, by fund and year.",approved

@@ -1,0 +1,1904 @@
+session,stage,source,document,agency_no,agency,fiscal_year,value
+2023,current_law,governor,gov_brief_2023-2025_2023,3,Legislative Council,FY2022-23,24042798.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,3,Legislative Council,FY2023-24,26332356.0
+2023,governor,governor,gov_brief_2023-2025_2023,3,Legislative Council,FY2023-24,24538114.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,3,Legislative Council,FY2024-25,28859929.0
+2023,governor,governor,gov_brief_2023-2025_2023,3,Legislative Council,FY2024-25,25887097.0
+2023,current_law,governor,gov_brief_2023-2025_2023,5,Supreme Court,FY2022-23,204627073.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,5,Supreme Court,FY2023-24,225643033.0
+2023,governor,governor,gov_brief_2023-2025_2023,5,Supreme Court,FY2023-24,211621300.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,5,Supreme Court,FY2024-25,233342306.0
+2023,governor,governor,gov_brief_2023-2025_2023,5,Supreme Court,FY2024-25,221965828.0
+2023,current_law,governor,gov_brief_2023-2025_2023,7,Governor,FY2022-23,2310976.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,7,Governor,FY2023-24,2656703.0
+2023,governor,governor,gov_brief_2023-2025_2023,7,Governor,FY2023-24,2211929.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,7,Governor,FY2024-25,2769761.0
+2023,governor,governor,gov_brief_2023-2025_2023,7,Governor,FY2024-25,2211929.0
+2023,current_law,governor,gov_brief_2023-2025_2023,8,Lt. Governor,FY2022-23,155515.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,8,Lt. Governor,FY2023-24,156387.0
+2023,governor,governor,gov_brief_2023-2025_2023,8,Lt. Governor,FY2023-24,157246.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,8,Lt. Governor,FY2024-25,157304.0
+2023,governor,governor,gov_brief_2023-2025_2023,8,Lt. Governor,FY2024-25,158984.0
+2023,current_law,governor,gov_brief_2023-2025_2023,9,Secretary of State,FY2022-23,2126915.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,9,Secretary of State,FY2023-24,2445120.0
+2023,governor,governor,gov_brief_2023-2025_2023,9,Secretary of State,FY2023-24,2167363.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,9,Secretary of State,FY2024-25,2538682.0
+2023,governor,governor,gov_brief_2023-2025_2023,9,Secretary of State,FY2024-25,2209432.0
+2023,current_law,governor,gov_brief_2023-2025_2023,10,Auditor,FY2022-23,3132140.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,10,Auditor,FY2023-24,3577468.0
+2023,governor,governor,gov_brief_2023-2025_2023,10,Auditor,FY2023-24,3284266.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,10,Auditor,FY2024-25,3949809.0
+2023,governor,governor,gov_brief_2023-2025_2023,10,Auditor,FY2024-25,3430207.0
+2023,current_law,governor,gov_brief_2023-2025_2023,11,Attorney General,FY2022-23,7356990.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,11,Attorney General,FY2023-24,10099882.0
+2023,governor,governor,gov_brief_2023-2025_2023,11,Attorney General,FY2023-24,7664973.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,11,Attorney General,FY2024-25,10500595.0
+2023,governor,governor,gov_brief_2023-2025_2023,11,Attorney General,FY2024-25,7958847.0
+2023,current_law,governor,gov_brief_2023-2025_2023,12,Treasurer,FY2022-23,3226555.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,12,Treasurer,FY2023-24,1266519.0
+2023,governor,governor,gov_brief_2023-2025_2023,12,Treasurer,FY2023-24,1260883.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,12,Treasurer,FY2024-25,1307041.0
+2023,governor,governor,gov_brief_2023-2025_2023,12,Treasurer,FY2024-25,1293973.0
+2023,current_law,governor,gov_brief_2023-2025_2023,13,Education,FY2022-23,1341350682.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,13,Education,FY2023-24,1376922497.0
+2023,governor,governor,gov_brief_2023-2025_2023,13,Education,FY2023-24,1350900896.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,13,Education,FY2024-25,1378037119.0
+2023,governor,governor,gov_brief_2023-2025_2023,13,Education,FY2024-25,1242060566.0
+2023,current_law,governor,gov_brief_2023-2025_2023,14,Public Service Commission,FY2022-23,22346517.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,14,Public Service Commission,FY2023-24,22255757.0
+2023,governor,governor,gov_brief_2023-2025_2023,14,Public Service Commission,FY2023-24,22275466.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,14,Public Service Commission,FY2024-25,22321855.0
+2023,governor,governor,gov_brief_2023-2025_2023,14,Public Service Commission,FY2024-25,22354355.0
+2023,current_law,governor,gov_brief_2023-2025_2023,15,Parole Board,FY2022-23,8402902.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,15,Parole Board,FY2023-24,9345051.0
+2023,governor,governor,gov_brief_2023-2025_2023,15,Parole Board,FY2023-24,8714568.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,15,Parole Board,FY2024-25,9713379.0
+2023,governor,governor,gov_brief_2023-2025_2023,15,Parole Board,FY2024-25,9702904.0
+2023,current_law,governor,gov_brief_2023-2025_2023,16,Revenue,FY2022-23,151522159.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,16,Revenue,FY2023-24,159150287.0
+2023,governor,governor,gov_brief_2023-2025_2023,16,Revenue,FY2023-24,159178230.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,16,Revenue,FY2024-25,166106794.0
+2023,governor,governor,gov_brief_2023-2025_2023,16,Revenue,FY2024-25,166061595.0
+2023,current_law,governor,gov_brief_2023-2025_2023,18,Agriculture,FY2022-23,8152588.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,18,Agriculture,FY2023-24,7924999.0
+2023,governor,governor,gov_brief_2023-2025_2023,18,Agriculture,FY2023-24,7954008.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,18,Agriculture,FY2024-25,7756469.0
+2023,governor,governor,gov_brief_2023-2025_2023,18,Agriculture,FY2024-25,7792326.0
+2023,current_law,governor,gov_brief_2023-2025_2023,21,Fire Marshal,FY2022-23,4557974.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,21,Fire Marshal,FY2023-24,4822499.0
+2023,governor,governor,gov_brief_2023-2025_2023,21,Fire Marshal,FY2023-24,4759108.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,21,Fire Marshal,FY2024-25,4983114.0
+2023,governor,governor,gov_brief_2023-2025_2023,21,Fire Marshal,FY2024-25,4960620.0
+2023,current_law,governor,gov_brief_2023-2025_2023,23,Labor,FY2022-23,680670.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,23,Labor,FY2023-24,706674.0
+2023,governor,governor,gov_brief_2023-2025_2023,23,Labor,FY2023-24,10703075.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,23,Labor,FY2024-25,733945.0
+2023,governor,governor,gov_brief_2023-2025_2023,23,Labor,FY2024-25,724677.0
+2023,current_law,governor,gov_brief_2023-2025_2023,25,Health & Human Services,FY2022-23,1861172044.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,25,Health & Human Services,FY2023-24,1972686801.0
+2023,governor,governor,gov_brief_2023-2025_2023,25,Health & Human Services,FY2023-24,1904703483.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,25,Health & Human Services,FY2024-25,1998207466.0
+2023,governor,governor,gov_brief_2023-2025_2023,25,Health & Human Services,FY2024-25,1943072161.0
+2023,current_law,governor,gov_brief_2023-2025_2023,27,Transportation,FY2022-23,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,27,Transportation,FY2023-24,0.0
+2023,governor,governor,gov_brief_2023-2025_2023,27,Transportation,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,27,Transportation,FY2024-25,0.0
+2023,governor,governor,gov_brief_2023-2025_2023,27,Transportation,FY2024-25,0.0
+2023,current_law,governor,gov_brief_2023-2025_2023,28,Veterans Affairs,FY2022-23,39858125.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,28,Veterans Affairs,FY2023-24,45947418.0
+2023,governor,governor,gov_brief_2023-2025_2023,28,Veterans Affairs,FY2023-24,45949336.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,28,Veterans Affairs,FY2024-25,52743307.0
+2023,governor,governor,gov_brief_2023-2025_2023,28,Veterans Affairs,FY2024-25,52630902.0
+2023,current_law,governor,gov_brief_2023-2025_2023,29,Natural Resources,FY2022-23,13117381.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,29,Natural Resources,FY2023-24,13515801.0
+2023,governor,governor,gov_brief_2023-2025_2023,29,Natural Resources,FY2023-24,13600068.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,29,Natural Resources,FY2024-25,13933612.0
+2023,governor,governor,gov_brief_2023-2025_2023,29,Natural Resources,FY2024-25,14063903.0
+2023,current_law,governor,gov_brief_2023-2025_2023,31,Military Department,FY2022-23,10502879.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,31,Military Department,FY2023-24,10842046.0
+2023,governor,governor,gov_brief_2023-2025_2023,31,Military Department,FY2023-24,10809846.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,31,Military Department,FY2024-25,10964947.0
+2023,governor,governor,gov_brief_2023-2025_2023,31,Military Department,FY2024-25,10847130.0
+2023,current_law,governor,gov_brief_2023-2025_2023,32,Ed Lands & Funds,FY2022-23,436967.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,32,Ed Lands & Funds,FY2023-24,455746.0
+2023,governor,governor,gov_brief_2023-2025_2023,32,Ed Lands & Funds,FY2023-24,454178.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,32,Ed Lands & Funds,FY2024-25,475449.0
+2023,governor,governor,gov_brief_2023-2025_2023,32,Ed Lands & Funds,FY2024-25,470722.0
+2023,current_law,governor,gov_brief_2023-2025_2023,33,Game & Parks,FY2022-23,12339028.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,33,Game & Parks,FY2023-24,13351192.0
+2023,governor,governor,gov_brief_2023-2025_2023,33,Game & Parks,FY2023-24,12861869.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,33,Game & Parks,FY2024-25,13677783.0
+2023,governor,governor,gov_brief_2023-2025_2023,33,Game & Parks,FY2024-25,13321776.0
+2023,current_law,governor,gov_brief_2023-2025_2023,34,Library Commission,FY2022-23,4273644.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,34,Library Commission,FY2023-24,4665848.0
+2023,governor,governor,gov_brief_2023-2025_2023,34,Library Commission,FY2023-24,4438951.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,34,Library Commission,FY2024-25,4994746.0
+2023,governor,governor,gov_brief_2023-2025_2023,34,Library Commission,FY2024-25,4594402.0
+2023,current_law,governor,gov_brief_2023-2025_2023,35,Liquor Commission,FY2022-23,1847798.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,35,Liquor Commission,FY2023-24,1912025.0
+2023,governor,governor,gov_brief_2023-2025_2023,35,Liquor Commission,FY2023-24,1906895.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,35,Liquor Commission,FY2024-25,1978200.0
+2023,governor,governor,gov_brief_2023-2025_2023,35,Liquor Commission,FY2024-25,1963933.0
+2023,current_law,governor,gov_brief_2023-2025_2023,36,Racing & Gaming Commission,FY2022-23,177.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,36,Racing & Gaming Commission,FY2023-24,0.0
+2023,governor,governor,gov_brief_2023-2025_2023,36,Racing & Gaming Commission,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,36,Racing & Gaming Commission,FY2024-25,0.0
+2023,governor,governor,gov_brief_2023-2025_2023,36,Racing & Gaming Commission,FY2024-25,0.0
+2023,current_law,governor,gov_brief_2023-2025_2023,37,Workers Compensation,FY2022-23,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,37,Workers Compensation,FY2023-24,500000.0
+2023,governor,governor,gov_brief_2023-2025_2023,37,Workers Compensation,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,37,Workers Compensation,FY2024-25,1000000.0
+2023,governor,governor,gov_brief_2023-2025_2023,37,Workers Compensation,FY2024-25,0.0
+2023,current_law,governor,gov_brief_2023-2025_2023,46,Corrections,FY2022-23,293961758.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,46,Corrections,FY2023-24,335041557.0
+2023,governor,governor,gov_brief_2023-2025_2023,46,Corrections,FY2023-24,343600854.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,46,Corrections,FY2024-25,346945353.0
+2023,governor,governor,gov_brief_2023-2025_2023,46,Corrections,FY2024-25,355099598.0
+2023,current_law,governor,gov_brief_2023-2025_2023,47,Educational Television,FY2022-23,10775854.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,47,Educational Television,FY2023-24,11201066.0
+2023,governor,governor,gov_brief_2023-2025_2023,47,Educational Television,FY2023-24,11028466.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,47,Educational Television,FY2024-25,11540641.0
+2023,governor,governor,gov_brief_2023-2025_2023,47,Educational Television,FY2024-25,11258695.0
+2023,current_law,governor,gov_brief_2023-2025_2023,48,Postsecondary Coord.,FY2022-23,10516831.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,48,Postsecondary Coord.,FY2023-24,12590149.0
+2023,governor,governor,gov_brief_2023-2025_2023,48,Postsecondary Coord.,FY2023-24,10745769.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,48,Postsecondary Coord.,FY2024-25,13651069.0
+2023,governor,governor,gov_brief_2023-2025_2023,48,Postsecondary Coord.,FY2024-25,10807240.0
+2023,current_law,governor,gov_brief_2023-2025_2023,50,State Colleges,FY2022-23,63339787.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,50,State Colleges,FY2023-24,72579048.0
+2023,governor,governor,gov_brief_2023-2025_2023,50,State Colleges,FY2023-24,68229264.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,50,State Colleges,FY2024-25,79428927.0
+2023,governor,governor,gov_brief_2023-2025_2023,50,State Colleges,FY2024-25,72227910.0
+2023,current_law,governor,gov_brief_2023-2025_2023,51,University of Nebraska,FY2022-23,649842701.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,51,University of Nebraska,FY2023-24,679733701.0
+2023,governor,governor,gov_brief_2023-2025_2023,51,University of Nebraska,FY2023-24,664709555.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,51,University of Nebraska,FY2024-25,706229701.0
+2023,governor,governor,gov_brief_2023-2025_2023,51,University of Nebraska,FY2024-25,692333746.0
+2023,current_law,governor,gov_brief_2023-2025_2023,54,Historical Society,FY2022-23,5338950.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,54,Historical Society,FY2023-24,6024126.0
+2023,governor,governor,gov_brief_2023-2025_2023,54,Historical Society,FY2023-24,5261259.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,54,Historical Society,FY2024-25,6278355.0
+2023,governor,governor,gov_brief_2023-2025_2023,54,Historical Society,FY2024-25,5398303.0
+2023,current_law,governor,gov_brief_2023-2025_2023,57,Oil & Gas Commission,FY2022-23,175000.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,57,Oil & Gas Commission,FY2023-24,358750.0
+2023,governor,governor,gov_brief_2023-2025_2023,57,Oil & Gas Commission,FY2023-24,183750.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,57,Oil & Gas Commission,FY2024-25,367601.0
+2023,governor,governor,gov_brief_2023-2025_2023,57,Oil & Gas Commission,FY2024-25,192601.0
+2023,current_law,governor,gov_brief_2023-2025_2023,64,State Patrol,FY2022-23,70282670.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,64,State Patrol,FY2023-24,76854721.0
+2023,governor,governor,gov_brief_2023-2025_2023,64,State Patrol,FY2023-24,80235220.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,64,State Patrol,FY2024-25,81394168.0
+2023,governor,governor,gov_brief_2023-2025_2023,64,State Patrol,FY2024-25,83781901.0
+2023,current_law,governor,gov_brief_2023-2025_2023,65,Administrative Services,FY2022-23,9671699.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,65,Administrative Services,FY2023-24,10616069.0
+2023,governor,governor,gov_brief_2023-2025_2023,65,Administrative Services,FY2023-24,9534249.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,65,Administrative Services,FY2024-25,11386052.0
+2023,governor,governor,gov_brief_2023-2025_2023,65,Administrative Services,FY2024-25,9786719.0
+2023,current_law,governor,gov_brief_2023-2025_2023,67,Equal Opportunity Commission,FY2022-23,1358170.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,67,Equal Opportunity Commission,FY2023-24,1431339.0
+2023,governor,governor,gov_brief_2023-2025_2023,67,Equal Opportunity Commission,FY2023-24,1441722.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,67,Equal Opportunity Commission,FY2024-25,1425688.0
+2023,governor,governor,gov_brief_2023-2025_2023,67,Equal Opportunity Commission,FY2024-25,1521934.0
+2023,current_law,governor,gov_brief_2023-2025_2023,68,Latino-American Commission,FY2022-23,273586.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,68,Latino-American Commission,FY2023-24,308146.0
+2023,governor,governor,gov_brief_2023-2025_2023,68,Latino-American Commission,FY2023-24,285983.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,68,Latino-American Commission,FY2024-25,320350.0
+2023,governor,governor,gov_brief_2023-2025_2023,68,Latino-American Commission,FY2024-25,296786.0
+2023,current_law,governor,gov_brief_2023-2025_2023,69,Arts Council,FY2022-23,10102052.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,69,Arts Council,FY2023-24,2651312.0
+2023,governor,governor,gov_brief_2023-2025_2023,69,Arts Council,FY2023-24,2589566.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,69,Arts Council,FY2024-25,2684654.0
+2023,governor,governor,gov_brief_2023-2025_2023,69,Arts Council,FY2024-25,2617857.0
+2023,current_law,governor,gov_brief_2023-2025_2023,70,Foster Care Review Office,FY2022-23,2766151.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,70,Foster Care Review Office,FY2023-24,2922411.0
+2023,governor,governor,gov_brief_2023-2025_2023,70,Foster Care Review Office,FY2023-24,2861205.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,70,Foster Care Review Office,FY2024-25,3011172.0
+2023,governor,governor,gov_brief_2023-2025_2023,70,Foster Care Review Office,FY2024-25,2952525.0
+2023,current_law,governor,gov_brief_2023-2025_2023,72,Economic Development,FY2022-23,48452030.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,72,Economic Development,FY2023-24,38757291.0
+2023,governor,governor,gov_brief_2023-2025_2023,72,Economic Development,FY2023-24,50714801.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,72,Economic Development,FY2024-25,39025556.0
+2023,governor,governor,gov_brief_2023-2025_2023,72,Economic Development,FY2024-25,51967048.0
+2023,current_law,governor,gov_brief_2023-2025_2023,76,Indian Affairs,FY2022-23,264199.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,76,Indian Affairs,FY2023-24,297787.0
+2023,governor,governor,gov_brief_2023-2025_2023,76,Indian Affairs,FY2023-24,278198.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,76,Indian Affairs,FY2024-25,310315.0
+2023,governor,governor,gov_brief_2023-2025_2023,76,Indian Affairs,FY2024-25,291695.0
+2023,current_law,governor,gov_brief_2023-2025_2023,77,Industrial Relations,FY2022-23,313831.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,77,Industrial Relations,FY2023-24,322335.0
+2023,governor,governor,gov_brief_2023-2025_2023,77,Industrial Relations,FY2023-24,323805.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,77,Industrial Relations,FY2024-25,331255.0
+2023,governor,governor,gov_brief_2023-2025_2023,77,Industrial Relations,FY2024-25,333384.0
+2023,current_law,governor,gov_brief_2023-2025_2023,78,Crime Commission,FY2022-23,18424226.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,78,Crime Commission,FY2023-24,18888354.0
+2023,governor,governor,gov_brief_2023-2025_2023,78,Crime Commission,FY2023-24,18771673.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,78,Crime Commission,FY2024-25,18803867.0
+2023,governor,governor,gov_brief_2023-2025_2023,78,Crime Commission,FY2024-25,18681348.0
+2023,current_law,governor,gov_brief_2023-2025_2023,81,Blind & Visually Impaired,FY2022-23,2073466.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,81,Blind & Visually Impaired,FY2023-24,2848515.0
+2023,governor,governor,gov_brief_2023-2025_2023,81,Blind & Visually Impaired,FY2023-24,2169623.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,81,Blind & Visually Impaired,FY2024-25,2864244.0
+2023,governor,governor,gov_brief_2023-2025_2023,81,Blind & Visually Impaired,FY2024-25,2262403.0
+2023,current_law,governor,gov_brief_2023-2025_2023,82,Deaf & Hard of Hearing,FY2022-23,1100351.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,82,Deaf & Hard of Hearing,FY2023-24,1356536.0
+2023,governor,governor,gov_brief_2023-2025_2023,82,Deaf & Hard of Hearing,FY2023-24,1145476.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,82,Deaf & Hard of Hearing,FY2024-25,1410968.0
+2023,governor,governor,gov_brief_2023-2025_2023,82,Deaf & Hard of Hearing,FY2024-25,1188998.0
+2023,current_law,governor,gov_brief_2023-2025_2023,83,Community Colleges,FY2022-23,109804330.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,83,Community Colleges,FY2023-24,114745525.0
+2023,governor,governor,gov_brief_2023-2025_2023,83,Community Colleges,FY2023-24,111939172.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,83,Community Colleges,FY2024-25,119909074.0
+2023,governor,governor,gov_brief_2023-2025_2023,83,Community Colleges,FY2024-25,114116711.0
+2023,current_law,governor,gov_brief_2023-2025_2023,84,Environment & Energy,FY2022-23,5718429.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,84,Environment & Energy,FY2023-24,6046108.0
+2023,governor,governor,gov_brief_2023-2025_2023,84,Environment & Energy,FY2023-24,8017648.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,84,Environment & Energy,FY2024-25,7327647.0
+2023,governor,governor,gov_brief_2023-2025_2023,84,Environment & Energy,FY2024-25,7624976.0
+2023,current_law,governor,gov_brief_2023-2025_2023,85,Retirement Board,FY2022-23,57826161.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,85,Retirement Board,FY2023-24,61900000.0
+2023,governor,governor,gov_brief_2023-2025_2023,85,Retirement Board,FY2023-24,60972169.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,85,Retirement Board,FY2024-25,64600000.0
+2023,governor,governor,gov_brief_2023-2025_2023,85,Retirement Board,FY2024-25,63139000.0
+2023,current_law,governor,gov_brief_2023-2025_2023,87,Accountability & Disclosure,FY2022-23,618857.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,87,Accountability & Disclosure,FY2023-24,653887.0
+2023,governor,governor,gov_brief_2023-2025_2023,87,Accountability & Disclosure,FY2023-24,618830.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,87,Accountability & Disclosure,FY2024-25,681627.0
+2023,governor,governor,gov_brief_2023-2025_2023,87,Accountability & Disclosure,FY2024-25,618830.0
+2023,current_law,governor,gov_brief_2023-2025_2023,89,Hemp Commission,FY2022-23,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,89,Hemp Commission,FY2023-24,190000.0
+2023,governor,governor,gov_brief_2023-2025_2023,89,Hemp Commission,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,89,Hemp Commission,FY2024-25,40000.0
+2023,governor,governor,gov_brief_2023-2025_2023,89,Hemp Commission,FY2024-25,0.0
+2023,current_law,governor,gov_brief_2023-2025_2023,90,African American Commission,FY2022-23,262599.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,90,African American Commission,FY2023-24,267628.0
+2023,governor,governor,gov_brief_2023-2025_2023,90,African American Commission,FY2023-24,268328.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,90,African American Commission,FY2024-25,272901.0
+2023,governor,governor,gov_brief_2023-2025_2023,90,African American Commission,FY2024-25,273869.0
+2023,current_law,governor,gov_brief_2023-2025_2023,91,Tourism Commission,FY2022-23,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,91,Tourism Commission,FY2023-24,5000000.0
+2023,governor,governor,gov_brief_2023-2025_2023,91,Tourism Commission,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,91,Tourism Commission,FY2024-25,5000000.0
+2023,governor,governor,gov_brief_2023-2025_2023,91,Tourism Commission,FY2024-25,0.0
+2023,current_law,governor,gov_brief_2023-2025_2023,93,Tax Equalization & Review,FY2022-23,945551.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,93,Tax Equalization & Review,FY2023-24,981162.0
+2023,governor,governor,gov_brief_2023-2025_2023,93,Tax Equalization & Review,FY2023-24,988900.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,93,Tax Equalization & Review,FY2024-25,1018528.0
+2023,governor,governor,gov_brief_2023-2025_2023,93,Tax Equalization & Review,FY2024-25,1030462.0
+2023,current_law,governor,gov_brief_2023-2025_2023,94,Public Advocacy,FY2022-23,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,94,Public Advocacy,FY2023-24,380088.0
+2023,governor,governor,gov_brief_2023-2025_2023,94,Public Advocacy,FY2023-24,0.0
+2023,agency_request,governor,gov_brief_2023-2025_2023,94,Public Advocacy,FY2024-25,476991.0
+2023,governor,governor,gov_brief_2023-2025_2023,94,Public Advocacy,FY2024-25,0.0
+2025,current_law,governor,gov_brief_2025-2027_2025,3,Legislative Council,FY2024-25,27929882.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,3,Legislative Council,FY2025-26,33661171.0
+2025,governor,governor,gov_brief_2025-2027_2025,3,Legislative Council,FY2025-26,27509640.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,3,Legislative Council,FY2026-27,35251261.0
+2025,governor,governor,gov_brief_2025-2027_2025,3,Legislative Council,FY2026-27,27714440.0
+2025,current_law,governor,gov_brief_2025-2027_2025,5,Supreme Court,FY2024-25,233085953.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,5,Supreme Court,FY2025-26,253314595.0
+2025,governor,governor,gov_brief_2025-2027_2025,5,Supreme Court,FY2025-26,233085953.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,5,Supreme Court,FY2026-27,259016169.0
+2025,governor,governor,gov_brief_2025-2027_2025,5,Supreme Court,FY2026-27,233085953.0
+2025,current_law,governor,gov_brief_2025-2027_2025,7,Governor,FY2024-25,2211929.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,7,Governor,FY2025-26,2274584.0
+2025,governor,governor,gov_brief_2025-2027_2025,7,Governor,FY2025-26,2211929.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,7,Governor,FY2026-27,2340350.0
+2025,governor,governor,gov_brief_2025-2027_2025,7,Governor,FY2026-27,2211929.0
+2025,current_law,governor,gov_brief_2025-2027_2025,8,Lt. Governor,FY2024-25,160748.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,8,Lt. Governor,FY2025-26,161196.0
+2025,governor,governor,gov_brief_2025-2027_2025,8,Lt. Governor,FY2025-26,160748.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,8,Lt. Governor,FY2026-27,161667.0
+2025,governor,governor,gov_brief_2025-2027_2025,8,Lt. Governor,FY2026-27,160748.0
+2025,current_law,governor,gov_brief_2025-2027_2025,9,Secretary of State,FY2024-25,3279347.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,9,Secretary of State,FY2025-26,3310184.0
+2025,governor,governor,gov_brief_2025-2027_2025,9,Secretary of State,FY2025-26,3112528.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,9,Secretary of State,FY2026-27,3350815.0
+2025,governor,governor,gov_brief_2025-2027_2025,9,Secretary of State,FY2026-27,3112528.0
+2025,current_law,governor,gov_brief_2025-2027_2025,10,Auditor,FY2024-25,3989059.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,10,Auditor,FY2025-26,4612110.0
+2025,governor,governor,gov_brief_2025-2027_2025,10,Auditor,FY2025-26,4404886.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,10,Auditor,FY2026-27,5036008.0
+2025,governor,governor,gov_brief_2025-2027_2025,10,Auditor,FY2026-27,4839707.0
+2025,current_law,governor,gov_brief_2025-2027_2025,11,Attorney General,FY2024-25,8061298.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,11,Attorney General,FY2025-26,9999842.0
+2025,governor,governor,gov_brief_2025-2027_2025,11,Attorney General,FY2025-26,8061298.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,11,Attorney General,FY2026-27,10220444.0
+2025,governor,governor,gov_brief_2025-2027_2025,11,Attorney General,FY2026-27,8061298.0
+2025,current_law,governor,gov_brief_2025-2027_2025,12,Treasurer,FY2024-25,11220027.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,12,Treasurer,FY2025-26,11247631.0
+2025,governor,governor,gov_brief_2025-2027_2025,12,Treasurer,FY2025-26,1166678.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,12,Treasurer,FY2026-27,11275640.0
+2025,governor,governor,gov_brief_2025-2027_2025,12,Treasurer,FY2026-27,1167479.0
+2025,current_law,governor,gov_brief_2025-2027_2025,13,Education,FY2024-25,1317692990.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,13,Education,FY2025-26,1324488294.0
+2025,governor,governor,gov_brief_2025-2027_2025,13,Education,FY2025-26,1295582223.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,13,Education,FY2026-27,1327559695.0
+2025,governor,governor,gov_brief_2025-2027_2025,13,Education,FY2026-27,1302257116.0
+2025,current_law,governor,gov_brief_2025-2027_2025,14,Public Service Commission,FY2024-25,23505409.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,14,Public Service Commission,FY2025-26,23323866.0
+2025,governor,governor,gov_brief_2025-2027_2025,14,Public Service Commission,FY2025-26,2243823.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,14,Public Service Commission,FY2026-27,23377382.0
+2025,governor,governor,gov_brief_2025-2027_2025,14,Public Service Commission,FY2026-27,2236124.0
+2025,current_law,governor,gov_brief_2025-2027_2025,15,Parole Board,FY2024-25,1608545.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,15,Parole Board,FY2025-26,1642762.0
+2025,governor,governor,gov_brief_2025-2027_2025,15,Parole Board,FY2025-26,1652547.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,15,Parole Board,FY2026-27,1678160.0
+2025,governor,governor,gov_brief_2025-2027_2025,15,Parole Board,FY2026-27,1698204.0
+2025,current_law,governor,gov_brief_2025-2027_2025,16,Revenue,FY2024-25,183314429.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,16,Revenue,FY2025-26,182587932.0
+2025,governor,governor,gov_brief_2025-2027_2025,16,Revenue,FY2025-26,193009589.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,16,Revenue,FY2026-27,183611329.0
+2025,governor,governor,gov_brief_2025-2027_2025,16,Revenue,FY2026-27,204212726.0
+2025,current_law,governor,gov_brief_2025-2027_2025,18,Agriculture,FY2024-25,7417428.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,18,Agriculture,FY2025-26,7591724.0
+2025,governor,governor,gov_brief_2025-2027_2025,18,Agriculture,FY2025-26,6711428.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,18,Agriculture,FY2026-27,7772010.0
+2025,governor,governor,gov_brief_2025-2027_2025,18,Agriculture,FY2026-27,6711428.0
+2025,current_law,governor,gov_brief_2025-2027_2025,21,Fire Marshal,FY2024-25,5685061.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,21,Fire Marshal,FY2025-26,6045753.0
+2025,governor,governor,gov_brief_2025-2027_2025,21,Fire Marshal,FY2025-26,5685061.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,21,Fire Marshal,FY2026-27,6170911.0
+2025,governor,governor,gov_brief_2025-2027_2025,21,Fire Marshal,FY2026-27,5685061.0
+2025,current_law,governor,gov_brief_2025-2027_2025,23,Labor,FY2024-25,739805.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,23,Labor,FY2025-26,760477.0
+2025,governor,governor,gov_brief_2025-2027_2025,23,Labor,FY2025-26,764157.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,23,Labor,FY2026-27,781878.0
+2025,governor,governor,gov_brief_2025-2027_2025,23,Labor,FY2026-27,789452.0
+2025,current_law,governor,gov_brief_2025-2027_2025,25,Health & Human Services,FY2024-25,1929003793.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,25,Health & Human Services,FY2025-26,1952191697.0
+2025,governor,governor,gov_brief_2025-2027_2025,25,Health & Human Services,FY2025-26,2085349598.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,25,Health & Human Services,FY2026-27,1993414558.0
+2025,governor,governor,gov_brief_2025-2027_2025,25,Health & Human Services,FY2026-27,2158523794.0
+2025,current_law,governor,gov_brief_2025-2027_2025,27,Transportation,FY2024-25,0.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,27,Transportation,FY2025-26,0.0
+2025,governor,governor,gov_brief_2025-2027_2025,27,Transportation,FY2025-26,0.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,27,Transportation,FY2026-27,0.0
+2025,governor,governor,gov_brief_2025-2027_2025,27,Transportation,FY2026-27,0.0
+2025,current_law,governor,gov_brief_2025-2027_2025,28,Veterans Affairs,FY2024-25,54893760.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,28,Veterans Affairs,FY2025-26,55166108.0
+2025,governor,governor,gov_brief_2025-2027_2025,28,Veterans Affairs,FY2025-26,55426293.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,28,Veterans Affairs,FY2026-27,56480968.0
+2025,governor,governor,gov_brief_2025-2027_2025,28,Veterans Affairs,FY2026-27,57014347.0
+2025,current_law,governor,gov_brief_2025-2027_2025,29,Natural Resources,FY2024-25,12634538.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,29,Natural Resources,FY2025-26,11628303.0
+2025,governor,governor,gov_brief_2025-2027_2025,29,Natural Resources,FY2025-26,10708426.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,29,Natural Resources,FY2026-27,11992135.0
+2025,governor,governor,gov_brief_2025-2027_2025,29,Natural Resources,FY2026-27,10758426.0
+2025,current_law,governor,gov_brief_2025-2027_2025,31,Military Department,FY2024-25,14587004.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,31,Military Department,FY2025-26,12234067.0
+2025,governor,governor,gov_brief_2025-2027_2025,31,Military Department,FY2025-26,11414077.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,31,Military Department,FY2026-27,12363152.0
+2025,governor,governor,gov_brief_2025-2027_2025,31,Military Department,FY2026-27,11537274.0
+2025,current_law,governor,gov_brief_2025-2027_2025,32,Ed Lands & Funds,FY2024-25,481080.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,32,Ed Lands & Funds,FY2025-26,495089.0
+2025,governor,governor,gov_brief_2025-2027_2025,32,Ed Lands & Funds,FY2025-26,490394.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,32,Ed Lands & Funds,FY2026-27,510035.0
+2025,governor,governor,gov_brief_2025-2027_2025,32,Ed Lands & Funds,FY2026-27,499990.0
+2025,current_law,governor,gov_brief_2025-2027_2025,33,Game & Parks,FY2024-25,13385147.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,33,Game & Parks,FY2025-26,14452408.0
+2025,governor,governor,gov_brief_2025-2027_2025,33,Game & Parks,FY2025-26,8385147.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,33,Game & Parks,FY2026-27,14376883.0
+2025,governor,governor,gov_brief_2025-2027_2025,33,Game & Parks,FY2026-27,8385147.0
+2025,current_law,governor,gov_brief_2025-2027_2025,34,Library Commission,FY2024-25,4633591.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,34,Library Commission,FY2025-26,4816781.0
+2025,governor,governor,gov_brief_2025-2027_2025,34,Library Commission,FY2025-26,4621435.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,34,Library Commission,FY2026-27,4998935.0
+2025,governor,governor,gov_brief_2025-2027_2025,34,Library Commission,FY2026-27,4621435.0
+2025,current_law,governor,gov_brief_2025-2027_2025,35,Liquor Commission,FY2024-25,2009807.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,35,Liquor Commission,FY2025-26,2009807.0
+2025,governor,governor,gov_brief_2025-2027_2025,35,Liquor Commission,FY2025-26,2009807.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,35,Liquor Commission,FY2026-27,2009807.0
+2025,governor,governor,gov_brief_2025-2027_2025,35,Liquor Commission,FY2026-27,2009807.0
+2025,current_law,governor,gov_brief_2025-2027_2025,36,Racing and Gaming Comm.,FY2024-25,0.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,36,Racing and Gaming Comm.,FY2025-26,0.0
+2025,governor,governor,gov_brief_2025-2027_2025,36,Racing and Gaming Comm.,FY2025-26,0.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,36,Racing and Gaming Comm.,FY2026-27,0.0
+2025,governor,governor,gov_brief_2025-2027_2025,36,Racing and Gaming Comm.,FY2026-27,0.0
+2025,current_law,governor,gov_brief_2025-2027_2025,46,Corrections,FY2024-25,356905164.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,46,Corrections,FY2025-26,375557967.0
+2025,governor,governor,gov_brief_2025-2027_2025,46,Corrections,FY2025-26,368067188.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,46,Corrections,FY2026-27,386663855.0
+2025,governor,governor,gov_brief_2025-2027_2025,46,Corrections,FY2026-27,377429061.0
+2025,current_law,governor,gov_brief_2025-2027_2025,47,Educational Television,FY2024-25,11557557.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,47,Educational Television,FY2025-26,11956227.0
+2025,governor,governor,gov_brief_2025-2027_2025,47,Educational Television,FY2025-26,11557557.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,47,Educational Television,FY2026-27,12287757.0
+2025,governor,governor,gov_brief_2025-2027_2025,47,Educational Television,FY2026-27,11557557.0
+2025,current_law,governor,gov_brief_2025-2027_2025,48,Postsecondary Coord.,FY2024-25,19168456.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,48,Postsecondary Coord.,FY2025-26,20233371.0
+2025,governor,governor,gov_brief_2025-2027_2025,48,Postsecondary Coord.,FY2025-26,18092480.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,48,Postsecondary Coord.,FY2026-27,21280344.0
+2025,governor,governor,gov_brief_2025-2027_2025,48,Postsecondary Coord.,FY2026-27,18092480.0
+2025,current_law,governor,gov_brief_2025-2027_2025,50,State Colleges,FY2024-25,76121555.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,50,State Colleges,FY2025-26,78255313.0
+2025,governor,governor,gov_brief_2025-2027_2025,50,State Colleges,FY2025-26,76121555.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,50,State Colleges,FY2026-27,82522088.0
+2025,governor,governor,gov_brief_2025-2027_2025,50,State Colleges,FY2026-27,76121555.0
+2025,current_law,governor,gov_brief_2025-2027_2025,51,University of Nebraska,FY2024-25,717275990.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,51,University of Nebraska,FY2025-26,731926425.0
+2025,governor,governor,gov_brief_2025-2027_2025,51,University of Nebraska,FY2025-26,702950643.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,51,University of Nebraska,FY2026-27,764592720.0
+2025,governor,governor,gov_brief_2025-2027_2025,51,University of Nebraska,FY2026-27,702950643.0
+2025,current_law,governor,gov_brief_2025-2027_2025,54,Historical Society,FY2024-25,5286038.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,54,Historical Society,FY2025-26,5404774.0
+2025,governor,governor,gov_brief_2025-2027_2025,54,Historical Society,FY2025-26,5286038.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,54,Historical Society,FY2026-27,5527594.0
+2025,governor,governor,gov_brief_2025-2027_2025,54,Historical Society,FY2026-27,5286038.0
+2025,current_law,governor,gov_brief_2025-2027_2025,57,Oil & Gas Commission,FY2024-25,75000.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,57,Oil & Gas Commission,FY2025-26,75000.0
+2025,governor,governor,gov_brief_2025-2027_2025,57,Oil & Gas Commission,FY2025-26,0.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,57,Oil & Gas Commission,FY2026-27,75000.0
+2025,governor,governor,gov_brief_2025-2027_2025,57,Oil & Gas Commission,FY2026-27,0.0
+2025,current_law,governor,gov_brief_2025-2027_2025,64,State Patrol,FY2024-25,90739673.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,64,State Patrol,FY2025-26,94017775.0
+2025,governor,governor,gov_brief_2025-2027_2025,64,State Patrol,FY2025-26,90739673.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,64,State Patrol,FY2026-27,93788632.0
+2025,governor,governor,gov_brief_2025-2027_2025,64,State Patrol,FY2026-27,90739673.0
+2025,current_law,governor,gov_brief_2025-2027_2025,65,Administrative Services,FY2024-25,9932076.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,65,Administrative Services,FY2025-26,16941546.0
+2025,governor,governor,gov_brief_2025-2027_2025,65,Administrative Services,FY2025-26,10301323.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,65,Administrative Services,FY2026-27,11532236.0
+2025,governor,governor,gov_brief_2025-2027_2025,65,Administrative Services,FY2026-27,10597979.0
+2025,current_law,governor,gov_brief_2025-2027_2025,67,Equal Opportunity Comm.,FY2024-25,1456854.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,67,Equal Opportunity Comm.,FY2025-26,1489413.0
+2025,governor,governor,gov_brief_2025-2027_2025,67,Equal Opportunity Comm.,FY2025-26,1456854.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,67,Equal Opportunity Comm.,FY2026-27,1523108.0
+2025,governor,governor,gov_brief_2025-2027_2025,67,Equal Opportunity Comm.,FY2026-27,1456854.0
+2025,current_law,governor,gov_brief_2025-2027_2025,68,Latino-American Comm.,FY2024-25,299086.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,68,Latino-American Comm.,FY2025-26,567180.0
+2025,governor,governor,gov_brief_2025-2027_2025,68,Latino-American Comm.,FY2025-26,299086.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,68,Latino-American Comm.,FY2026-27,580166.0
+2025,governor,governor,gov_brief_2025-2027_2025,68,Latino-American Comm.,FY2026-27,299086.0
+2025,current_law,governor,gov_brief_2025-2027_2025,69,Arts Council,FY2024-25,2628779.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,69,Arts Council,FY2025-26,3714385.0
+2025,governor,governor,gov_brief_2025-2027_2025,69,Arts Council,FY2025-26,2628779.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,69,Arts Council,FY2026-27,3742680.0
+2025,governor,governor,gov_brief_2025-2027_2025,69,Arts Council,FY2026-27,2628779.0
+2025,current_law,governor,gov_brief_2025-2027_2025,70,Foster Care Review Office,FY2024-25,3086432.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,70,Foster Care Review Office,FY2025-26,3152384.0
+2025,governor,governor,gov_brief_2025-2027_2025,70,Foster Care Review Office,FY2025-26,3086432.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,70,Foster Care Review Office,FY2026-27,3220578.0
+2025,governor,governor,gov_brief_2025-2027_2025,70,Foster Care Review Office,FY2026-27,3086432.0
+2025,current_law,governor,gov_brief_2025-2027_2025,72,Economic Development,FY2024-25,44800939.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,72,Economic Development,FY2025-26,45362515.0
+2025,governor,governor,gov_brief_2025-2027_2025,72,Economic Development,FY2025-26,20532500.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,72,Economic Development,FY2026-27,45550757.0
+2025,governor,governor,gov_brief_2025-2027_2025,72,Economic Development,FY2026-27,20610400.0
+2025,current_law,governor,gov_brief_2025-2027_2025,76,Indian Affairs,FY2024-25,295530.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,76,Indian Affairs,FY2025-26,404340.0
+2025,governor,governor,gov_brief_2025-2027_2025,76,Indian Affairs,FY2025-26,295530.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,76,Indian Affairs,FY2026-27,413454.0
+2025,governor,governor,gov_brief_2025-2027_2025,76,Indian Affairs,FY2026-27,295530.0
+2025,current_law,governor,gov_brief_2025-2027_2025,77,Industrial Relations,FY2024-25,333982.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,77,Industrial Relations,FY2025-26,341942.0
+2025,governor,governor,gov_brief_2025-2027_2025,77,Industrial Relations,FY2025-26,333982.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,77,Industrial Relations,FY2026-27,349359.0
+2025,governor,governor,gov_brief_2025-2027_2025,77,Industrial Relations,FY2026-27,333982.0
+2025,current_law,governor,gov_brief_2025-2027_2025,78,Crime Commission,FY2024-25,18047392.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,78,Crime Commission,FY2025-26,18580666.0
+2025,governor,governor,gov_brief_2025-2027_2025,78,Crime Commission,FY2025-26,15638763.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,78,Crime Commission,FY2026-27,18702185.0
+2025,governor,governor,gov_brief_2025-2027_2025,78,Crime Commission,FY2026-27,15733558.0
+2025,current_law,governor,gov_brief_2025-2027_2025,81,Blind/Visually Impaired,FY2024-25,2788092.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,81,Blind/Visually Impaired,FY2025-26,3226326.0
+2025,governor,governor,gov_brief_2025-2027_2025,81,Blind/Visually Impaired,FY2025-26,2895443.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,81,Blind/Visually Impaired,FY2026-27,3398280.0
+2025,governor,governor,gov_brief_2025-2027_2025,81,Blind/Visually Impaired,FY2026-27,3006695.0
+2025,current_law,governor,gov_brief_2025-2027_2025,82,Deaf/Hard of Hearing,FY2024-25,1211665.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,82,Deaf/Hard of Hearing,FY2025-26,1242409.0
+2025,governor,governor,gov_brief_2025-2027_2025,82,Deaf/Hard of Hearing,FY2025-26,1243354.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,82,Deaf/Hard of Hearing,FY2026-27,1275809.0
+2025,governor,governor,gov_brief_2025-2027_2025,82,Deaf/Hard of Hearing,FY2026-27,1276257.0
+2025,current_law,governor,gov_brief_2025-2027_2025,83,Community Colleges,FY2024-25,114116711.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,83,Community Colleges,FY2025-26,128003618.0
+2025,governor,governor,gov_brief_2025-2027_2025,83,Community Colleges,FY2025-26,114116711.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,83,Community Colleges,FY2026-27,133026566.0
+2025,governor,governor,gov_brief_2025-2027_2025,83,Community Colleges,FY2026-27,114116711.0
+2025,current_law,governor,gov_brief_2025-2027_2025,84,Environment and Energy,FY2024-25,6783302.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,84,Environment and Energy,FY2025-26,6060308.0
+2025,governor,governor,gov_brief_2025-2027_2025,84,Environment and Energy,FY2025-26,5593323.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,84,Environment and Energy,FY2026-27,6191730.0
+2025,governor,governor,gov_brief_2025-2027_2025,84,Environment and Energy,FY2026-27,5593323.0
+2025,current_law,governor,gov_brief_2025-2027_2025,85,Retirement Board,FY2024-25,66700303.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,85,Retirement Board,FY2025-26,66800000.0
+2025,governor,governor,gov_brief_2025-2027_2025,85,Retirement Board,FY2025-26,69021344.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,85,Retirement Board,FY2026-27,67800000.0
+2025,governor,governor,gov_brief_2025-2027_2025,85,Retirement Board,FY2026-27,69512000.0
+2025,current_law,governor,gov_brief_2025-2027_2025,87,Accountability & Disclosure,FY2024-25,673169.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,87,Accountability & Disclosure,FY2025-26,692577.0
+2025,governor,governor,gov_brief_2025-2027_2025,87,Accountability & Disclosure,FY2025-26,521377.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,87,Accountability & Disclosure,FY2026-27,708075.0
+2025,governor,governor,gov_brief_2025-2027_2025,87,Accountability & Disclosure,FY2026-27,521377.0
+2025,current_law,governor,gov_brief_2025-2027_2025,90,African American Comm.,FY2024-25,287760.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,90,African American Comm.,FY2025-26,296195.0
+2025,governor,governor,gov_brief_2025-2027_2025,90,African American Comm.,FY2025-26,287760.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,90,African American Comm.,FY2026-27,302947.0
+2025,governor,governor,gov_brief_2025-2027_2025,90,African American Comm.,FY2026-27,287760.0
+2025,current_law,governor,gov_brief_2025-2027_2025,93,Tax Equalization & Review,FY2024-25,1481966.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,93,Tax Equalization & Review,FY2025-26,1520796.0
+2025,governor,governor,gov_brief_2025-2027_2025,93,Tax Equalization & Review,FY2025-26,1464617.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,93,Tax Equalization & Review,FY2026-27,1560869.0
+2025,governor,governor,gov_brief_2025-2027_2025,93,Tax Equalization & Review,FY2026-27,1509077.0
+2025,current_law,governor,gov_brief_2025-2027_2025,97,Asian American Commission,FY2024-25,143880.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,97,Asian American Commission,FY2025-26,287760.0
+2025,governor,governor,gov_brief_2025-2027_2025,97,Asian American Commission,FY2025-26,287760.0
+2025,agency_request,governor,gov_brief_2025-2027_2025,97,Asian American Commission,FY2026-27,290806.0
+2025,governor,governor,gov_brief_2025-2027_2025,97,Asian American Commission,FY2026-27,287760.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,3,Legislative Council,FY2022-23,24042798.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,3,Legislative Council,FY2023-24,26499433.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,3,Legislative Council,FY2024-25,27803022.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,5,Supreme Court,FY2022-23,204627073.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,5,Supreme Court,FY2023-24,219662861.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,5,Supreme Court,FY2024-25,232722664.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,7,Governor,FY2022-23,2310976.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,7,Governor,FY2023-24,2211929.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,7,Governor,FY2024-25,2211929.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,8,Governor,FY2022-23,156422.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,8,Governor,FY2023-24,158750.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,8,Governor,FY2024-25,160838.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,9,Secretary of State,FY2022-23,2126915.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,9,Secretary of State,FY2023-24,3643499.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,9,Secretary of State,FY2024-25,3149647.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,10,Auditor,FY2022-23,3132140.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,10,Auditor,FY2023-24,3624560.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,10,Auditor,FY2024-25,3989059.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,11,Attorney General,FY2022-23,7356990.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,11,Attorney General,FY2023-24,7763172.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,12,Treasurer,FY2022-23,3226555.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,12,Treasurer,FY2023-24,1280827.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,12,Treasurer,FY2024-25,1320027.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,13,Education,FY2022-23,1341350682.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,13,Education,FY2023-24,1335795356.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,13,Education,FY2024-25,1251364188.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,14,Public Service Comm.,FY2022-23,22346517.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,14,Public Service Comm.,FY2023-24,23300300.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,14,Public Service Comm.,FY2024-25,23377796.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,15,Parole Board,FY2022-23,8402902.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,15,Parole Board,FY2023-24,9098692.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,15,Parole Board,FY2024-25,9969596.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,16,Revenue,FY2022-23,151522159.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,16,Revenue,FY2023-24,160404613.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,16,Revenue,FY2024-25,166715321.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,18,Agriculture,FY2022-23,8152588.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,18,Agriculture,FY2023-24,8016695.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,18,Agriculture,FY2024-25,7830995.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,19,Banking,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,19,Banking,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,19,Banking,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,21,Fire Marshal,FY2022-23,4557974.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,21,Fire Marshal,FY2023-24,5268621.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,21,Fire Marshal,FY2024-25,5433134.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,22,Insurance,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,22,Insurance,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,22,Insurance,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,23,Labor,FY2022-23,680670.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,23,Labor,FY2023-24,10714525.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,23,Labor,FY2024-25,739805.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,24,Motor Vehicles,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,24,Motor Vehicles,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,24,Motor Vehicles,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,25,DHHS System,FY2022-23,1861172044.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,25,DHHS System,FY2023-24,1942795020.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,25,DHHS System,FY2024-25,1983689726.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,27,Transport.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,27,Transport.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,27,Transport.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,28,Veterans Affairs,FY2022-23,39858125.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,28,Veterans Affairs,FY2023-24,49900624.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,28,Veterans Affairs,FY2024-25,54989268.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,29,Natural Resources,FY2022-23,13117381.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,29,Natural Resources,FY2023-24,13643896.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,29,Natural Resources,FY2024-25,14029978.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,30,Electrical Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,30,Electrical Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,30,Electrical Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,31,Military Dept,FY2022-23,10502879.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,31,Military Dept,FY2023-24,10971278.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,31,Military Dept,FY2024-25,11087004.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,32,Ed Lands & Funds,FY2022-23,436967.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,32,Ed Lands & Funds,FY2023-24,462359.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,33,Game and Parks,FY2022-23,12339028.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,33,Game and Parks,FY2023-24,12960311.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,33,Game and Parks,FY2024-25,13385147.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,34,Library Comm.,FY2022-23,4273644.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,34,Library Comm.,FY2023-24,4477064.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,34,Library Comm.,FY2024-25,4633591.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,35,Liquor Comm.,FY2022-23,1847798.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,35,Liquor Comm.,FY2023-24,1952388.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,35,Liquor Comm.,FY2024-25,2015297.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,36,Racing Comm.,FY2022-23,177.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,36,Racing Comm.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,36,Racing Comm.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,37,Workers Comp. Court,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,37,Workers Comp. Court,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,37,Workers Comp. Court,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,39,Brand Committee,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,39,Brand Committee,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,39,Brand Committee,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,40,Vehicle Dealers,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,40,Vehicle Dealers,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,40,Vehicle Dealers,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,41,Real Estate Comm.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,41,Real Estate Comm.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,41,Real Estate Comm.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,45,Barber Examiners,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,45,Barber Examiners,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,45,Barber Examiners,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,46,Corrections,FY2022-23,293961758.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,46,Corrections,FY2023-24,346518271.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,46,Corrections,FY2024-25,357230798.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,47,Educational Telecomm.,FY2022-23,10775854.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,47,Educational Telecomm.,FY2023-24,11456877.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,47,Educational Telecomm.,FY2024-25,11557557.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,48,Postsecond Comm.,FY2022-23,10516831.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,48,Postsecond Comm.,FY2023-24,11110841.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,48,Postsecond Comm.,FY2024-25,11168456.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,50,Nebraska State Colleges,FY2022-23,63339787.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,50,Nebraska State Colleges,FY2023-24,68649723.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,50,Nebraska State Colleges,FY2024-25,72780555.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,51,Univ. of Nebraska,FY2022-23,649842701.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,51,Univ. of Nebraska,FY2023-24,667939406.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,51,Univ. of Nebraska,FY2024-25,699043285.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,52,Board of Agriculture,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,52,Board of Agriculture,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,52,Board of Agriculture,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,53,Real Prop. Appraiser,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,53,Real Prop. Appraiser,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,53,Real Prop. Appraiser,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,54,Historical Society,FY2022-23,5338950.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,54,Historical Society,FY2023-24,5120464.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,56,Nebraska Wheat Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,56,Nebraska Wheat Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,56,Nebraska Wheat Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,57,Oil & Gas Comm.,FY2022-23,175000.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,57,Oil & Gas Comm.,FY2023-24,175000.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,57,Oil & Gas Comm.,FY2024-25,175000.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,58,Engineers Architects,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,58,Engineers Architects,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,58,Engineers Architects,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,59,Geologists Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,59,Geologists Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,59,Geologists Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,60,Ethanol Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,60,Ethanol Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,60,Ethanol Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,61,Dairy Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,61,Dairy Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,61,Dairy Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,62,Land Surveyors,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,62,Land Surveyors,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,62,Land Surveyors,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,63,Public Account.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,63,Public Account.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,63,Public Account.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,64,State Patrol,FY2022-23,70282670.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,64,State Patrol,FY2023-24,82859249.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,64,State Patrol,FY2024-25,87039432.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,65,Admin Services (DAS),FY2022-23,9671699.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,65,Admin Services (DAS),FY2023-24,9660243.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,65,Admin Services (DAS),FY2024-25,9919827.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,66,Abstracter's Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,66,Abstracter's Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,66,Abstracter's Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,67,Equal Opportunity Comm.,FY2022-23,1358170.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,67,Equal Opportunity Comm.,FY2023-24,1443415.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,67,Equal Opportunity Comm.,FY2024-25,1456854.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,68,Latino American Comm.,FY2022-23,273586.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,68,Latino American Comm.,FY2023-24,288554.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,68,Latino American Comm.,FY2024-25,299086.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,69,Arts Council,FY2022-23,10102052.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,69,Arts Council,FY2023-24,2600377.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,70,Foster Care Review Bd,FY2022-23,2766151.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,70,Foster Care Review Bd,FY2023-24,2990533.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,70,Foster Care Review Bd,FY2024-25,3086432.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,72,Economic Dev.,FY2022-23,48452030.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,72,Economic Dev.,FY2023-24,56323564.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,72,Economic Dev.,FY2024-25,47664464.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,73,Landscape Architects,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,73,Landscape Architects,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,73,Landscape Architects,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,74,Power Review Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,74,Power Review Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,74,Power Review Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,75,Investment Council,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,75,Investment Council,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,75,Investment Council,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,76,Indian Affairs,FY2022-23,264199.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,76,Indian Affairs,FY2023-24,283511.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,76,Indian Affairs,FY2024-25,295530.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,77,Industrial Relations,FY2022-23,313831.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,77,Industrial Relations,FY2023-24,325401.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,78,Crime Comm.,FY2022-23,18424226.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,78,Crime Comm.,FY2023-24,18838755.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,78,Crime Comm.,FY2024-25,18768546.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,81,Blind and Visually Impaired,FY2022-23,2073466.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,81,Blind and Visually Impaired,FY2023-24,2615557.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,81,Blind and Visually Impaired,FY2024-25,2788092.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2022-23,1100351.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2023-24,1164268.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2024-25,1211665.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,83,Community Colleges,FY2022-23,109804330.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,83,Community Colleges,FY2023-24,111939172.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,84,Environ. & Energy,FY2022-23,5718429.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,84,Environ. & Energy,FY2023-24,7906337.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,84,Environ. & Energy,FY2024-25,7448556.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,85,Retirement Board,FY2022-23,57826161.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,85,Retirement Board,FY2023-24,60972169.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,85,Retirement Board,FY2024-25,63139000.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,86,Dry Bean Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,86,Dry Bean Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,86,Dry Bean Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,87,Account. & Disclosure,FY2022-23,618857.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,87,Account. & Disclosure,FY2023-24,653612.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,87,Account. & Disclosure,FY2024-25,673169.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,88,Nebraska Corn Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,88,Nebraska Corn Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,88,Nebraska Corn Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,89,Nebraska Hemp Comm.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,89,Nebraska Hemp Comm.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,89,Nebraska Hemp Comm.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,90,African American Affairs,FY2022-23,262599.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,90,African American Affairs,FY2023-24,277053.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,91,Nebraska Tourism Comm.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,91,Nebraska Tourism Comm.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,91,Nebraska Tourism Comm.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,92,Grain Sorghum Board,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,92,Grain Sorghum Board,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,92,Grain Sorghum Board,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,93,Tax Equal. & Review (TERC),FY2022-23,945551.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,93,Tax Equal. & Review (TERC),FY2023-24,1411365.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,93,Tax Equal. & Review (TERC),FY2024-25,1481966.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,94,Public Advocacy,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,94,Public Advocacy,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,94,Public Advocacy,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,95,Dry Pea and Lentil Comm.,FY2022-23,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,95,Dry Pea and Lentil Comm.,FY2023-24,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,95,Dry Pea and Lentil Comm.,FY2024-25,0.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,99,Capital Const.,FY2022-23,23921610.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,99,Capital Const.,FY2023-24,21303928.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,99,Capital Const.,FY2024-25,21303928.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,0,State totals,FY2022-23,5125672253.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,0,State totals,FY2023-24,5349434418.0
+2023,after_vetoes,lfo_report,lfo_stage_2023_budget/2026-12-23,0,State totals,FY2024-25,5370345878.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,3,Legislative Council,FY2022-23,24042798.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,3,Legislative Council,FY2023-24,26499433.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,3,Legislative Council,FY2024-25,27803022.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,5,Supreme Court,FY2022-23,204627073.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,5,Supreme Court,FY2023-24,219588106.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,5,Supreme Court,FY2024-25,233085953.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,7,Governor,FY2022-23,2310976.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,7,Governor,FY2023-24,2211929.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,7,Governor,FY2024-25,2211929.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,8,Lt. Governor,FY2022-23,156422.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,8,Lt. Governor,FY2023-24,158750.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,8,Lt. Governor,FY2024-25,160838.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,9,Secretary of State,FY2022-23,2126915.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,9,Secretary of State,FY2023-24,3643499.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,9,Secretary of State,FY2024-25,3279347.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,10,Auditor,FY2022-23,3132140.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,10,Auditor,FY2023-24,3624560.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,10,Auditor,FY2024-25,3989059.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,11,Attorney General,FY2022-23,7356990.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,11,Attorney General,FY2023-24,7763172.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,12,Treasurer,FY2022-23,3226555.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,12,Treasurer,FY2023-24,1280827.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,12,Treasurer,FY2024-25,11320027.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,13,Education,FY2022-23,1341350682.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,13,Education,FY2023-24,1334741789.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,13,Education,FY2024-25,1317692990.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,14,Public Service Commission,FY2022-23,22346517.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,14,Public Service Commission,FY2023-24,23350449.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,14,Public Service Commission,FY2024-25,23505409.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,15,Parole Board,FY2022-23,8402902.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,15,Parole Board,FY2023-24,9098692.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,15,Parole Board,FY2024-25,1608545.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,16,Revenue,FY2022-23,151522159.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,16,Revenue,FY2023-24,173744458.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,16,Revenue,FY2024-25,184914869.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,18,Agriculture,FY2022-23,8152588.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,18,Agriculture,FY2023-24,7998261.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,18,Agriculture,FY2024-25,7911428.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,19,Banking,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,19,Banking,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,19,Banking,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,21,Fire Marshal,FY2022-23,4557974.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,21,Fire Marshal,FY2023-24,5203919.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,21,Fire Marshal,FY2024-25,5685061.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,22,Insurance,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,22,Insurance,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,22,Insurance,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,23,Labor,FY2022-23,680670.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,23,Labor,FY2023-24,714525.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,23,Labor,FY2024-25,739805.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,24,Motor Vehicles,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,24,Motor Vehicles,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,24,Motor Vehicles,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,25,DHHS System,FY2022-23,1861172044.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,25,DHHS System,FY2023-24,1945103852.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,25,DHHS System,FY2024-25,1955253793.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,27,Transportation,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,27,Transportation,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,27,Transportation,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,28,Veterans Affairs,FY2022-23,39858125.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,28,Veterans Affairs,FY2023-24,49873360.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,28,Veterans Affairs,FY2024-25,54893760.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,29,Natural Resources,FY2022-23,13117381.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,29,Natural Resources,FY2023-24,13516500.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,29,Natural Resources,FY2024-25,14134538.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,30,Electrical Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,30,Electrical Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,30,Electrical Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,31,Military Dept,FY2022-23,10502879.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,31,Military Dept,FY2023-24,11171278.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,31,Military Dept,FY2024-25,14787004.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,32,Ed Lands & Funds,FY2022-23,436967.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,32,Ed Lands & Funds,FY2023-24,462359.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,33,Game and Parks,FY2022-23,12339028.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,33,Game and Parks,FY2023-24,12960311.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,33,Game and Parks,FY2024-25,13385147.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,34,Library Commission,FY2022-23,4273644.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,34,Library Commission,FY2023-24,4477064.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,34,Library Commission,FY2024-25,4633591.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,35,Liquor Commission,FY2022-23,1847798.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,35,Liquor Commission,FY2023-24,1879195.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,35,Liquor Commission,FY2024-25,2009807.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,36,Racing Commission,FY2022-23,177.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,36,Racing Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,36,Racing Commission,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,37,Workers Compensation Court,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,37,Workers Compensation Court,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,37,Workers Compensation Court,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,39,Brand Committee,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,39,Brand Committee,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,39,Brand Committee,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,40,Vehicle Dealers,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,40,Vehicle Dealers,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,40,Vehicle Dealers,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,41,Real Estate Commission,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,41,Real Estate Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,41,Real Estate Commission,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,45,Barber Examiners,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,45,Barber Examiners,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,45,Barber Examiners,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,46,Correctional Services,FY2022-23,293961758.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,46,Correctional Services,FY2023-24,345607765.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,46,Correctional Services,FY2024-25,366905164.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,47,Educational Telecomm.,FY2022-23,10775854.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,47,Educational Telecomm.,FY2023-24,11456877.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,47,Educational Telecomm.,FY2024-25,11557557.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,48,Postsecondary Coord Comm,FY2022-23,10516831.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,48,Postsecondary Coord Comm,FY2023-24,11110841.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,48,Postsecondary Coord Comm,FY2024-25,19168456.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,50,Nebraska State Colleges,FY2022-23,63339787.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,50,Nebraska State Colleges,FY2023-24,68649723.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,50,Nebraska State Colleges,FY2024-25,72780555.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,51,University of Nebraska,FY2022-23,649842701.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,51,University of Nebraska,FY2023-24,667939406.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,51,University of Nebraska,FY2024-25,699313062.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,52,Board of Agriculture,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,52,Board of Agriculture,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,52,Board of Agriculture,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,53,Real Property Appraiser Brd,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,53,Real Property Appraiser Brd,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,53,Real Property Appraiser Brd,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,54,Historical Society,FY2022-23,5338950.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,54,Historical Society,FY2023-24,5140464.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,56,Nebraska Wheat Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,56,Nebraska Wheat Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,56,Nebraska Wheat Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,57,Oil & Gas Commission,FY2022-23,175000.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,57,Oil & Gas Commission,FY2023-24,175000.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,57,Oil & Gas Commission,FY2024-25,175000.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,58,Engineers Architects,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,58,Engineers Architects,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,58,Engineers Architects,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,59,Geologists Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,59,Geologists Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,59,Geologists Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,60,Ethanol Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,60,Ethanol Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,60,Ethanol Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,61,Dairy Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,61,Dairy Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,61,Dairy Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,62,Land Surveyors,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,62,Land Surveyors,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,62,Land Surveyors,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,63,Public Accountancy,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,63,Public Accountancy,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,63,Public Accountancy,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,64,State Patrol,FY2022-23,70282670.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,64,State Patrol,FY2023-24,82953661.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,64,State Patrol,FY2024-25,90739673.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,65,Admin Services (DAS),FY2022-23,9671699.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,65,Admin Services (DAS),FY2023-24,9760243.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,65,Admin Services (DAS),FY2024-25,10292643.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,66,Abstracter's Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,66,Abstracter's Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,66,Abstracter's Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,67,Equal Opportunity Commission,FY2022-23,1358170.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,67,Equal Opportunity Commission,FY2023-24,1443415.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,67,Equal Opportunity Commission,FY2024-25,1456854.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,68,Latino American Commission,FY2022-23,273586.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,68,Latino American Commission,FY2023-24,288554.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,68,Latino American Commission,FY2024-25,299086.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,69,Arts Council,FY2022-23,10102052.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,69,Arts Council,FY2023-24,2600377.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,70,Foster Care Board,FY2022-23,2766151.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,70,Foster Care Board,FY2023-24,2990533.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,70,Foster Care Board,FY2024-25,3086432.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,72,Economic Development,FY2022-23,48452030.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,72,Economic Development,FY2023-24,58573564.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,72,Economic Development,FY2024-25,44800939.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,73,Landscape Architects,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,73,Landscape Architects,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,73,Landscape Architects,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,74,Power Review Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,74,Power Review Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,74,Power Review Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,75,Investment Council,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,75,Investment Council,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,75,Investment Council,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,76,Indian Affairs,FY2022-23,264199.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,76,Indian Affairs,FY2023-24,283511.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,76,Indian Affairs,FY2024-25,295530.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,77,Industrial Relations,FY2022-23,313831.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,77,Industrial Relations,FY2023-24,325401.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,78,Crime Commission,FY2022-23,18424226.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,78,Crime Commission,FY2023-24,18838755.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,78,Crime Commission,FY2024-25,18805392.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,81,Blind and Visually Impaired,FY2022-23,2073466.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,81,Blind and Visually Impaired,FY2023-24,2615557.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,81,Blind and Visually Impaired,FY2024-25,2788092.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2022-23,1100351.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2023-24,1164268.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2024-25,1211665.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,83,Community Colleges,FY2022-23,109804330.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,83,Community Colleges,FY2023-24,111939172.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,84,Environment and Energy,FY2022-23,5718429.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,84,Environment and Energy,FY2023-24,7102201.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,84,Environment and Energy,FY2024-25,6783302.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,85,Retirement Board,FY2022-23,57826161.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,85,Retirement Board,FY2023-24,60972169.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,85,Retirement Board,FY2024-25,66700303.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,86,Dry Bean Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,86,Dry Bean Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,86,Dry Bean Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,87,Accountability & Disclosure,FY2022-23,618857.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,87,Accountability & Disclosure,FY2023-24,653612.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,87,Accountability & Disclosure,FY2024-25,673169.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,88,Nebraska Corn Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,88,Nebraska Corn Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,88,Nebraska Corn Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,89,Nebraska Hemp Commission,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,89,Nebraska Hemp Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,89,Nebraska Hemp Commission,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,90,African American Affairs,FY2022-23,262599.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,90,African American Affairs,FY2023-24,277053.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,91,Nebraska Tourism Commission,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,91,Nebraska Tourism Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,91,Nebraska Tourism Commission,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,92,Grain Sorghum Board,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,92,Grain Sorghum Board,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,92,Grain Sorghum Board,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2022-23,945551.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2023-24,1411365.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2024-25,1481966.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,94,Public Advocacy,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,94,Public Advocacy,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,94,Public Advocacy,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2024-25,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,97,Asian Affairs Commission,FY2022-23,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,97,Asian Affairs Commission,FY2023-24,0.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,97,Asian Affairs Commission,FY2024-25,143880.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,99,Capital Construction,FY2022-23,23921610.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,99,Capital Construction,FY2023-24,21303928.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,99,Capital Construction,FY2024-25,21303928.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,0,State totals,FY2022-23,5125672253.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,0,State totals,FY2023-24,5354643703.0
+2024,after_vetoes,lfo_report,lfo_stage_2024_budget/2026-12-23,0,State totals,FY2024-25,5454964218.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,3,Legislative Council,FY2024-25,27803022.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,5,Supreme Court,FY2024-25,232709134.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,7,Governor,FY2024-25,2211929.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,8,Lt. Governor,FY2024-25,160838.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,9,Secretary of State,FY2024-25,3149647.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,10,State Auditor,FY2024-25,3989059.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,12,State Treasurer,FY2024-25,1320027.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,13,Education,FY2024-25,1317544503.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,14,Public Service Comm,FY2024-25,23505409.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,15,Parole Board,FY2024-25,9969596.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,16,Revenue,FY2024-25,181881960.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,18,Agriculture,FY2024-25,7756475.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,21,Fire Marshal,FY2024-25,5415061.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,23,Labor,FY2024-25,10739805.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,25,DHHS,FY2024-25,1954793341.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,28,Veterans Affairs,FY2024-25,54893760.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,29,Natural Resources,FY2024-25,14027533.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,31,Military Dept,FY2024-25,14134211.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,33,Game & Parks,FY2024-25,13385147.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,34,Library Commission,FY2024-25,4633591.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,35,Liquor Control,FY2024-25,2009807.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,36,Racing Commission,FY2024-25,0.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,46,Correctional Services,FY2024-25,356794113.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,47,NETC,FY2024-25,11557557.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,48,Coordinating Comm,FY2024-25,11168456.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,50,State Colleges,FY2024-25,72780555.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,51,University of Nebraska,FY2024-25,699043285.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,57,Oil & Gas Comm.,FY2024-25,175000.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,64,State Patrol,FY2024-25,87960043.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,65,Admin Services (DAS),FY2024-25,10292643.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,67,Equal Opportunity,FY2024-25,1456854.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,68,Latino American Comm.,FY2024-25,299086.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,70,Foster Care Review,FY2024-25,3086432.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,72,Economic Development,FY2024-25,52395706.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,76,Indian Affairs Commission,FY2024-25,295530.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,78,Crime Commission,FY2024-25,18805392.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,81,Blind & Visually Impaired,FY2024-25,2788092.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,82,Deaf & Hard of Hearing,FY2024-25,1211665.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,84,Environment & Energy,FY2024-25,5858302.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,85,Retirement Board,FY2024-25,66700303.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,87,Account/Disclosure,FY2024-25,673169.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,93,Tax Equal/Review Comm,FY2024-25,1481966.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,99,Capital construction,FY2024-25,21303928.0
+2024,committee_recommendation,lfo_report,lfo_stage_2024_committee_report/2026-12-23,0,State totals,FY2024-25,5317104355.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,3,Legislative Council,FY2024-25,27929882.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,3,Legislative Council,FY2025-26,27509640.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,3,Legislative Council,FY2026-27,27714440.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,5,Supreme Court,FY2024-25,233085953.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,5,Supreme Court,FY2025-26,239362551.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,5,Supreme Court,FY2026-27,245199476.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,7,Governor,FY2024-25,2211929.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,7,Governor,FY2025-26,2211929.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,7,Governor,FY2026-27,2211929.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,8,Lt. Governor,FY2024-25,160748.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,8,Lt. Governor,FY2025-26,160748.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,8,Lt. Governor,FY2026-27,160748.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,9,Secretary of State,FY2024-25,3279347.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,9,Secretary of State,FY2025-26,3212731.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,9,Secretary of State,FY2026-27,3278516.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,10,Auditor,FY2024-25,3989059.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,10,Auditor,FY2025-26,4484179.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,10,Auditor,FY2026-27,4916768.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,11,Attorney General,FY2025-26,8899115.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,11,Attorney General,FY2026-27,9141772.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,12,Treasurer,FY2024-25,11220027.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,12,Treasurer,FY2025-26,1167378.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,12,Treasurer,FY2026-27,1169002.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,13,Education,FY2024-25,1317692990.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,13,Education,FY2025-26,1344047035.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,13,Education,FY2026-27,1333020106.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,14,Public Service Commission,FY2024-25,23505409.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,14,Public Service Commission,FY2025-26,2631259.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,14,Public Service Commission,FY2026-27,2527550.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,15,Parole Board,FY2024-25,1608545.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,15,Parole Board,FY2025-26,1656272.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,15,Parole Board,FY2026-27,1705797.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,16,Revenue,FY2024-25,183314429.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,16,Revenue,FY2025-26,193621887.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,16,Revenue,FY2026-27,204273083.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,18,Agriculture,FY2024-25,7417428.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,18,Agriculture,FY2025-26,6612621.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,18,Agriculture,FY2026-27,6612621.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,19,Banking,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,19,Banking,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,19,Banking,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,21,Fire Marshal,FY2024-25,5685061.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,21,Fire Marshal,FY2025-26,5219720.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,21,Fire Marshal,FY2026-27,4707230.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,22,Insurance,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,22,Insurance,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,22,Insurance,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,23,Labor,FY2024-25,739805.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,23,Labor,FY2025-26,1030515.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,23,Labor,FY2026-27,1051569.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,24,Motor Vehicles,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,24,Motor Vehicles,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,24,Motor Vehicles,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,25,DHHS System,FY2024-25,1929003793.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,25,DHHS System,FY2025-26,2023307450.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,25,DHHS System,FY2026-27,2051562444.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,27,Transportation,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,27,Transportation,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,27,Transportation,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,28,Veterans Affairs,FY2024-25,54893760.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,28,Veterans Affairs,FY2025-26,56368794.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,28,Veterans Affairs,FY2026-27,58078076.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,29,Natural Resources,FY2024-25,12634538.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,29,Natural Resources,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,29,Natural Resources,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,30,Electrical Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,30,Electrical Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,30,Electrical Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,31,Military Dept,FY2024-25,14587004.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,31,Military Dept,FY2025-26,11434054.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,31,Military Dept,FY2026-27,11564724.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,32,Ed Lands & Funds,FY2025-26,497895.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,32,Ed Lands & Funds,FY2026-27,515252.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,33,Game and Parks,FY2024-25,13385147.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,33,Game and Parks,FY2025-26,8385147.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,33,Game and Parks,FY2026-27,8385147.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,34,Library Commission,FY2024-25,4633591.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,34,Library Commission,FY2025-26,4739141.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,34,Library Commission,FY2026-27,4844189.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,35,Liquor Commission,FY2024-25,2009807.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,35,Liquor Commission,FY2025-26,2009807.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,35,Liquor Commission,FY2026-27,2009807.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,36,Racing & Gaming Commission,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,36,Racing & Gaming Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,36,Racing & Gaming Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,37,Workers Compensation Court,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,37,Workers Compensation Court,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,37,Workers Compensation Court,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,39,Brand Committee,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,39,Brand Committee,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,39,Brand Committee,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,40,Motor Vehicle Dealers,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,40,Motor Vehicle Dealers,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,40,Motor Vehicle Dealers,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,41,Real Estate Commission,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,41,Real Estate Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,41,Real Estate Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,45,Barber Examiners,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,45,Barber Examiners,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,45,Barber Examiners,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,46,Correctional Services,FY2024-25,356905164.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,46,Correctional Services,FY2025-26,370355826.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,46,Correctional Services,FY2026-27,382503240.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,47,Educational Telecomm.,FY2024-25,11557557.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,47,Educational Telecomm.,FY2025-26,11827225.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,47,Educational Telecomm.,FY2026-27,12116583.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,48,Postsecondary Coord Comm,FY2024-25,19168456.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,48,Postsecondary Coord Comm,FY2025-26,18227220.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,48,Postsecondary Coord Comm,FY2026-27,18282498.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,50,Nebraska State Colleges,FY2024-25,72780555.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,50,Nebraska State Colleges,FY2025-26,75078448.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,50,Nebraska State Colleges,FY2026-27,77151164.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,51,University of Nebraska,FY2024-25,699313062.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,51,University of Nebraska,FY2025-26,703683768.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,51,University of Nebraska,FY2026-27,708054475.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,52,Board of Agriculture,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,52,Board of Agriculture,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,52,Board of Agriculture,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,53,Real Property Appraiser Brd,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,53,Real Property Appraiser Brd,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,53,Real Property Appraiser Brd,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,54,Historical Society,FY2025-26,5286038.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,54,Historical Society,FY2026-27,5286038.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,56,Nebraska Wheat Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,56,Nebraska Wheat Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,56,Nebraska Wheat Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,57,Oil & Gas Commission,FY2024-25,75000.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,57,Oil & Gas Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,57,Oil & Gas Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,58,Engineers Architects,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,58,Engineers Architects,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,58,Engineers Architects,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,59,Geologists Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,59,Geologists Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,59,Geologists Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,60,Ethanol Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,60,Ethanol Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,60,Ethanol Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,61,Dairy Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,61,Dairy Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,61,Dairy Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,62,Land Surveyors,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,62,Land Surveyors,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,62,Land Surveyors,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,63,Public Accountancy,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,63,Public Accountancy,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,63,Public Accountancy,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,64,State Patrol,FY2024-25,90739673.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,64,State Patrol,FY2025-26,90972703.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,64,State Patrol,FY2026-27,90739673.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,65,Admin Services (DAS),FY2024-25,9932076.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,65,Admin Services (DAS),FY2025-26,10351158.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,65,Admin Services (DAS),FY2026-27,10680361.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,66,Abstracter's Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,66,Abstracter's Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,66,Abstracter's Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,67,Equal Opportunity Commission,FY2024-25,1456854.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,67,Equal Opportunity Commission,FY2025-26,1500988.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,67,Equal Opportunity Commission,FY2026-27,1547076.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,68,Latino American Commission,FY2024-25,299086.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,68,Latino American Commission,FY2025-26,304402.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,68,Latino American Commission,FY2026-27,309869.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,69,Arts Council,FY2025-26,2668359.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,69,Arts Council,FY2026-27,2699586.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,70,Foster Care Review Board,FY2024-25,3086432.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,70,Foster Care Review Board,FY2025-26,3204985.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,70,Foster Care Review Board,FY2026-27,3321679.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,72,Economic Development,FY2024-25,44800939.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,72,Economic Development,FY2025-26,25474002.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,72,Economic Development,FY2026-27,24560535.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,73,Landscape Architects,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,73,Landscape Architects,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,73,Landscape Architects,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,74,Power Review Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,74,Power Review Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,74,Power Review Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,75,Investment Council,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,75,Investment Council,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,75,Investment Council,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,76,Indian Affairs,FY2024-25,295530.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,76,Indian Affairs,FY2025-26,306012.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,76,Indian Affairs,FY2026-27,316970.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,77,Industrial Relations,FY2025-26,341395.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,77,Industrial Relations,FY2026-27,348208.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,78,Crime Commission,FY2024-25,18047392.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,78,Crime Commission,FY2025-26,15759780.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,78,Crime Commission,FY2026-27,15901908.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,81,Blind and Visually Impaired,FY2024-25,2788092.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,81,Blind and Visually Impaired,FY2025-26,3152899.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,81,Blind and Visually Impaired,FY2026-27,3429388.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2024-25,1211665.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2025-26,1264949.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,82,Deaf and Hard of Hearing,FY2026-27,1312784.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,83,Community Colleges,FY2025-26,119116711.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,83,Community Colleges,FY2026-27,119116711.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,84,"Water, Energy, & Environment",FY2024-25,6783302.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,84,"Water, Energy, & Environment",FY2025-26,16301749.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,84,"Water, Energy, & Environment",FY2026-27,16351749.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,85,Retirement Board,FY2024-25,66700303.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,85,Retirement Board,FY2025-26,36444018.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,85,Retirement Board,FY2026-27,18112000.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,86,Dry Bean Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,86,Dry Bean Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,86,Dry Bean Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,87,Accountability & Disclosure,FY2024-25,673169.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,87,Accountability & Disclosure,FY2025-26,754672.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,87,Accountability & Disclosure,FY2026-27,644602.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,88,Nebraska Corn Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,88,Nebraska Corn Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,88,Nebraska Corn Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,89,Nebraska Hemp Commission,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,89,Nebraska Hemp Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,89,Nebraska Hemp Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,90,African American Affairs,FY2025-26,297507.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,90,African American Affairs,FY2026-27,307558.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,91,Nebraska Tourism Commission,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,91,Nebraska Tourism Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,91,Nebraska Tourism Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,92,Grain Sorghum Board,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,92,Grain Sorghum Board,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,92,Grain Sorghum Board,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2024-25,1481966.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2025-26,1462018.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,93,Tax Equalization & Review (TERC),FY2026-27,1504435.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,94,Public Advocacy,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,94,Public Advocacy,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,94,Public Advocacy,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2024-25,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2025-26,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,95,Dry Pea and Lentil Commission,FY2026-27,0.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,97,Asian Affairs Commission,FY2024-25,143880.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,97,Asian Affairs Commission,FY2025-26,291316.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,97,Asian Affairs Commission,FY2026-27,297917.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,99,Capital Construction,FY2024-25,21303928.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,99,Capital Construction,FY2025-26,21553928.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,99,Capital Construction,FY2026-27,21303928.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,0,State totals,FY2024-25,5413727981.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,0,State totals,FY2025-26,5484551944.0
+2025,after_vetoes,lfo_report,lfo_stage_2025_budget/2026-12-23,0,State totals,FY2026-27,5520851181.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,3,Legislative Council,FY2024-25,27929882.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,3,Legislative Council,FY2025-26,27509640.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,3,Legislative Council,FY2026-27,27714440.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,5,Supreme Court,FY2024-25,233085953.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,5,Supreme Court,FY2025-26,233085953.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,5,Supreme Court,FY2026-27,233085953.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,7,Governor,FY2024-25,2211929.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,7,Governor,FY2025-26,2211929.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,7,Governor,FY2026-27,2211929.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,8,Lt. Governor,FY2024-25,160748.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,8,Lt. Governor,FY2025-26,160748.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,8,Lt. Governor,FY2026-27,160748.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,9,Secretary of State,FY2024-25,3279347.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,9,Secretary of State,FY2025-26,3212731.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,9,Secretary of State,FY2026-27,3279820.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,10,Auditor,FY2024-25,3989059.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,10,Auditor,FY2025-26,4484179.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,10,Auditor,FY2026-27,4920319.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,11,Attorney General,FY2025-26,8505298.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,11,Attorney General,FY2026-27,8554138.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,12,Treasurer,FY2024-25,11220027.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,12,Treasurer,FY2025-26,1191896.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,12,Treasurer,FY2026-27,1218868.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,13,Education,FY2024-25,1317692990.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,13,Education,FY2025-26,1343021829.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,13,Education,FY2026-27,1331647848.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,14,Public Service Commission,FY2024-25,23505409.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,14,Public Service Commission,FY2025-26,2631259.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,14,Public Service Commission,FY2026-27,2367015.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,15,Parole Board,FY2024-25,1608545.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,15,Parole Board,FY2025-26,1656272.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,15,Parole Board,FY2026-27,1706858.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,16,Revenue,FY2024-25,183314429.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,16,Revenue,FY2025-26,193159902.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,16,Revenue,FY2026-27,204217289.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,18,Agriculture,FY2024-25,7417428.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,18,Agriculture,FY2025-26,7584320.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,18,Agriculture,FY2026-27,7761509.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,19,Banking,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,19,Banking,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,19,Banking,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,21,Fire Marshal,FY2024-25,5685061.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,21,Fire Marshal,FY2025-26,5873459.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,21,Fire Marshal,FY2026-27,6070260.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,22,Insurance,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,22,Insurance,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,22,Insurance,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,23,Labor,FY2024-25,739805.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,23,Labor,FY2025-26,756538.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,23,Labor,FY2026-27,773898.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,24,Motor Vehicles,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,24,Motor Vehicles,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,24,Motor Vehicles,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,25,DHHS System,FY2024-25,1929003793.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,25,DHHS System,FY2025-26,2057122757.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,25,DHHS System,FY2026-27,2114788403.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,27,Transportation,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,27,Transportation,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,27,Transportation,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,28,Veterans Affairs,FY2024-25,54893760.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,28,Veterans Affairs,FY2025-26,58629175.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,28,Veterans Affairs,FY2026-27,62692634.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,29,Natural Resources,FY2024-25,12634538.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,29,Natural Resources,FY2025-26,11062817.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,29,Natural Resources,FY2026-27,11488875.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,30,Electrical Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,30,Electrical Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,30,Electrical Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,31,Military Dept,FY2024-25,14587004.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,31,Military Dept,FY2025-26,11445663.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,31,Military Dept,FY2026-27,11604871.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,32,Ed Lands & Funds,FY2025-26,497895.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,32,Ed Lands & Funds,FY2026-27,515654.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,33,Game and Parks,FY2024-25,13385147.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,33,Game and Parks,FY2025-26,13809488.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,33,Game and Parks,FY2026-27,14259092.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,34,Library Commission,FY2024-25,4633591.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,34,Library Commission,FY2025-26,4721314.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,34,Library Commission,FY2026-27,4827306.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,35,Liquor Commission,FY2024-25,2009807.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,35,Liquor Commission,FY2025-26,2009807.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,35,Liquor Commission,FY2026-27,2009807.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,36,Racing Commission,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,36,Racing Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,36,Racing Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,37,Workers Compensation Court,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,37,Workers Compensation Court,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,37,Workers Compensation Court,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,39,Brand Committee,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,39,Brand Committee,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,39,Brand Committee,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,40,Motor Vehicle Dealers,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,40,Motor Vehicle Dealers,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,40,Motor Vehicle Dealers,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,41,Real Estate Commission,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,41,Real Estate Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,41,Real Estate Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,45,Barber Examiners,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,45,Barber Examiners,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,45,Barber Examiners,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,46,Correctional Services,FY2024-25,356905164.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,46,Correctional Services,FY2025-26,369520922.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,46,Correctional Services,FY2026-27,380519434.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,47,Educational Telecomm.,FY2024-25,11557557.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,47,Educational Telecomm.,FY2025-26,11805462.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,47,Educational Telecomm.,FY2026-27,12067646.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,48,Postsecondary Coord Comm,FY2024-25,19168456.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,48,Postsecondary Coord Comm,FY2025-26,18176599.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,48,Postsecondary Coord Comm,FY2026-27,18179737.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,50,Nebraska State Colleges,FY2024-25,72780555.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,50,Nebraska State Colleges,FY2025-26,72780555.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,50,Nebraska State Colleges,FY2026-27,72780555.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,51,University of Nebraska,FY2024-25,699313062.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,51,University of Nebraska,FY2025-26,684987715.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,51,University of Nebraska,FY2026-27,684987715.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,52,Board of Agriculture,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,52,Board of Agriculture,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,52,Board of Agriculture,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,53,Real Property Appraiser Brd,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,53,Real Property Appraiser Brd,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,53,Real Property Appraiser Brd,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,54,Historical Society,FY2025-26,5448504.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,54,Historical Society,FY2026-27,5621161.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,56,Nebraska Wheat Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,56,Nebraska Wheat Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,56,Nebraska Wheat Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,57,Oil & Gas Commission,FY2024-25,75000.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,57,Oil & Gas Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,57,Oil & Gas Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,58,Engineers Architects,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,58,Engineers Architects,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,58,Engineers Architects,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,59,Geologists Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,59,Geologists Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,59,Geologists Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,60,Ethanol Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,60,Ethanol Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,60,Ethanol Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,61,Dairy Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,61,Dairy Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,61,Dairy Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,62,Land Surveyors,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,62,Land Surveyors,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,62,Land Surveyors,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,63,Public Accountancy,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,63,Public Accountancy,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,63,Public Accountancy,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,64,State Patrol,FY2024-25,90739673.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,64,State Patrol,FY2025-26,95356576.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,64,State Patrol,FY2026-27,96790532.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,65,Admin Services (DAS),FY2024-25,9932076.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,65,Admin Services (DAS),FY2025-26,10829218.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,65,Admin Services (DAS),FY2026-27,10657654.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,66,Abstracter's Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,66,Abstracter's Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,66,Abstracter's Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,67,Equal Opportunity Commission,FY2024-25,1456854.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,67,Equal Opportunity Commission,FY2025-26,1456854.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,67,Equal Opportunity Commission,FY2026-27,1456854.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,68,Latino American Commission,FY2024-25,299086.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,68,Latino American Commission,FY2025-26,299086.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,68,Latino American Commission,FY2026-27,299086.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,69,Arts Council,FY2025-26,2658800.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,69,Arts Council,FY2026-27,2690459.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,70,Foster Care Review Board,FY2024-25,3086432.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,70,Foster Care Review Board,FY2025-26,3086432.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,70,Foster Care Review Board,FY2026-27,3086432.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,72,Economic Development,FY2024-25,44800939.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,72,Economic Development,FY2025-26,27742998.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,72,Economic Development,FY2026-27,28019717.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,73,Landscape Architects,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,73,Landscape Architects,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,73,Landscape Architects,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,74,Power Review Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,74,Power Review Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,74,Power Review Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,75,Investment Council,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,75,Investment Council,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,75,Investment Council,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,76,Indian Affairs,FY2024-25,295530.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,76,Indian Affairs,FY2025-26,295530.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,76,Indian Affairs,FY2026-27,295530.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,77,Industrial Relations,FY2025-26,335028.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,77,Industrial Relations,FY2026-27,335414.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,78,Crime Commission,FY2024-25,18047392.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,78,Crime Commission,FY2025-26,15756850.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,78,Crime Commission,FY2026-27,15917281.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,81,Blind and Visually Impaired,FY2024-25,2788092.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,81,Blind and Visually Impaired,FY2025-26,2984908.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,81,Blind and Visually Impaired,FY2026-27,3193145.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,82,Deaf and Hard of Hearing,FY2024-25,1211665.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,82,Deaf and Hard of Hearing,FY2025-26,1257607.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,82,Deaf and Hard of Hearing,FY2026-27,1306251.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,83,Community Colleges,FY2025-26,114116711.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,83,Community Colleges,FY2026-27,114116711.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,84,Environment and Energy,FY2024-25,6783302.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,84,Environment and Energy,FY2025-26,5727187.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,84,Environment and Energy,FY2026-27,5869203.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,85,Retirement Board,FY2024-25,66700303.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,85,Retirement Board,FY2025-26,69021344.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,85,Retirement Board,FY2026-27,69512000.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,86,Dry Bean Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,86,Dry Bean Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,86,Dry Bean Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,87,Accountability & Disclosure,FY2024-25,673169.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,87,Accountability & Disclosure,FY2025-26,547397.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,87,Accountability & Disclosure,FY2026-27,573097.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,88,Nebraska Corn Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,88,Nebraska Corn Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,88,Nebraska Corn Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,89,Nebraska Hemp Commission,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,89,Nebraska Hemp Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,89,Nebraska Hemp Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,90,African American Affairs,FY2025-26,287760.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,90,African American Affairs,FY2026-27,287760.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,91,Nebraska Tourism Commission,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,91,Nebraska Tourism Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,91,Nebraska Tourism Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,92,Grain Sorghum Board,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,92,Grain Sorghum Board,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,92,Grain Sorghum Board,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,93,Tax Equalization & Review (TERC),FY2024-25,1481966.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,93,Tax Equalization & Review (TERC),FY2025-26,1449967.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,93,Tax Equalization & Review (TERC),FY2026-27,1480545.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,94,Public Advocacy,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,94,Public Advocacy,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,94,Public Advocacy,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,95,Dry Pea and Lentil Commission,FY2024-25,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,95,Dry Pea and Lentil Commission,FY2025-26,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,95,Dry Pea and Lentil Commission,FY2026-27,0.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,97,Asian Affairs Commission,FY2024-25,143880.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,97,Asian Affairs Commission,FY2025-26,291316.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,97,Asian Affairs Commission,FY2026-27,298037.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,99,Capital Construction,FY2024-25,21303928.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,99,Capital Construction,FY2025-26,21303928.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,99,Capital Construction,FY2026-27,21303928.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,0,State totals,FY2024-25,5413727981.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,0,State totals,FY2025-26,5531870123.0
+2025,committee_preliminary,lfo_report,lfo_stage_2025_prelim/2026-12-23,0,State totals,FY2026-27,5609523418.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,3,Legislative Council,FY2025-26,29860174.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,3,Legislative Council,FY2026-27,31950965.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,5,Supreme Court,FY2025-26,232758343.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,5,Supreme Court,FY2026-27,238690533.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,7,Governor,FY2025-26,2211929.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,7,Governor,FY2026-27,2211929.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,8,Lt. Governor,FY2025-26,160748.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,8,Lt. Governor,FY2026-27,160748.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,9,Secretary of State,FY2025-26,3217731.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,9,Secretary of State,FY2026-27,3280183.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,10,State Auditor,FY2025-26,4484179.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,10,State Auditor,FY2026-27,4916768.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,11,Attorney General,FY2025-26,8899115.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,11,Attorney General,FY2026-27,8841772.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,12,State Treasurer,FY2025-26,1167378.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,12,State Treasurer,FY2026-27,1169002.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,13,Education,FY2025-26,1343161194.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,13,Education,FY2026-27,1302498624.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,14,Public Service Comm,FY2025-26,2636459.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,14,Public Service Comm,FY2026-27,2527550.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,15,Parole Board,FY2025-26,1656272.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,15,Parole Board,FY2026-27,1705797.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,16,Revenue,FY2025-26,181792178.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,16,Revenue,FY2026-27,178035484.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,18,Agriculture,FY2025-26,6350625.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,18,Agriculture,FY2026-27,5412255.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,21,Fire Marshal,FY2025-26,4709573.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,21,Fire Marshal,FY2026-27,4260507.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,23,Labor,FY2025-26,764157.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,23,Labor,FY2026-27,4429383.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,25,DHHS,FY2025-26,2009248752.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,25,DHHS,FY2026-27,1950670875.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,28,Veterans Affairs,FY2025-26,47303622.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,28,Veterans Affairs,FY2026-27,52869198.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,31,Military Dept,FY2025-26,11061909.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,31,Military Dept,FY2026-27,11070098.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,32,Ed Lands & Funds,FY2025-26,456611.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,32,Ed Lands & Funds,FY2026-27,455876.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,33,Game & Parks,FY2025-26,8385147.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,33,Game & Parks,FY2026-27,8385147.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,34,Library Commission,FY2025-26,4703141.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,34,Library Commission,FY2026-27,4808189.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,35,Liquor Control,FY2025-26,2885293.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,35,Liquor Control,FY2026-27,3014207.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,46,Correctional Services,FY2025-26,366437476.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,46,Correctional Services,FY2026-27,368994058.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,47,NETC,FY2025-26,11663625.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,47,NETC,FY2026-27,11783983.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,48,Coordinating Comm,FY2025-26,17917220.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,48,Coordinating Comm,FY2026-27,18132498.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,50,State Colleges,FY2025-26,75078448.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,50,State Colleges,FY2026-27,77151164.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,51,University of Nebraska,FY2025-26,703683768.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,51,University of Nebraska,FY2026-27,708054475.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,54,Historical Society,FY2025-26,4560434.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,54,Historical Society,FY2026-27,4740434.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,57,Oil & Gas Comm.,FY2025-26,0.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,57,Oil & Gas Comm.,FY2026-27,0.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,64,State Patrol,FY2025-26,86792494.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,64,State Patrol,FY2026-27,87819274.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,65,Admin Services (DAS),FY2025-26,8863269.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,65,Admin Services (DAS),FY2026-27,9752472.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,67,Equal Opportunity,FY2025-26,1500988.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,67,Equal Opportunity,FY2026-27,1547076.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,68,Latino Amer Comm.,FY2025-26,304402.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,68,Latino Amer Comm.,FY2026-27,309869.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,69,Arts Council,FY2025-26,2668359.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,69,Arts Council,FY2026-27,2699586.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,70,Foster Care Review,FY2025-26,3204985.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,70,Foster Care Review,FY2026-27,3321679.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,72,Econ Development,FY2025-26,24955496.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,72,Econ Development,FY2026-27,24292029.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,76,Indian Affairs Comm,FY2025-26,312630.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,76,Indian Affairs Comm,FY2026-27,323801.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,77,Industrial Relations,FY2025-26,341395.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,77,Industrial Relations,FY2026-27,348148.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,78,Crime Commission,FY2025-26,16760656.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,78,Crime Commission,FY2026-27,17241525.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,81,Blind/Visually Impaired,FY2025-26,3152899.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,81,Blind/Visually Impaired,FY2026-27,3429388.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,82,Deaf/Hard of Hearing,FY2025-26,1264949.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,82,Deaf/Hard of Hearing,FY2026-27,1312784.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,83,Community Colleges,FY2025-26,119116711.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,83,Community Colleges,FY2026-27,114116711.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,84,"Water, Energy, & Env.",FY2025-26,14895914.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,84,"Water, Energy, & Env.",FY2026-27,15420914.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,85,Retirement Board,FY2025-26,36444018.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,85,Retirement Board,FY2026-27,22219812.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,87,Account/Disclosure,FY2025-26,754672.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,87,Account/Disclosure,FY2026-27,644602.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,90,African Amer Affairs,FY2025-26,297507.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,90,African Amer Affairs,FY2026-27,307558.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,93,TERC,FY2025-26,1462018.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,93,TERC,FY2026-27,1504435.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,97,Asian Affairs Comm,FY2025-26,291316.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,97,Asian Affairs Comm,FY2026-27,297917.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,99,Capital construction,FY2025-26,21553928.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,99,Capital construction,FY2026-27,21303928.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,0,State totals,FY2025-26,5432154107.0
+2026,committee_recommendation,lfo_report,lfo_stage_2026_budget/2026-12-23,0,State totals,FY2026-27,5338435210.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,3,Legislative Council,FY2024-25,27929882.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,3,Legislative Council,FY2025-26,29860174.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,3,Legislative Council,FY2026-27,31700965.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,5,Supreme Court,FY2024-25,233085953.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,5,Supreme Court,FY2025-26,232758343.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,5,Supreme Court,FY2026-27,238690533.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,7,Governor,FY2024-25,2211929.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,7,Governor,FY2025-26,2211929.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,7,Governor,FY2026-27,2211929.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,8,Lt. Governor,FY2024-25,160748.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,8,Lt. Governor,FY2025-26,160748.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,8,Lt. Governor,FY2026-27,160748.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,9,Secretary of State,FY2024-25,3279347.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,9,Secretary of State,FY2025-26,3217731.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,9,Secretary of State,FY2026-27,3280183.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,10,Auditor,FY2024-25,3989059.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,10,Auditor,FY2025-26,4484179.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,10,Auditor,FY2026-27,4916768.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,11,Attorney General,FY2024-25,8061298.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,11,Attorney General,FY2025-26,8899115.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,11,Attorney General,FY2026-27,8841772.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,12,Treasurer,FY2024-25,11220027.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,12,Treasurer,FY2025-26,1167378.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,12,Treasurer,FY2026-27,1169002.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,13,Education,FY2024-25,1317692990.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,13,Education,FY2025-26,1343074818.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,13,Education,FY2026-27,1302554262.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,14,Public Service Commission,FY2024-25,23505409.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,14,Public Service Commission,FY2025-26,2636459.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,14,Public Service Commission,FY2026-27,2527550.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,15,Parole Board,FY2024-25,1608545.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,15,Parole Board,FY2025-26,1656272.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,15,Parole Board,FY2026-27,1705797.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,16,Revenue,FY2024-25,183314429.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,16,Revenue,FY2025-26,182192178.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,16,Revenue,FY2026-27,178447581.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,18,Agriculture,FY2024-25,7417428.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,18,Agriculture,FY2025-26,6350625.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,18,Agriculture,FY2026-27,5412255.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,19,Banking,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,19,Banking,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,19,Banking,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,21,Fire Marshal,FY2024-25,5685061.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,21,Fire Marshal,FY2025-26,4709573.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,21,Fire Marshal,FY2026-27,4260507.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,22,Insurance,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,22,Insurance,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,22,Insurance,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,23,Labor,FY2024-25,739805.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,23,Labor,FY2025-26,764157.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,23,Labor,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,24,Motor Vehicles,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,24,Motor Vehicles,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,24,Motor Vehicles,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,25,DHHS System,FY2024-25,1929003793.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,25,DHHS System,FY2025-26,2004248752.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,25,DHHS System,FY2026-27,1947947169.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,27,Transportation,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,27,Transportation,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,27,Transportation,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,28,Veterans Affairs,FY2024-25,54893760.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,28,Veterans Affairs,FY2025-26,47303622.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,28,Veterans Affairs,FY2026-27,52869198.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,29,Natural Resources,FY2024-25,12634538.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,29,Natural Resources,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,29,Natural Resources,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,30,Electrical Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,30,Electrical Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,30,Electrical Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,31,Military Dept,FY2024-25,14587004.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,31,Military Dept,FY2025-26,11061909.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,31,Military Dept,FY2026-27,11070098.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,32,Ed Lands & Funds,FY2024-25,481080.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,32,Ed Lands & Funds,FY2025-26,488895.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,32,Ed Lands & Funds,FY2026-27,506252.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,33,Game and Parks,FY2024-25,13385147.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,33,Game and Parks,FY2025-26,8385147.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,33,Game and Parks,FY2026-27,8385147.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,34,Library Commission,FY2024-25,4633591.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,34,Library Commission,FY2025-26,4703141.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,34,Library Commission,FY2026-27,4808189.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,35,Liquor Commission,FY2024-25,2009807.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,35,Liquor Commission,FY2025-26,2885293.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,35,Liquor Commission,FY2026-27,2714207.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,36,Racing & Gaming Commission,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,36,Racing & Gaming Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,36,Racing & Gaming Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,37,Workers Compensation Court,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,37,Workers Compensation Court,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,37,Workers Compensation Court,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,39,Brand Committee,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,39,Brand Committee,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,39,Brand Committee,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,40,Motor Vehicle Dealers,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,40,Motor Vehicle Dealers,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,40,Motor Vehicle Dealers,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,41,Real Estate Commission,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,41,Real Estate Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,41,Real Estate Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,45,Barber Examiners,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,45,Barber Examiners,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,45,Barber Examiners,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,46,Correctional Services,FY2024-25,356905164.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,46,Correctional Services,FY2025-26,366437476.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,46,Correctional Services,FY2026-27,366994058.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,47,Educational Telecomm.,FY2024-25,11557557.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,47,Educational Telecomm.,FY2025-26,11663625.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,47,Educational Telecomm.,FY2026-27,11783983.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,48,Postsecondary Coord Comm,FY2024-25,19168456.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,48,Postsecondary Coord Comm,FY2025-26,17917220.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,48,Postsecondary Coord Comm,FY2026-27,18132498.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,50,Nebraska State Colleges,FY2024-25,72780555.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,50,Nebraska State Colleges,FY2025-26,75078448.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,50,Nebraska State Colleges,FY2026-27,77151164.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,51,University of Nebraska,FY2024-25,699313062.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,51,University of Nebraska,FY2025-26,703683768.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,51,University of Nebraska,FY2026-27,708054475.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,52,Board of Agriculture,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,52,Board of Agriculture,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,52,Board of Agriculture,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,53,Real Property Appraiser Brd,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,53,Real Property Appraiser Brd,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,53,Real Property Appraiser Brd,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,54,Historical Society,FY2024-25,5286038.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,54,Historical Society,FY2025-26,4560434.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,54,Historical Society,FY2026-27,4740434.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,56,Nebraska Wheat Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,56,Nebraska Wheat Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,56,Nebraska Wheat Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,57,Oil & Gas Commission,FY2024-25,75000.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,57,Oil & Gas Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,57,Oil & Gas Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,58,Engineers Architects,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,58,Engineers Architects,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,58,Engineers Architects,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,59,Geologists Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,59,Geologists Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,59,Geologists Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,60,Ethanol Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,60,Ethanol Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,60,Ethanol Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,61,Dairy Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,61,Dairy Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,61,Dairy Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,62,Land Surveyors,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,62,Land Surveyors,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,62,Land Surveyors,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,63,Public Accountancy,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,63,Public Accountancy,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,63,Public Accountancy,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,64,State Patrol,FY2024-25,90739673.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,64,State Patrol,FY2025-26,86792494.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,64,State Patrol,FY2026-27,88804399.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,65,Admin Services (DAS),FY2024-25,9932076.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,65,Admin Services (DAS),FY2025-26,9558878.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,65,Admin Services (DAS),FY2026-27,9802472.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,66,Abstracter's Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,66,Abstracter's Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,66,Abstracter's Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,67,Equal Opportunity Commission,FY2024-25,1456854.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,67,Equal Opportunity Commission,FY2025-26,1500988.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,67,Equal Opportunity Commission,FY2026-27,1547076.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,68,Latino American Commission,FY2024-25,299086.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,68,Latino American Commission,FY2025-26,304402.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,68,Latino American Commission,FY2026-27,309869.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,69,Arts Council,FY2024-25,2628779.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,69,Arts Council,FY2025-26,2668359.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,69,Arts Council,FY2026-27,2699586.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,70,Foster Care Review Board,FY2024-25,3086432.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,70,Foster Care Review Board,FY2025-26,3204985.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,70,Foster Care Review Board,FY2026-27,3321679.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,72,Economic Development,FY2024-25,44800939.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,72,Economic Development,FY2025-26,25105496.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,72,Economic Development,FY2026-27,10490479.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,73,Landscape Architects,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,73,Landscape Architects,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,73,Landscape Architects,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,74,Power Review Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,74,Power Review Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,74,Power Review Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,75,Investment Council,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,75,Investment Council,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,75,Investment Council,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,76,Indian Affairs,FY2024-25,295530.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,76,Indian Affairs,FY2025-26,312630.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,76,Indian Affairs,FY2026-27,323801.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,77,Industrial Relations,FY2024-25,333982.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,77,Industrial Relations,FY2025-26,341395.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,77,Industrial Relations,FY2026-27,348148.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,78,Crime Commission,FY2024-25,18047392.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,78,Crime Commission,FY2025-26,16760656.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,78,Crime Commission,FY2026-27,17241525.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,81,Blind and Visually Impaired,FY2024-25,2788092.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,81,Blind and Visually Impaired,FY2025-26,3152899.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,81,Blind and Visually Impaired,FY2026-27,3429388.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,82,Deaf and Hard of Hearing,FY2024-25,1211665.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,82,Deaf and Hard of Hearing,FY2025-26,1264949.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,82,Deaf and Hard of Hearing,FY2026-27,1312784.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,83,Community Colleges,FY2024-25,114116711.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,83,Community Colleges,FY2025-26,119116711.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,83,Community Colleges,FY2026-27,114116711.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,84,"Water, Energy, & Environment",FY2024-25,6783302.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,84,"Water, Energy, & Environment",FY2025-26,14895914.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,84,"Water, Energy, & Environment",FY2026-27,14780914.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,85,Retirement Board,FY2024-25,66700303.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,85,Retirement Board,FY2025-26,36444018.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,85,Retirement Board,FY2026-27,20998604.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,86,Dry Bean Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,86,Dry Bean Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,86,Dry Bean Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,87,Accountability & Disclosure,FY2024-25,673169.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,87,Accountability & Disclosure,FY2025-26,754672.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,87,Accountability & Disclosure,FY2026-27,644602.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,88,Nebraska Corn Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,88,Nebraska Corn Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,88,Nebraska Corn Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,89,Nebraska Hemp Commission,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,89,Nebraska Hemp Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,89,Nebraska Hemp Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,90,African American Affairs,FY2024-25,287760.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,90,African American Affairs,FY2025-26,297507.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,90,African American Affairs,FY2026-27,307558.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,91,Nebraska Tourism Commission,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,91,Nebraska Tourism Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,91,Nebraska Tourism Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,92,Grain Sorghum Board,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,92,Grain Sorghum Board,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,92,Grain Sorghum Board,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,93,Tax Equalization & Review (TERC),FY2024-25,1481966.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,93,Tax Equalization & Review (TERC),FY2025-26,1462018.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,93,Tax Equalization & Review (TERC),FY2026-27,1504435.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,94,Public Advocacy,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,94,Public Advocacy,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,94,Public Advocacy,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,95,Dry Pea and Lentil Commission,FY2024-25,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,95,Dry Pea and Lentil Commission,FY2025-26,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,95,Dry Pea and Lentil Commission,FY2026-27,0.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,97,Asian Affairs Commission,FY2024-25,143880.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,97,Asian Affairs Commission,FY2025-26,291316.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,97,Asian Affairs Commission,FY2026-27,297917.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,99,Capital Construction,FY2024-25,21303928.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,99,Capital Construction,FY2025-26,21553928.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,99,Capital Construction,FY2026-27,21303928.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,0,State totals,FY2024-25,5413727981.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,0,State totals,FY2025-26,5428345624.0
+2026,after_vetoes,lfo_report,lfo_stage_2026_budget_final/2026-12-23,0,State totals,FY2026-27,5314622599.0

@@ -1,0 +1,33 @@
+{# A session's budget, stage by stage. B: stages.Stages().session(). #}
+{% macro stages(B, root, title) %}
+<section class="block" id="stages">
+<div class="shead"><h2 class="sect">{{ title }}</h2><p class="quiet">against the 3% minimum reserve, June 30, {{ B.end[2:6]|int + 1 }}</p></div>
+<p class="slead">The {{ B.session }} session writes the budget for {{ B.fys[0] }} and {{ B.fys[1] }}. Each bar is the General Fund's balance at the end of {{ B.end }} against the minimum reserve, at one stage of that work.{% if B.governor_due %} The Governor's proposal is due {{ B.governor_due }}.{% endif %}</p>
+<figure class="stagebars" role="img" aria-label="{% for b in B.bars %}{{ b.name }}: {{ b.value|replace('−','minus ') }}. {% endfor %}">
+{% for b in B.bars %}<div class="sb">
+<div class="sb-row"><span class="sb-name">{{ b.name }}</span><b class="{{ 'down-text' if b.v < 0 }}">{{ b.value }}</b></div>
+<div class="sb-track"><i class="sb-zero" style="left:{{ B.zero }}%"></i><i class="sb-bar {{ b.cls }}" style="left:{{ b.left }}%;width:{{ b.w }}%"></i></div>
+<p class="sb-src">{{ b.src }}</p>
+</div>
+{% endfor %}</figure>
+{% if B.upcoming %}<p class="stagenext"><span class="label">Still to come</span> {{ B.upcoming|join(" · ") }}</p>{% endif %}
+{% if B.stmt %}
+<h3 class="sh3">How each stage adds up, {{ B.end }}</h3>
+<div class="scroll"><table class="data stagestmt">
+<thead><tr><th></th>{% for h in B.stmt.heads %}<th class="num">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in B.stmt.rows %}<tr{% if r.strong %} class="bold total"{% endif %}><td>{{ r.label }}<span class="ssub">{{ r.sub }}</span></td>{% for c in r.cells %}<td class="num">{{ c }}</td>{% endfor %}</tr>
+{% endfor %}<tr class="bold result"><td>Above or short of the minimum</td>{% for c in B.stmt.result %}<td class="num{% if c.down %} down-text{% endif %}">{{ c.v }}</td>{% endfor %}</tr></tbody>
+</table></div>
+<p class="note">{% for c in B.cols %}{{ c.name }}: {{ c.src }}, page {{ c.page }}. {% endfor %}Figures as published.</p>
+{% endif %}
+{% if B.agencies %}{% set A = B.agencies %}
+<h3 class="sh3">The {{ A.n }} largest agencies, {{ A.fy }}</h3>
+<div class="scroll"><table class="data stageag">
+<thead><tr><th>General Fund</th>{% for h in A.heads %}<th class="num">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in A.rows %}<tr><td>{{ r.name }}</td>{% for c in r.cells %}<td class="num">{{ c }}</td>{% endfor %}</tr>
+{% endfor %}<tr class="bold total"><td>All {{ A.all }} agencies</td>{% for c in A.total %}<td class="num">{{ c }}</td>{% endfor %}</tr></tbody>
+</table></div>
+<p class="note">Agency requests and the Governor's proposal are from the Governor's budget. The committee and enacted columns are from the Legislative Fiscal Office's reports.{% for g in A.gaps %} In the {{ g.name }}, the agency table totals {{ g.table }} and the statement prints appropriations of {{ g.stmt }}.{% endfor %} <a href="{{ root }}data/ledger_stage_agencies.csv" download>Every agency at every stage</a></p>
+{% endif %}
+</section>
+{% endmacro %}

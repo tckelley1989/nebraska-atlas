@@ -1,14 +1,18 @@
 {% extends "base.html" %}
 {% from "_lines.html" import lines %}
 {% from "_story.html" import gap %}
+{% from "_stages.html" import stages %}
 {% block hero %}
 <section class="hero"><div class="wrap">
 <p class="crumb"><a href="{{ root }}index.html">Budget</a> · Next budget · FY2027-28 and FY2028-29</p>
-<h1 class="wide">The next budget, as forecast now</h1>
-<p class="herolead">Nobody has proposed or passed a budget for these years yet. The Fiscal Office's estimate starts from this year's appropriations and adds its allowance for usual growth, along with the cost requests it lists. It then compares that total with the Forecasting Board's revenue forecast.</p>
+{% if BS and BS.cols %}<h1 class="wide">The 2027 budget, stage by stage</h1>
+<p class="herolead">The latest stage is {{ BS.cols[-1].name|lower|replace("governor's", "the Governor's") }}, published {{ BS.cols[-1].src.split(", ", 1)[1] }}. The Fiscal Office's current-law estimate, below the stages, is where the session started.</p>
+{% else %}<h1 class="wide">The next budget, as forecast now</h1>
+<p class="herolead">Nobody has proposed or passed a budget for these years yet. The Fiscal Office's estimate starts from this year's appropriations and adds its allowance for usual growth, along with the cost requests it lists. It then compares that total with the Forecasting Board's revenue forecast.</p>{% endif %}
 </div></section>
 {% endblock %}
 {% block main %}
+{% if BS %}{{ stages(BS, root, "The 2027 budget") }}{% endif %}
 <section class="tiles ltiles" aria-label="Key figures">
 <article class="tile"><h3>Short of the reserve, June 30, 2029, under current law</h3><p class="big down">{{ N.short }}</p><p class="meta"><span>{{ N.short_req }} if the {{ N.pending }} in pending agency requests on the sheet are funded. Fiscal Office estimate, {{ N.as_of }}</span></p></article>
 {% for f in N.fys %}<article class="tile"><h3>Ending balance, {{ f }}</h3><p class="big down">{{ N.ends[loop.index0] }}</p><p class="meta"><span>Ongoing revenues against appropriations, {{ N.ongoing[loop.index0] }}</span></p></article>

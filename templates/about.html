@@ -4,7 +4,7 @@
 <p class="crumb"><a href="{{ root }}index.html">Budget</a> · About · data built {{ built }}</p>
 <h1 class="wide">How the Ledger works</h1>
 <p class="herolead">The Nebraska Ledger reports the numbers behind the state budget, from the agencies that publish them. This page says where those numbers come from and how they are checked, so you can check them yourself.</p>
-<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="{{ root }}methods.html">Methods and data</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#covers">Coverage</a><a href="#sourcing">Sources</a><a href="#counting">Counting</a><a href="#checks">Checks</a><a href="#forecasts">Forecasts</a><a href="#legislation">Legislation</a><a href="#corrections">Corrections</a><a href="#reuse">Reuse</a><a href="#independence">Independence</a><a href="{{ root }}methods.html">Methods and data</a></nav>
 </div></section>
 {% endblock %}
 {% block main %}
@@ -12,6 +12,7 @@
 <h2 class="sect">What the Ledger covers</h2>
 <p>The Ledger starts with the General Fund, the state account that pays for most of what Nebraska government does. It tracks the money coming in and the money going out, along with the forecast the budget is built on. Through the 2027 session it follows the Legislature's decisions and shows how each one moves the numbers.</p>
 <p>Each state department has a page with its programs and spending history. The Education page links to all 244 school systems. The county pages cover the economy that pays the taxes, for the state and for each of the 93 counties. If coverage grows, this page will say so first.</p>
+<p>The <a href="{{ root }}local.html">Local</a> section follows property taxes, which local governments levy and the state now pays part of through credits. Its <a href="{{ root }}local/map.html">map</a> covers every local government that levies a property tax, from counties and school districts to fire and cemetery districts.</p>
 <p>The Ledger doesn't endorse candidates or bills. It reports what the numbers show and where they come from.</p>
 </section>
 
@@ -19,12 +20,13 @@
 <h2 class="sect">Sources</h2>
 <p>Every figure comes from the office that produced it, never from a news story or someone's summary. The main sources are listed here.</p>
 <ul class="plain">
-<li><b>Nebraska Department of Revenue.</b> Monthly General Fund receipts and tax collections.</li>
+<li><b>Nebraska Department of Revenue.</b> Monthly General Fund receipts and tax collections. Its Property Assessment Division reports property values, taxes levied and tax rates for every local government.</li>
 <li><b>Legislative Fiscal Office.</b> The budget, the General Fund financial status and the fiscal notes on bills.</li>
 <li><b>Nebraska Economic Forecasting Advisory Board.</b> The official revenue forecasts, as the Fiscal Office carries them in its financial status.</li>
 <li><b>Department of Administrative Services.</b> State accounting and appropriations reports.</li>
 <li><b>Nebraska Department of Education.</b> State aid certifications and each school system's annual financial report.</li>
 <li><b>Federal statistical agencies.</b> Jobs and income from BLS and BEA, and population from the Census Bureau.</li>
+<li><b>Maps.</b> Boundaries from the Census Bureau's TIGER/Line files, the Department of Water, Energy and Environment for natural resources districts, and State of Nebraska GIS for educational service units.</li>
 </ul>
 <p>Each table names its source. The <a href="{{ root }}methods.html#sources">source list</a> names each file the site reads. Nothing here rests on private data, leaked documents or anonymous tips.</p>
 </section>
@@ -73,10 +75,18 @@
 </table></div>{% else %}<p class="quiet">No corrections yet.</p>{% endif %}
 </section>
 
+<section class="block" id="reuse">
+<h2 class="sect">Reuse and credit</h2>
+<p>You can reuse the Ledger's text, charts, maps and data files for any purpose under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Give credit to <b>The Nebraska Ledger, thenebraskaledger.com</b>, and say if you changed anything. Every chart's download already carries that credit.</p>
+<p>The figures underneath are public records from the agencies named on each page. The license covers the Ledger's own work, such as its computations, writing and design, and adds no limit to the public records. The site's code is under the <a href="https://github.com/tckelley1989/nebraska-ledger/blob/main/LICENSE">MIT License</a>.</p>
+<p><b>Citing a figure.</b> Name the page and the date its data was built, shown at the bottom of every page. For example, The Nebraska Ledger, "Local property taxes," data built {{ built }}, thenebraskaledger.com/local.html.</p>
+</section>
+
 <section class="block" id="independence">
 <h2 class="sect">Independence</h2>
 <p>The Nebraska Ledger is an independent project that Tyler Kelley runs on his own time. It doesn't speak for any employer, agency or organization. Nothing here is an official figure.</p>
 <p>The Ledger has no outside funding and carries no advertising.</p>
+<p><b>Privacy.</b> The site sets no cookies and runs no analytics, tracking or ads. Its fonts load from Google Fonts, so Google sees each page request.</p>
 <p><b>Use of AI.</b> AI tools help write the code that builds the site, and they draft text that Tyler edits. They are never a source. Each figure comes from the public sources above and passes the audit before it goes up. Tyler is responsible for everything on the site, including any error an AI tool introduced.</p>
 </section>
 

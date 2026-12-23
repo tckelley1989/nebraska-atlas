@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_statement.html" import statement %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · Local</p>
+<h1 class="wide">{{ LP.headline }}</h1>
+<p class="herolead">{{ LP.lead }}</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block">
+<div class="revcards">{% for c in LP.cards %}<div class="revcard"><span class="hk">{{ c.k }}</span><span class="hv">{{ c.v }}</span><span class="hs">{{ c.sub }}</span></div>{% endfor %}</div>
+<p class="note">Nebraska Department of Revenue, Property Assessment Division, taxes levied by county and taxing authority, and the state credits on those taxes. Inflation uses the Midwest consumer price index from BLS, in 2019 dollars.</p>
+</section>
+
+<section class="block" id="who-levies">
+<div class="chartcard">
+<div class="chead"><div><h2>Who levies property taxes</h2><p class="note">Taxes levied each tax year, by type of local government.</p></div>
+<div class="seg" role="group" aria-label="Units"><button type="button" data-lview="nominal" aria-pressed="true">Dollars of each year</button><button type="button" data-lview="real" aria-pressed="false">2019 dollars</button></div></div>
+<div class="scroll rscroll">{% for name, ch in LP.views.items() %}
+<svg class="rsvg" data-lchart="{{ name }}" viewBox="0 0 1200 310" role="img" aria-label="Stacked bars of property taxes levied by type of local government, {{ LP.first }} to {{ LP.year }}"{% if name != "nominal" %} hidden{% endif %}>
+{% for g in ch.grid %}<line x1="64" x2="1190" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text>{% endfor %}
+{% for b in ch.bars %}<g class="rbar"><title>{{ b.tip }}</title>{% for s in b.segs %}<rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" class="loc-{{ s.cls }}"/>{% endfor %}<rect x="{{ b.x }}" y="10" width="{{ b.w }}" height="270" class="c-hit"/></g>{% endfor %}
+{% for x in ch.xl %}<text x="{{ x.x }}" y="300" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg>{% endfor %}</div>
+<div class="clegend">{% for k in LP["keys"] %}<span class="lg sq loc-{{ k.cls }}">{{ k.label }}</span>{% endfor %}</div>
+<p class="note" data-source="Source: Nebraska Department of Revenue, Property Assessment Division, taxes levied by taxing authority, {{ LP.first }} to {{ LP.year }}.">Nebraska Department of Revenue, Property Assessment Division.{% for m in LP.mismatch %} In {{ m.year }} the types add up to {{ m.v }} less than the statewide total, so that bar is short by that much.{% endfor %}</p>
+</div>
+<div class="scroll"><table class="data">
+<thead><tr><th>Levied for {{ LP.year }}</th><th class="num">Taxes levied</th><th class="num">Share</th><th class="num">Since {{ LP.first }}, after inflation</th></tr></thead>
+<tbody>{% for g in LP.groups %}<tr><td><span class="lg sq loc-{{ g.cls }}">{{ g.label }}</span></td><td class="num">{{ g.v }}</td><td class="num">{{ g.share }}</td><td class="num">{{ g.change }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="note">School districts include {{ LP.bonds }} levied for bonds.</p>
+</section>
+
+<section class="block" id="credits">
+<div class="chartcard">
+<div class="chead"><div><h2>What state credits pay</h2><p class="note">Taxes levied each tax year, split into the part state credits paid and the part left for owners.</p></div></div>
+<div class="scroll rscroll"><svg class="rsvg" viewBox="0 0 1200 280" role="img" aria-label="Property taxes levied each year, split into state credits and what owners paid, {{ LP.first }} to {{ LP.year }}">
+{% for g in LP.credits_chart.grid %}<line x1="64" x2="1190" y1="{{ g.y }}" y2="{{ g.y }}" class="c-grid"/><text x="56" y="{{ g.y + 4 }}" class="c-axis end">{{ g.label }}</text>{% endfor %}
+{% for b in LP.credits_chart.bars %}<g class="rbar"><title>{{ b.tip }}</title><rect x="{{ b.x }}" y="{{ b.net_y }}" width="{{ b.w }}" height="{{ b.net_h }}" class="loc-owners"/><rect x="{{ b.x }}" y="{{ b.cr_y }}" width="{{ b.w }}" height="{{ b.cr_h }}" class="loc-credits"/><text x="{{ b.lx }}" y="{{ b.ly }}" class="c-axis mid">{{ b.share }}</text></g>{% endfor %}
+{% for x in LP.credits_chart.xl %}<text x="{{ x.x }}" y="270" class="c-axis mid">{{ x.label }}</text>{% endfor %}
+</svg></div>
+<div class="clegend"><span class="lg sq loc-credits">Paid by state credits (share above each bar)</span><span class="lg sq loc-owners">Left for owners</span></div>
+<p class="note" data-source="Source: Nebraska Department of Revenue, taxes levied and state property tax credits, {{ LP.first }} to {{ LP.year }}.">Nebraska Department of Revenue. Dollars of each year. Some credit amounts for {{ LP.est_years }} are estimates.</p>
+</div>
+<div class="scroll"><table class="data">
+<thead><tr><th>State credits for {{ LP.year }}</th><th class="num">Amount</th></tr></thead>
+<tbody>{% for p in LP.programs %}<tr><td>{{ p.label }}</td><td class="num">{{ p.v }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="note">The state pays these credits from the funds its <a href="{{ root }}transfers.html">transfers out</a> fill. <a href="{{ root }}property-tax.html">Property tax relief</a> counts them two ways, as spending and as a tax cut.</p>
+</section>
+
+{% if ST %}<section class="block" id="statement">
+<h2 class="sect">Where local taxes meet the state budget</h2>
+{{ statement(ST, root, "transfers") }}
+</section>{% endif %}
+
+<section class="block" id="counties">
+<h2 class="sect">By county, {{ LP.year }}</h2>
+<p>State credits paid {{ LP.top_share.share }} of the taxes levied in {{ LP.top_share.name }} County, the highest share, and {{ LP.low_share.share }} in {{ LP.low_share.name }} County, the lowest. Select a column heading to sort.</p>
+<div class="scroll"><table class="data sortable" id="ctab">
+<thead><tr><th><button type="button" data-sort="name">County</button></th><th class="num"><button type="button" data-sort="levied">Taxes levied</button></th><th class="num"><button type="button" data-sort="credits">State credits</button></th><th class="num"><button type="button" data-sort="share">Share paid by credits</button></th><th class="num"><button type="button" data-sort="net">Left for owners</button></th><th class="num"><button type="button" data-sort="change">Levied since {{ LP.first }}, after inflation</button></th><th class="num"><button type="button" data-sort="schools">School share of levy</button></th></tr></thead>
+<tbody>{% for c in LP.counties %}<tr data-name="{{ c.name }}" data-levied="{{ c.levied_n }}" data-credits="{{ c.credits_n }}" data-share="{{ c.share_n }}" data-net="{{ c.net_n }}" data-change="{{ c.change_n }}" data-schools="{{ c.schools_n }}"><td><a href="{{ root }}county/{{ c.fips }}.html">{{ c.name }}</a></td><td class="num">{{ c.levied }}</td><td class="num">{{ c.credits }}</td><td class="num">{{ c.share }}</td><td class="num">{{ c.net }}</td><td class="num">{{ c.change }}</td><td class="num">{{ c.schools }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="note">Nebraska Department of Revenue. Each county page breaks its taxes down by type of local government. The county figures include every taxing authority in the county.</p>
+</section>
+<script>
+(function () {
+  var bs = document.querySelectorAll("[data-lview]");
+  bs.forEach(function (b) { b.addEventListener("click", function () {
+    bs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    document.querySelectorAll("[data-lchart]").forEach(function (s) { s.toggleAttribute("hidden", s.getAttribute("data-lchart") !== b.dataset.lview); });
+  }); });
+  var t = document.getElementById("ctab"); if (!t) return;
+  var body = t.tBodies[0], last = null, dir = 1;
+  t.querySelectorAll("[data-sort]").forEach(function (b) { b.addEventListener("click", function () {
+    var k = b.dataset.sort; dir = (last === k) ? -dir : (k === "name" ? 1 : -1); last = k;
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (a, c) { var x = a.dataset[k], y = c.dataset[k];
+      return k === "name" ? dir * x.localeCompare(y) : dir * (parseFloat(x) - parseFloat(y)); });
+    rows.forEach(function (r) { body.appendChild(r); });
+    t.querySelectorAll("th").forEach(function (th) { th.removeAttribute("aria-sort"); });
+    b.parentNode.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+  }); });
+})();
+</script>
+{% endblock %}

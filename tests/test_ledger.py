@@ -80,7 +80,8 @@ def test_every_spending_link_resolves(led):
 def test_nav_and_footer():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     nav = re.search(r"<nav[^>]*>(.*?)</nav>", t, re.S).group(1)
-    assert re.findall(r">([^<]+)</a>", nav) == ["Budget", "Revenue", "Spending", "The Legislature"]
+    labels = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r"<a [^>]*>(.*?)</a>", nav)]
+    assert labels == ["Budget", "Revenue", "Spending", "The Legislature", "Local"]
     assert 'aria-current="page"' in nav.split("Revenue")[0]
     assert '>Balance the Budget</a>' in t and "Fix the budget" not in t
     foot = re.search(r"<footer.*?</footer>", t, re.S).group(0)
@@ -89,8 +90,8 @@ def test_nav_and_footer():
 
 
 def test_structure_statewide_then_departments():
-    """The Ledger leads to Departments, Education holds the school systems, counties sit under the statewide view,
-    and every page below the top highlights its parent in the nav."""
+    """The Ledger leads to Departments, Education holds the school systems, counties and property tax relief sit under
+    Local, and every page below the top highlights its parent in the nav."""
     t = (SITE / "index.html").read_text(encoding="utf-8")
     assert 'href="counties.html"' in t and 'href="spending/dept-013.html"' in t and 'href="budget.html"' in t
     edu = (SITE / "spending" / "dept-013.html").read_text(encoding="utf-8")
@@ -98,7 +99,8 @@ def test_structure_statewide_then_departments():
     nav = lambda p: re.search(r"<nav[^>]*>(.*?)</nav>", (SITE / p).read_text(encoding="utf-8"), re.S).group(1)
     for p, parent in (("schools.html", "Spending"), ("system/28-0001.html", "Spending"), ("how.html", "Spending"),
                       ("transfers.html", "Spending"), ("budget.html", "Budget"), ("next.html", "Budget"),
-                      ("counties.html", "Budget"), ("county/31055.html", "Budget"), ("findings.html", "Budget")):
+                      ("counties.html", "Local"), ("county/31055.html", "Local"), ("property-tax.html", "Local"),
+                      ("local.html", "Local"), ("findings.html", "Budget")):
         cur = re.search(r'aria-current="[^"]+">([^<]+)<', nav(p))
         assert cur and cur.group(1) == parent, p
     crumb = re.search(r'<p class="crumb">(.*?)</p>', (SITE / "schools" / "aid_ps.html").read_text(encoding="utf-8")).group(1)

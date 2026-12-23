@@ -114,10 +114,20 @@ class Transfers:
         rows = [{"fy": r["fiscal_year"] + (" est." if r["kind"] == "estimate" else ""), "begin": m1(r["begin"]),
                  "auto": s1(r["automatic"] + r["deposits"]), "gf": s1(r["general_fund"]), "other": s1(r["other_funds"] + r["cash_flow"]),
                  "end": m1(r["end"]), "pct": f"{float(r['pct_spending']):.1f}%"} for r in reversed(cr)]
+        # the status sheet's Education Future Fund shortfall line, latest vintage, if it has one for FY2028-29
+        eff_short = None
+        if (BUNDLE / "ledger_status_lines.csv").exists():
+            sl = _read("ledger_status_lines.csv")
+            last = max(r["vintage"] for r in sl)
+            v = [float(r["value"]) for r in sl if r["vintage"] == last and r["fiscal_year"] == "FY2028-29"
+                 and r["label"] == "Education Future Fund Shortfall"]
+            if v and v[0]:
+                eff_short = m1(abs(v[0]) / 1e6)
         return {
+            "eff_short": eff_short,
             "doors": {"approps": m1(approps_law), "transfers": m1(cur["transfers"]), "pending": m1(cur["pending"])},
             "cards": [
-                {"k": "Sent to other funds, " + CUR, "v": m1(cur["transfers"]), "sub": f"{s1(cur['transfers'] - r19['total'])} from FY2018-19"},
+                {"k": "Transferred out, " + CUR, "v": m1(cur["transfers"]), "sub": f"{s1(cur['transfers'] - r19['total'])} from FY2018-19"},
                 {"k": "Share of net receipts, " + CUR, "v": f"{100 * cur['transfers'] / cur['receipts']:.1f}%", "sub": f"{100 * share(r19):.1f}% in FY2018-19"},
                 {"k": "Estimated for FY2028-29", "v": m1(nxt["transfers"]), "sub": f"{s1(nxt['transfers'] - cur['transfers'])} from {CUR}"}],
             "views": {v: self.chart(v) for v in ("nominal", "real")}, "funds": funds,

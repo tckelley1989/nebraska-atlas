@@ -12,6 +12,12 @@
     "dominant-baseline", "letter-spacing"];
   var SITE = "The Nebraska Ledger · thenebraskaledger.com";
 
+  function shown(el) {                                // an element's text without its hidden parts (one note per chart view)
+    var c = el.cloneNode(true);
+    [].slice.call(c.querySelectorAll("[hidden]")).forEach(function (h) { h.remove(); });
+    return c.textContent;
+  }
+
   function mk(tag, attrs, text) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -124,7 +130,7 @@
       var sec = anchor.closest("section, .block");
       hit = sec && [].slice.call(sec.querySelectorAll("p.note")).filter(function (p) { return !p.closest("[hidden]") && SRC.test(p.textContent); }).pop();
     }
-    return clean(hit ? hit.textContent : "").replace(/\s*Data$/, "");
+    return clean(hit ? shown(hit) : "").replace(/\s*Data$/, "");
   }
 
   /* An svg traced from a chart built of HTML boxes: every filled box, border and outline becomes a rect or line,

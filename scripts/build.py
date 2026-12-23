@@ -33,6 +33,10 @@ NAV = [("Budget", "index.html", "ledger"), ("Revenue", "revenue.html", "revenue"
        ("The Legislature", "session.html", "session"), ("Local", "local.html", "local")]
 CTA = ("Balance the Budget", "fix.html", "fix")
 ASSET_LINK = re.compile(r'(assets/[^"?]+\.(?:css|js))"')
+SITE_URL = "https://thenebraskaledger.com/"
+# Link-preview crawlers. While the site is a draft, search engines stay out, but these may fetch a page so a shared
+# link shows its card. They build previews; they don't index.
+PREVIEW_BOTS = ["Twitterbot", "facebookexternalhit", "LinkedInBot", "Slackbot-LinkExpanding"]
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html"), ("Methods and data", "methods.html")]
 
 
@@ -66,7 +70,8 @@ def main():
 
     def write(path, template, **ctx):
         depth = path.count("/")
-        html = env.get_template(template).render(root="../" * depth, **common, **ctx)
+        page_url = SITE_URL + ("" if path == "index.html" else path)
+        html = env.get_template(template).render(root="../" * depth, page_url=page_url, site_url=SITE_URL, **common, **ctx)
         html = ASSET_LINK.sub(lambda m: f'{m.group(1)}?v={asset_v}"', html)
         (OUT / path).write_text(html, encoding="utf-8")
 
@@ -142,7 +147,8 @@ def main():
                   U=updates.load(), Q=Q, tiles=tiles)
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=B)
             if local.available():
-                write("local.html", "local.html", title="Local property taxes", section="local", LP=local.Local().page(), ST=S)
+                write("local.html", "local.html", title="Local property taxes", section="local",
+                      description="What Nebraska's local governments levy in property taxes and how much the state's credits pay, by type of government and county, since 2015.", LP=local.Local().page(), ST=S)
                 LM = local_map.build(a, maps)
                 (OUT / "local").mkdir(parents=True, exist_ok=True)
                 (OUT / "assets" / "local-map-data.js").write_text(LM["js"], encoding="utf-8")
@@ -150,7 +156,8 @@ def main():
                     (OUT / "assets" / "local-sub-data.js").write_text(LM["sub_js"], encoding="utf-8")
                     (OUT / "assets" / "local-other-data.js").write_text(LM["other_js"], encoding="utf-8")
                     (OUT / "assets" / "geo-local.js").write_text(LM["geo_local"], encoding="utf-8")
-                write("local/map.html", "local-map.html", title="Local map", section="local", LM=LM)
+                write("local/map.html", "local-map.html", title="Local map", section="local", LM=LM,
+                      description="Find any Nebraska local government that levies property taxes, from counties and school districts to fire districts, and see its levy, taxable valuation and rate since 2015.")
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page(), ST=S)
             if fix.available():
@@ -241,7 +248,10 @@ def main():
     (OUT / "assets" / "search-index.js").write_text(
         "window.LEDGER_SEARCH=" + json.dumps(about.search_index(a), ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
 
-    (OUT / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if DRAFT else "User-agent: *\nAllow: /\n")
+    for f in ("og-card.png", "favicon.svg", "apple-touch-icon.png"):
+        shutil.copy(ROOT / "templates" / f, OUT / "assets" / f)
+    previews = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in PREVIEW_BOTS)
+    (OUT / "robots.txt").write_text(previews + "User-agent: *\nDisallow: /\n" if DRAFT else "User-agent: *\nAllow: /\n")
     (OUT / ".nojekyll").write_text("")
     n = sum(1 for _ in OUT.rglob("*.html"))
     print(f"Built {OUT}: {n} pages (draft={DRAFT})")

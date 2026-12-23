@@ -40,7 +40,9 @@ def test_formula_identity_on_every_system_page():
 
 
 def test_draft_guards_on():
-    assert (SITE / "robots.txt").read_text().startswith("User-agent: *\nDisallow: /")
+    robots = (SITE / "robots.txt").read_text()
+    assert robots.endswith("User-agent: *\nDisallow: /\n")            # search engines stay out
+    assert "User-agent: Twitterbot\nAllow: /" in robots               # link previews on X still load
     assert 'name="robots" content="noindex' in (SITE / "system" / "24-0001.html").read_text()
 
 

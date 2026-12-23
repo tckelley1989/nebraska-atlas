@@ -18,10 +18,10 @@
 <a class="brand" href="{{ root }}index.html">{{ quilt|safe }}<span>THE NEBRASKA LEDGER</span></a>
 <form class="search" role="search" data-root="{{ root }}" hidden><label for="q" class="vh">Find a school system, county or town</label><input id="q" type="search" placeholder="Find a system, county or town" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qr"><ul id="qr" role="listbox" hidden></ul></form>
 </div>
-{% set parent = {"budget": "ledger", "next": "ledger", "years": "ledger", "counties": "ledger", "findings": "ledger",
+{% set parent = {"budget": "ledger", "next": "ledger", "years": "ledger", "counties": "local", "ptax": "local", "findings": "ledger",
                  "transfers": "spending", "schools": "spending", "how": "spending"}.get(section, section) %}
 <div class="navrow">
-<nav aria-label="Sections">{% for label, href, key in nav %}<a href="{{ root }}{{ href }}"{% if key == parent %} aria-current="{{ 'page' if key == section else 'true' }}"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<nav aria-label="Sections">{% for label, href, key in nav %}<a href="{{ root }}{{ href }}"{% if key == parent %} aria-current="{{ 'page' if key == section else 'true' }}"{% endif %}>{% if label.startswith("The ") %}<span class="nthe">The </span>{{ label[4:] }}{% else %}{{ label }}{% endif %}</a>{% endfor %}</nav>
 <a class="cta" href="{{ root }}{{ cta[1] }}"{% if section == cta[2] %} aria-current="page"{% endif %}>{{ cta[0] }}</a>
 </div>
 </div></header>

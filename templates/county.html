@@ -2,7 +2,7 @@
 {% from "_tiles.html" import tile_grid, term %}
 {% block hero %}
 <section class="hero"><div class="wrap">
-<p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}counties.html">Counties</a> / {{ tier }} · {{ crop }}</p>
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}local.html">Local</a> · <a href="{{ root }}counties.html">Counties</a> / {{ tier }} · {{ crop }}</p>
 <h1 class="wide">{{ name|upper }}</h1>
 </div></section>
 {% endblock %}
@@ -46,6 +46,7 @@
 {% if b.steps %}<p>{{ b.steps.why }}</p>{{ tbl(b.steps.table) }}{% endif %}
 {{ tbl(b.auth) }}<details class="more"><summary>Shares by property class, rates and taxes per resident</summary>{{ tbl(b.classes) }}{{ tbl(b.lines) }}</details>
 <p class="note">{{ b.note }}</p>
+<p class="note"><a href="{{ root }}local.html">Local property taxes</a> has the statewide totals and every county side by side.</p>
 {% else %}
 {% for t in b.tables %}{{ tbl(t) }}{% endfor %}<p class="note">{{ b.note }}</p>
 {% endif %}

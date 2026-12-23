@@ -607,3 +607,15 @@ a.sline:hover .slab{text-decoration:underline;text-underline-offset:3px}
 .selbox{background:#fff;border:1px solid var(--line)}.ybadge{background:#fff;border:1px solid var(--line);color:var(--ink)}.ybadge.current,.ybadge.estimate{color:#fff;border-color:transparent}
 .moves{font-size:13px;font-weight:600;color:var(--kick);white-space:nowrap}
 @media (max-width:640px){.moves{white-space:normal}}
+
+/* Local property taxes: types of local government on the descriptive teal ramp (order by lightness, darkest = largest),
+   state credits in the aid blue, what owners pay in neutral grey. */
+.loc-schools{fill:#1c3457}.loc-county{fill:#0f5a77}.loc-cities{fill:#188087}.loc-cc{fill:#4aa391}.loc-nrd{fill:#8fc090}.loc-other{fill:#d1d9a4}
+.loc-credits{fill:#0c5788}.loc-owners{fill:#adaaa7}
+.lg.loc-schools::before{background:#1c3457}.lg.loc-county::before{background:#0f5a77}.lg.loc-cities::before{background:#188087}
+.lg.loc-cc::before{background:#4aa391}.lg.loc-nrd::before{background:#8fc090}.lg.loc-other::before{background:#d1d9a4}
+.lg.loc-credits::before{background:#0c5788}.lg.loc-owners::before{background:#adaaa7}
+table.sortable th button{font:inherit;font-weight:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:6px 0;min-height:44px;cursor:pointer;text-align:inherit}
+table.sortable th[aria-sort=ascending] button::after{content:" ↑"}table.sortable th[aria-sort=descending] button::after{content:" ↓"}
+/* Five sections on one row at phone width: drop "The" from The Legislature and tighten the spacing. */
+@media (max-width:420px){.navrow nav{gap:0 13px;font-size:14px}.nthe{display:none}}

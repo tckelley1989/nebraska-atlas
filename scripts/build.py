@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json
 import hashlib
 import re
-from atlas import statement, updates, art  # noqa: E402
+from atlas import statement, updates, art, local  # noqa: E402
 from atlas import county_detail, profile_detail, statewide, pages, maps, facts, findings, about, dive, landing, ledger, session, story, overview, revenue, transfers, fix  # noqa: E402
 from atlas.data import Atlas  # noqa: E402
 
@@ -30,7 +30,7 @@ QUILT = ('<svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">'
          '<path d="M15 15H30V30Z" fill="#ce9e62"/><path d="M15 15V30H30Z" fill="#c1432e"/></svg>')
 # Four sections and one tool. Every other page sits under one of them (base.html maps each page's section to its parent).
 NAV = [("Budget", "index.html", "ledger"), ("Revenue", "revenue.html", "revenue"), ("Spending", "spending.html", "spending"),
-       ("The Legislature", "session.html", "session")]
+       ("The Legislature", "session.html", "session"), ("Local", "local.html", "local")]
 CTA = ("Balance the Budget", "fix.html", "fix")
 ASSET_LINK = re.compile(r'(assets/[^"?]+\.(?:css|js))"')
 FOOT = [("Findings", "findings.html"), ("School aid explained", "how.html"), ("About", "about.html"), ("Methods and data", "methods.html")]
@@ -116,6 +116,8 @@ def main():
                      text="School aid through TEEOSA, with a page for each of the 244 school systems."),
                 dict(href="session.html", title="The Legislature",
                      text="The 2027 session's bills and what each one does to the General Fund."),
+                dict(href="local.html", title="Local property taxes",
+                     text="What local governments levy, and the share the state's credits pay, statewide and by county."),
                 dict(href="counties.html", title="County economies",
                      text="Population and jobs in each of the 93 counties, with income and property taxes alongside.")]
             B = O.budget_page()
@@ -138,6 +140,8 @@ def main():
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=L, O=OF, S=S, G=G, C=C,
                   U=updates.load(), Q=Q, tiles=tiles)
             write("budget.html", "budget.html", title="This budget, line by line", section="budget", B=B)
+            if local.available():
+                write("local.html", "local.html", title="Local property taxes", section="local", LP=local.Local().page(), ST=S)
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page(), ST=S)
             if fix.available():
@@ -152,7 +156,7 @@ def main():
                 write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))
             if P:
                 write("moved.html", "moved.html", title="How we got here", section="ledger", P=P)
-                write("property-tax.html", "ptax.html", title="Property tax relief, counted both ways", section="ledger", P=P)
+                write("property-tax.html", "ptax.html", title="Property tax relief, counted both ways", section="ptax", P=P)
         else:
             write("index.html", "ledger.html", title="The state's ledger", section="ledger", L=led.front(), O=None, tiles=[])
         TR = transfers.Transfers(O) if O and transfers.available() else None

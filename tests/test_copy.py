@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "_site"
-PAGES = ["index.html", "budget.html", "next.html", "moved.html", "property-tax.html", "about.html"]
+PAGES = ["index.html", "budget.html", "next.html", "moved.html", "property-tax.html", "about.html", "local.html"]
 SKIP = {"script", "style", "svg", "table", "nav", "noscript"}
 PROSE = {"h1", "h2", "h3", "p", "li", "summary"}
 

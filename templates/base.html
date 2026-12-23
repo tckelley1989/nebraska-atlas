@@ -42,7 +42,7 @@
 </div></header>
 {% block hero %}{% endblock %}
 <main class="wrap">{% block main %}{% endblock %}</main>
-<footer class="sitefoot"><div class="wrap foot"><span>An independent project by Tyler Kelley. Not an official source.</span><span>{% for label, href in foot %}<a href="{{ root }}{{ href }}">{{ label }}</a> · {% endfor %}Data built {{ built }}</span></div></footer>
+<footer class="sitefoot"><div class="wrap foot"><span>An independent project by Tyler Kelley. Not an official source.</span><span>{% for label, href in foot %}<a href="{{ root }}{{ href }}">{{ label }}</a> · {% endfor %}<a href="https://x.com/NebraskaLedger">@NebraskaLedger</a> · Data built {{ built }}</span><span class="quiet">© {{ built[-4:] }} Tyler Kelley. <a href="{{ root }}about.html#reuse">Free to reuse with credit</a> under CC BY 4.0.</span></div></footer>
 <script src="{{ root }}assets/search.js" defer></script>
 <script src="{{ root }}assets/export.js" defer></script>
 </body>

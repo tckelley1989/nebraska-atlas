@@ -78,6 +78,11 @@ STATE_SOURCES = [
     ("Nebraska Legislative Fiscal Office: General Fund financial status", "the state budget"),
     ("Nebraska Department of Revenue: monthly General Fund receipts", "the state budget"),
     ("Nebraska Department of Administrative Services: appropriations summaries", "the state budget and departments"),
+    ("Nebraska Legislature: bills, their actions and the Fiscal Office's fiscal notes", "the Legislature"),
+    ("Nebraska Department of Revenue, Property Assessment Division: Reference List of All Individual Taxing Subdivisions & Tax Rates, by County", "local governments"),
+    ("U.S. Census Bureau TIGER/Line: counties, school districts, places and county subdivisions", "maps"),
+    ("Nebraska Department of Water, Energy and Environment: natural resources district boundaries", "maps"),
+    ("State of Nebraska GIS: educational service unit boundaries", "maps"),
 ]
 
 

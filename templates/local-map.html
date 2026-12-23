@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}local.html">Local</a> · Map</p>
+<h1 class="wide">Find your county or school district</h1>
+<p class="herolead">Pick a kind of local government, then select one on the map to see what it levies, what state credits paid and how both have moved since {{ LM.first }}.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+<section class="block lmap" id="lmapbox" data-root="{{ root }}" data-geo-county="{{ root }}assets/geo-county.js" data-geo-system="{{ root }}assets/geo-system.js">
+<div class="lm-tools">
+<div class="seg" role="group" aria-label="Kind of local government">{% for l in LM.layers %}<button type="button" data-layer="{{ l.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ l.label }}</button>{% endfor %}</div>
+<label class="lm-find"><span class="vh">Find by name</span><input id="lsearch" type="search" list="lnames" autocomplete="off" placeholder="Find a county"></label>
+<datalist id="lnames"></datalist>
+</div>
+<div class="lm-grid">
+<div class="lm-mapcol">
+<svg id="lmap" class="lm-svg" viewBox="0 0 960 449" role="group" aria-label="Map of Nebraska"></svg>
+<div id="llegend" class="clegend lm-legend"></div>
+</div>
+<aside id="lpanel" class="lm-panel" aria-live="polite"><p class="quiet">Loading the map.</p></aside>
+</div>
+<p class="note">Counties: Nebraska Department of Revenue, Property Assessment Division, tax years {{ LM.first }} to {{ LM.last }}. School districts: district Annual Financial Reports and the TEEOSA state aid certification, Nebraska Department of Education. Boundaries: U.S. Census Bureau TIGER/Line.</p>
+<noscript><p>The map needs JavaScript. Every county is in the table on the <a href="{{ root }}local.html#counties">Local</a> page, and every county and school district has its own page, found with the search box above.</p></noscript>
+</section>
+<script src="{{ root }}assets/local-map-data.js" defer></script>
+<script src="{{ root }}assets/local-map.js" defer></script>
+{% endblock %}

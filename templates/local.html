@@ -25,7 +25,7 @@
 {% for x in ch.xl %}<text x="{{ x.x }}" y="300" class="c-axis mid">{{ x.label }}</text>{% endfor %}
 </svg>{% endfor %}</div>
 <div class="clegend">{% for k in LP["keys"] %}<span class="lg sq loc-{{ k.cls }}">{{ k.label }}</span>{% endfor %}</div>
-<p class="note" data-source="Source: Nebraska Department of Revenue, Property Assessment Division, taxes levied by taxing authority, {{ LP.first }} to {{ LP.year }}.">Nebraska Department of Revenue, Property Assessment Division.{% for m in LP.mismatch %} In {{ m.year }} the types add up to {{ m.v }} less than the statewide total, so that bar is short by that much.{% endfor %}</p>
+<p class="note" data-source="Source: Nebraska Department of Revenue, Property Assessment Division, taxes levied by taxing authority, {{ LP.first }} to {{ LP.year }}.">Nebraska Department of Revenue, Property Assessment Division.{% for m in LP.mismatch %} In {{ m.year }} the types add up to {{ m.v }} less than the statewide total, so that bar is short by that much.{% endfor %}{% if LP.from_list %} The {{ LP.from_list|join(", ") }} split by type is from the division's list of every taxing subdivision.{% endif %}</p>
 </div>
 <div class="scroll"><table class="data">
 <thead><tr><th>Levied for {{ LP.year }}</th><th class="num">Taxes levied</th><th class="num">Share</th><th class="num">Since {{ LP.first }}, after inflation</th></tr></thead>

@@ -41,3 +41,12 @@ def test_page_is_built_and_in_the_nav():
     assert t.count('href="county/') == local.Local().page()["n_counties"]
     front = (SITE / "index.html").read_text(encoding="utf-8")
     assert 'href="local.html"' in front
+
+
+def test_every_year_adds_up_by_type():
+    """2024: the history workbook's school column falls short of its total; the subdivision list fills it."""
+    L = local.Local()
+    assert not L.mismatch
+    for y in L.years:
+        r = L.row(local.STATE, y)
+        assert abs(sum(r["groups"].values()) - r["total"]) < 1.0, y

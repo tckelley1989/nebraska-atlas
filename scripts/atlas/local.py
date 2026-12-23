@@ -62,10 +62,18 @@ class Local:
         self.years = sorted(y for f, y in lev if f == STATE)
         self.first, self.last = self.years[0], self.years[-1]
         self.rows, self.mismatch = {}, defaultdict(float)
+        sub = self._subdivisions()
+        self.from_list = set()                          # years whose types come from the Reference List
         for (f, y), d in lev.items():
             g = {k: sum(d.get(a, 0.0) for a in auths) for k, _, auths in GROUPS}
             total = d["total"]
             gap = total - sum(g.values())
+            if abs(gap) > 1.0 and (f, y) in sub and abs(sum(sub[(f, y)].values()) - total) <= 1.0:
+                # Revenue's history workbook doesn't add its types to its own total (tax year 2024 schools), but its
+                # Reference List of every taxing subdivision does: take the types from the list.
+                g = {k: sum(sub[(f, y)].get(a, 0.0) for a in auths) for k, _, auths in GROUPS}
+                gap = 0.0
+                self.from_list.add(y)
             if abs(gap) > 1.0:
                 if y == self.last:   # the year the page leads with has to add up exactly
                     raise ValueError(f"property_taxes.csv: authorities don't add to the total for {f} {y}")
@@ -77,6 +85,18 @@ class Local:
                 raise ValueError(f"credits exceed taxes levied for {f} {y}")
             self.rows[(f, y)] = {"total": total, "groups": g, "credits": credits, "programs": c, "net": total - credits,
                                  "bonds": d.get("school_bonds", 0.0)}
+
+    @staticmethod
+    def _subdivisions():
+        """(fips, year) -> authority -> taxes levied, summed from local_subdivisions.csv; the state is the sum of counties."""
+        out = defaultdict(lambda: defaultdict(float))
+        if not (BUNDLE / "local_subdivisions.csv").exists():
+            return out
+        for r in _csv("local_subdivisions.csv"):
+            k, v = int(r["tax_year"]), float(r["taxes_levied"])
+            out[(r["fips"], k)][r["authority"]] += v
+            out[(STATE, k)][r["authority"]] += v
+        return out
 
     def real(self, v, y):
         return v * self.defl[y]
@@ -173,6 +193,7 @@ class Local:
             "est_years": f"{est_years[0]} to {est_years[-1]}" if est_years else "",
             "keys": [{"cls": k, "label": name} for k, name, _ in GROUPS],
             "mismatch": [{"year": yy, "v": m1(abs(v) / 1e6)} for yy, v in sorted(self.mismatch.items())],
+            "from_list": sorted(self.from_list),
         }
 
 

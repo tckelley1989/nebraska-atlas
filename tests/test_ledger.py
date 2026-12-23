@@ -71,7 +71,7 @@ def test_editor_words_on_the_front_and_no_placeholders_anywhere():
 def test_every_spending_link_resolves(led):
     pages = [SITE / "index.html", SITE / "spending.html"] + list((SITE / "spending").glob("*.html"))
     for p in pages:
-        for href in re.findall(r'href="([^"#?]+\.html)"', p.read_text(encoding="utf-8")):
+        for href in re.findall(r'href="(?!https?:)([^"#?]+\.html)"', p.read_text(encoding="utf-8")):
             assert (p.parent / href).resolve().exists(), (p.name, href)
     assert len(list((SITE / "spending").glob("dept-*.html"))) == len(led.departments())
     assert len(list((SITE / "spending").glob("*.html"))) == len(led.departments()) + len(led.areas()[0])

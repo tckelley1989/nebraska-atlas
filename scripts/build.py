@@ -146,6 +146,10 @@ def main():
                 LM = local_map.build(a, maps)
                 (OUT / "local").mkdir(parents=True, exist_ok=True)
                 (OUT / "assets" / "local-map-data.js").write_text(LM["js"], encoding="utf-8")
+                if "sub_js" in LM:
+                    (OUT / "assets" / "local-sub-data.js").write_text(LM["sub_js"], encoding="utf-8")
+                    (OUT / "assets" / "local-other-data.js").write_text(LM["other_js"], encoding="utf-8")
+                    (OUT / "assets" / "geo-local.js").write_text(LM["geo_local"], encoding="utf-8")
                 write("local/map.html", "local-map.html", title="Local map", section="local", LM=LM)
             if revenue.available():
                 write("revenue.html", "revenue.html", title="Where the money comes from", section="revenue", V=revenue.Revenue(O).page(), ST=S)

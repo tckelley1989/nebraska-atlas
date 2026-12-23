@@ -29,6 +29,7 @@ FILES = {
     "school_outcomes.csv": "NSCAS results, graduation rates and teacher pay and experience by system.",
     "lc2_budgets.csv": "LC-2 budget forms: property tax authority, board votes and requests by system and budget year.",
     "property_taxes.csv": "Taxable valuation and taxes levied by county, tax year and taxing authority.",
+    "local_subdivisions.csv": "Taxable valuation, taxes levied and tax rate of every individual taxing subdivision in each county, by tax year: cities and villages, NRDs, ESUs, community colleges, fire, township and other districts. A subdivision in several counties has a row in each. From the Property Assessment Division's Reference List of All Individual Taxing Subdivisions.",
     "property_taxes_by_class.csv": "Taxable valuation and taxes levied by county, tax year and property class.",
     "credits.csv": "State property tax credits by county, tax year and program, with how each amount was found.",
     "lb1107_claims.csv": "LB 1107 income tax credit claims and the school share used to split them.",

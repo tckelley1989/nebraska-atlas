@@ -9,7 +9,7 @@ BUNDLE = ROOT / "data" / "bundle"
 
 
 def _js(name, prefix):
-    s = (SITE / "assets" / name).read_text(encoding="utf-8")
+    s = (SITE / "assets" / name).read_text(encoding="utf-8").strip()
     assert s.startswith(prefix) and s.endswith(";")
     return json.loads(s[len(prefix):-1])
 
@@ -65,3 +65,37 @@ def test_map_page_loads_its_scripts_with_a_stamp():
         assert f"assets/{a}?v=" in html, a
     assert 'href="../local.html"' in html
     assert "local/map.html" in (SITE / "local.html").read_text(encoding="utf-8")
+
+
+def sub():
+    return _js("local-sub-data.js", "window.LOCAL_SUB="), _js("local-other-data.js", "window.LOCAL_OTHER=")
+
+
+def test_every_boundary_has_an_overview_and_every_shape_is_drawn():
+    S, _ = sub()
+    G = _js("geo-local.js", "window.GEOLOCAL = ")
+    for layer in ("city", "nrd", "esu", "cc"):
+        shapes = set(G["layers"][layer])
+        drawn = {it["geo"] for it in S["layers"][layer].values() if it["geo"]}
+        assert shapes == drawn, layer
+    assert len(S["layers"]["nrd"]) == 23 and len(S["layers"]["esu"]) == 17 and len(S["layers"]["cc"]) == 6
+    assert [k for k, it in S["layers"]["city"].items() if not it["geo"]] == S["unmapped_cities"]
+
+
+def test_layers_and_list_add_to_the_types_in_property_taxes_csv():
+    S, O = sub()
+    y = S["years"][1]
+    pub = {r["authority"]: float(r["taxes_levied"]) for r in csv.DictReader(open(BUNDLE / "property_taxes.csv"))
+           if r["fips"] == "31000" and int(r["tax_year"]) == y}
+    got = {a: sum(it["h"][-1][1] for it in S["layers"][k].values() if it["h"][-1][0] == y)
+           for a, k in (("cities", "city"), ("nrd", "nrd"), ("esu", "esu"), ("community_college", "cc"))}
+    got["fire+townships+misc"] = sum(it["h"][-1][1] for it in O.values() if it["h"][-1][0] == y)
+    pub["fire+townships+misc"] = pub["fire"] + pub["townships"] + pub["misc"]
+    for a, v in got.items():
+        assert abs(v - pub[a]) <= 0.5 * 1500, (a, v, pub[a])   # whole-dollar rounding of each item
+
+
+def test_county_breakdown_adds_to_each_total():
+    S, O = sub()
+    for it in list(O.values()) + [x for L in S["layers"].values() for x in L.values()]:
+        assert abs(sum(c[1] for c in it["c"]) - it["h"][-1][1]) <= len(it["c"]), it["n"]

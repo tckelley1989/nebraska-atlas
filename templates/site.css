@@ -620,13 +620,14 @@ table.sortable th[aria-sort=ascending] button::after{content:" ↑"}table.sortab
 /* Five sections on one row at phone width: drop "The" from The Legislature and tighten the spacing. */
 @media (max-width:420px){.navrow nav{gap:0 13px;font-size:14px}.nthe{display:none}}
 /* Local map */
-.lm-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 16px}
+.lm-tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 16px}.lm-tools .seg button{min-height:44px}
 .lm-find input{font:inherit;font-size:15px;border:2px solid var(--ink);border-radius:6px;padding:8px 12px;min-height:44px;width:min(320px,100%);background:var(--card)}
 .lm-find{flex:1 1 240px}
 .lm-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:24px;align-items:start}
 .lm-svg{width:100%;height:auto;display:block}
 .lm-shape{stroke:#f7f4ee;stroke-width:.6;cursor:pointer;outline:none}
 .lm-shape:hover,.lm-shape:focus-visible{stroke:#2c2c2c;stroke-width:1.6}
+.lm-base{stroke:#bcbab6;stroke-width:.6}.lm-about{margin:0 0 12px;max-width:760px}
 .lm-shape.none{cursor:default}.lm-shape.none:hover{stroke:#f7f4ee;stroke-width:.6}
 .lm-shape.on{stroke:#2c2c2c;stroke-width:2.4}
 .lm-legend{margin-top:8px}.lm-legend .quiet{flex-basis:100%}

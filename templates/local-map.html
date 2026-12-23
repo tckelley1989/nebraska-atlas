@@ -2,25 +2,26 @@
 {% block hero %}
 <section class="hero"><div class="wrap">
 <p class="crumb"><a href="{{ root }}index.html">Budget</a> · <a href="{{ root }}local.html">Local</a> · Map</p>
-<h1 class="wide">Find your county or school district</h1>
-<p class="herolead">Pick a kind of local government, then select one on the map to see what it levies, what state credits paid and how both have moved since {{ LM.first }}.</p>
+<h1 class="wide">Find any local government that levies property taxes</h1>
+<p class="herolead">Pick a kind of local government, then select one on the map or find it by name to see what it levies and how that has moved since {{ LM.first }}.</p>
 </div></section>
 {% endblock %}
 {% block main %}
-<section class="block lmap" id="lmapbox" data-root="{{ root }}" data-geo-county="{{ root }}assets/geo-county.js" data-geo-system="{{ root }}assets/geo-system.js">
+<section class="block lmap" id="lmapbox" data-root="{{ root }}" data-geo-county="{{ root }}assets/geo-county.js" data-geo-system="{{ root }}assets/geo-system.js"{% if LM.counts %} data-geo-local="{{ root }}assets/geo-local.js" data-local-sub-data="{{ root }}assets/local-sub-data.js" data-local-other-data="{{ root }}assets/local-other-data.js"{% endif %}>
 <div class="lm-tools">
 <div class="seg" role="group" aria-label="Kind of local government">{% for l in LM.layers %}<button type="button" data-layer="{{ l.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ l.label }}</button>{% endfor %}</div>
 <label class="lm-find"><span class="vh">Find by name</span><input id="lsearch" type="search" list="lnames" autocomplete="off" placeholder="Find a county"></label>
 <datalist id="lnames"></datalist>
 </div>
+<p id="labout" class="note lm-about" hidden></p>
 <div class="lm-grid">
-<div class="lm-mapcol">
+<div class="lm-mapcol" id="lmapcol">
 <svg id="lmap" class="lm-svg" viewBox="0 0 960 449" role="group" aria-label="Map of Nebraska"></svg>
 <div id="llegend" class="clegend lm-legend"></div>
 </div>
 <aside id="lpanel" class="lm-panel" aria-live="polite"><p class="quiet">Loading the map.</p></aside>
 </div>
-<p class="note">Counties: Nebraska Department of Revenue, Property Assessment Division, tax years {{ LM.first }} to {{ LM.last }}. School districts: district Annual Financial Reports and the TEEOSA state aid certification, Nebraska Department of Education. Boundaries: U.S. Census Bureau TIGER/Line.</p>
+<p class="note">Counties: Nebraska Department of Revenue, Property Assessment Division, tax years {{ LM.first }} to {{ LM.last }}. School districts: district Annual Financial Reports and the TEEOSA state aid certification, Nebraska Department of Education.{% if LM.counts %} Every other local government: the Property Assessment Division's Reference List of All Individual Taxing Subdivisions, tax years {{ LM.sub_years[0] }} to {{ LM.sub_years[1] }}.{% endif %} Boundaries: U.S. Census Bureau TIGER/Line{% if LM.counts %}, the Nebraska Department of Water, Energy and Environment (NRDs) and State of Nebraska GIS (ESUs){% endif %}.</p>
 <noscript><p>The map needs JavaScript. Every county is in the table on the <a href="{{ root }}local.html#counties">Local</a> page, and every county and school district has its own page, found with the search box above.</p></noscript>
 </section>
 <script src="{{ root }}assets/local-map-data.js" defer></script>

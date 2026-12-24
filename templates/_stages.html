@@ -31,3 +31,25 @@
 {% endif %}
 </section>
 {% endmacro %}
+
+{# Past sessions, from the Governor's proposal to enactment. H: stages.history(). #}
+{% macro past(H, root) %}
+<section class="block" id="past">
+<div class="shead"><h2 class="sect">Past budgets, from proposal to law</h2><p class="quiet">{{ H.first }} to {{ H.last }} sessions</p></div>
+<p class="slead">How far the Legislature moved from the Governor's General Fund proposal, for the last year each session budgeted. Odd-year sessions write a two-year budget. Even-year sessions adjust it.</p>
+<figure class="pastbars" role="img" aria-label="Enacted appropriations minus the Governor's proposal. {% for r in H.rows %}{{ r.session }}: {{ r.ap_d|replace('−','minus ') }}. {% endfor %}">
+<p class="pb-key"><span>Enacted less</span><span>Enacted more</span></p>
+{% for r in H.rows %}<div class="pb">
+<span class="pb-yr">{{ r.session }}</span>
+<div class="pb-track"><i class="pb-zero"></i><i class="pb-bar {{ 'pb-up' if r.d >= 0 else 'pb-dn' }}" style="left:{{ r.left }}%;width:{{ r.w }}%"></i></div>
+<b class="pb-v">{{ r.ap_d }}</b>
+</div>
+{% endfor %}<p class="note">Enacted General Fund appropriations minus the Governor's proposal, {{ H.rows[0].fy }} to {{ H.rows[-1].fy }}.</p></figure>
+<div class="scroll"><table class="data pasttab">
+<thead><tr><th>Session</th><th>Year</th><th class="num">Governor's proposal</th><th class="num">Enacted</th><th class="num">Change</th><th class="num">Reserve, Governor</th><th class="num">Reserve, committee</th><th class="num">Reserve, enacted</th></tr></thead>
+<tbody>{% for r in H.rows|reverse %}<tr><td>{{ r.session }} <span class="ssub">{{ r.kind }}</span></td><td class="nowrap">{{ r.fy }}</td><td class="num">{{ r.ap_gov }}</td><td class="num">{{ r.ap_enacted }}</td><td class="num">{{ r.ap_d }}</td>
+<td class="num{% if r.gov_down %} down-text{% endif %}">{{ r.gov }}</td><td class="num{% if r.com_down %} down-text{% endif %}">{{ r.com }}</td><td class="num{% if r.enacted_down %} down-text{% endif %}">{{ r.enacted }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p class="note">General Fund appropriations, and the balance above or short of the minimum reserve, at the end of each year shown. Governor's budget books and the Legislative Fiscal Office's committee and enacted reports, as published. The committee column is its recommendation, or its preliminary report where no recommendation report is posted. <a href="{{ root }}data/ledger_budget_stages.csv" download>Every stage since 2015</a></p>
+</section>
+{% endmacro %}

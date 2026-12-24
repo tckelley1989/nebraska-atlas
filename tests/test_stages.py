@@ -23,13 +23,15 @@ def money(s):
     return -v if s.strip().startswith("−") else v
 
 
-@pytest.mark.parametrize("session", [2023, 2024, 2025, 2026])
+@pytest.mark.parametrize("session", range(2015, 2027))
 def test_every_stage_adds_up(S, session):
     B = S.session(session)
     assert B["cols"], session
     order = [stages.ORDER.index(c["stage"]) for c in B["cols"]]
     assert order == sorted(order)
     for c in B["cols"]:
+        if not c["lines"]:          # an older Governor's book that prints no beginning balance or reserve line
+            continue
         v = {l[0]: l[3] for l in c["lines"]}      # as printed; the operator column carries the sign
         end = v["Beginning balance"] + v["Net receipts"] + v["Transfers and other"] - v["Appropriations"]
         assert abs(end - v["Ending balance"]) < 0.5
@@ -69,3 +71,11 @@ def test_pages():
     t = (SITE / "test" / "budget-2025.html").read_text(encoding="utf-8")
     assert 'name="robots" content="noindex' in t and "$261.9M" in t
     assert "test/budget-2025" not in (SITE / "index.html").read_text(encoding="utf-8")
+
+
+def test_history(S):
+    H = stages.history(S)
+    assert [r["session"] for r in H["rows"]] == list(range(2015, 2027))
+    r25 = next(r for r in H["rows"] if r["session"] == 2025)
+    assert (r25["ap_gov"], r25["ap_enacted"], r25["ap_d"]) == ("$5,421.8M", "$5,520.9M", "+$99.0M")
+    assert 'id="past"' in (SITE / "next.html").read_text(encoding="utf-8")

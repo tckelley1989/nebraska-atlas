@@ -108,6 +108,9 @@ class Stages:
 
     def statement(self, vals, end):
         v = vals[end]
+        if any(v.get(k) is None for k in ("beginning_balance", "net_receipts", "net_revenues", "appropriations",
+                                          "ending_balance", "minimum_reserve", "variance")):
+            return None          # an older report that leaves a line out: the stage shows its bar, not a statement
         other = v["net_revenues"] - v["net_receipts"]
         lines = [("Beginning balance", f"Unobligated, July 1, {end[2:6]}", "", v["beginning_balance"]),
                  ("Net receipts", "Forecast taxes and other receipts", "+", v["net_receipts"]),
@@ -152,13 +155,14 @@ class Stages:
             b.update(value=m1(b["v"]), left=round(zero - w if b["v"] < 0 else zero, 2), w=round(max(w, 0.4), 2),
                      word="short of" if b["v"] < 0 else "above")
         stmt = None
-        if cols:
-            names = [l[0] for l in cols[0]["lines"]]
-            stmt = dict(heads=[c["name"] for c in cols], srcs=[c["src"] for c in cols],
-                        rows=[dict(label=n, sub=cols[0]["lines"][i][1], strong=n == "Ending balance",
-                                   cells=[(c["lines"][i][2] + " " if c["lines"][i][2] not in ("", "=") else "") + plain(c["lines"][i][3]) for c in cols])
+        full = [c for c in cols if c["lines"]]
+        if full:
+            names = [l[0] for l in full[0]["lines"]]
+            stmt = dict(heads=[c["name"] for c in full], srcs=[c["src"] for c in full],
+                        rows=[dict(label=n, sub=full[0]["lines"][i][1], strong=n == "Ending balance",
+                                   cells=[(c["lines"][i][2] + " " if c["lines"][i][2] not in ("", "=") else "") + plain(c["lines"][i][3]) for c in full])
                               for i, n in enumerate(names)],
-                        result=[dict(v=m1(c["result"]), down=c["result"] < 0) for c in cols])
+                        result=[dict(v=m1(c["result"]), down=c["result"] < 0) for c in full])
         newest = list(got)[-1] if got else None
         after = ORDER[ORDER.index(newest) + 1:] if newest else ORDER
         nxt = [NAMES[s] for s in after if s not in ("general_file", "final_reading", "passed")]
@@ -237,3 +241,30 @@ def front(B):
     v = c["result"]
     p = PHRASE.get(c["stage"], c["name"])
     return f"{p[0].upper() + p[1:]} puts it ${abs(v):,.1f} million {'short of' if v < 0 else 'above'} the reserve ({c['src']})."
+
+
+def history(S, first=2015, before=2027):
+    """Each past session from the Governor's proposal to enactment, as each document printed it: the balance
+    against the reserve and General Fund appropriations for the last year the session budgeted."""
+    rows = []
+    for s in range(first, before):
+        B = S.session(s)
+        by = {c["stage"]: c for c in B["cols"]}
+        g, e = by.get("governor"), by.get("after_vetoes")
+        if not (g and e):
+            continue
+        c = by.get("committee_recommendation") or by.get("committee_preliminary")
+        d = e["approps"] - g["approps"]
+        rows.append(dict(session=s, kind="Budget" if s % 2 else "Adjustments", fy=B["end"],
+                         gov=m1(g["result"]), gov_down=g["result"] < 0,
+                         com=m1(c["result"]) if c else "—", com_down=bool(c) and c["result"] < 0,
+                         com_name=c["name"] if c else "", enacted=m1(e["result"]), enacted_down=e["result"] < 0,
+                         ap_gov=plain(g["approps"]), ap_enacted=plain(e["approps"]), d=d,
+                         ap_d=("+" if d >= 0 else MINUS) + plain(d)))
+    if not rows:
+        return None
+    big = max(abs(r["d"]) for r in rows) or 1.0
+    for r in rows:
+        r["w"] = round(abs(r["d"]) / big * 50, 2)          # half the track each side of zero
+        r["left"] = 50 if r["d"] >= 0 else round(50 - r["w"], 2)
+    return dict(rows=rows, first=rows[0]["session"], last=rows[-1]["session"])

@@ -145,12 +145,13 @@ def main():
                       text="Transfers both ways, kept apart from appropriations.")]
             Q = session.page() if session.available() else None
             nx = O.year("FY2028-29")
-            BS = None
+            BS = PH = None
             if stages.available():      # the 2027 session's budget by stage; the front box follows the newest stage
                 ST_ = stages.Stages()
                 BS = ST_.session(2027, law=dict(variance_law=nx["variance_law"], variance_sheet=nx["variance_sheet"],
                                                 pending=nx["pending_run"], as_of=O.led.as_of_text()))
                 OF["stage"] = stages.front(BS)
+                PH = stages.history(ST_)
                 # rehearsal on the 2025-27 budget, unlinked and not indexed
                 B25 = ST_.session(2025)
                 (OUT / "test").mkdir(exist_ok=True)
@@ -186,7 +187,7 @@ def main():
                 (OUT / "data" / "fix_levers.json").write_text(F["json"], encoding="utf-8")
             if transfers.available():
                 write("transfers.html", "transfers.html", title="Sent to other funds", section="transfers", T=transfers.Transfers(O).page(), ST=S)
-            write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P, BS=BS)
+            write("next.html", "next.html", title="The next budget", section="next", N=O.next_page(), P=P, BS=BS, PH=PH)
             for y_ in O.years:
                 write(f"years/{y_['fy']}.html", "year.html", title=y_["fy"], section="years", Y=O.year_page(y_["fy"]))
             if P:

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_lines.html" import lines %}
 {% from "_story.html" import gap %}
-{% from "_stages.html" import stages %}
+{% from "_stages.html" import stages, past %}
 {% block hero %}
 <section class="hero"><div class="wrap">
 <p class="crumb"><a href="{{ root }}index.html">Budget</a> · Next budget · FY2027-28 and FY2028-29</p>
@@ -13,6 +13,7 @@
 {% endblock %}
 {% block main %}
 {% if BS %}{{ stages(BS, root, "The 2027 budget") }}{% endif %}
+{% if PH %}{{ past(PH, root) }}{% endif %}
 <section class="tiles ltiles" aria-label="Key figures">
 <article class="tile"><h3>Short of the reserve, June 30, 2029, under current law</h3><p class="big down">{{ N.short }}</p><p class="meta"><span>{{ N.short_req }} if the {{ N.pending }} in pending agency requests on the sheet are funded. Fiscal Office estimate, {{ N.as_of }}</span></p></article>
 {% for f in N.fys %}<article class="tile"><h3>Ending balance, {{ f }}</h3><p class="big down">{{ N.ends[loop.index0] }}</p><p class="meta"><span>Ongoing revenues against appropriations, {{ N.ongoing[loop.index0] }}</span></p></article>

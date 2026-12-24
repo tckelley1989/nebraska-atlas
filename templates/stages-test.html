@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_stages.html" import stages %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+<p class="crumb"><a href="{{ root }}index.html">Budget</a> · Rehearsal</p>
+<h1 class="wide">Rehearsal on the 2025-27 budget</h1>
+<p class="herolead">A test page, not linked from the site. It runs the 2027 stage section on the 2025 session's published documents, with the Latest items and the front page sentence the same code would write.</p>
+</div></section>
+{% endblock %}
+{% block main %}
+{{ stages(B, root, "The 2025 budget") }}
+<section class="block"><h2 class="sect">Front page sentence</h2><p>{{ F }}</p></section>
+{% if U %}<section class="block" id="latest">
+<h2 class="sect">Latest</h2>
+{% for u in U %}{% if loop.first %}<a class="upd feat" href="{{ root }}{{ u.href }}"><div class="upd-art">{{ u.art|safe }}</div><div><p class="upd-meta">{{ u.date }}, {{ u.year }} · <span>{{ u.tag }}</span></p><h3>{{ u.headline }}</h3><p class="upd-sum">{{ u.summary }}</p></div></a>
+{% else %}<a class="upd" href="{{ root }}{{ u.href }}"><span class="upd-date">{{ u.date }}, {{ u.year }}</span><div><p class="upd-meta"><span>{{ u.tag }}</span></p><h3>{{ u.headline }}</h3></div></a>
+{% endif %}{% endfor %}
+</section>{% endif %}
+{% endblock %}

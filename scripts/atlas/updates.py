@@ -17,9 +17,10 @@ SECTIONS = {"budget": "Budget", "revenue": "Revenue", "appropriations": "Spendin
 ART = {"budget": "budget", "revenue": "revenue", "appropriations": "spending", "transfers": "transfers", "session": "session"}
 
 
-def load(n: int = 3) -> list[dict]:
+def load(n: int = 3, extra: list[dict] | None = None) -> list[dict]:
+    """extra: rows built from the data (each budget stage as it is published), in the same columns."""
     with open(FILE, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        rows = list(csv.DictReader(f)) + list(extra or [])
     for r in rows:
         if r["section"] not in SECTIONS:
             raise ValueError(f"updates.csv: unknown section {r['section']!r}")

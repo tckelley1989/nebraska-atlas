@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if draft %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if draft or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <title>{{ title }} · The Nebraska Ledger</title>
 {% set desc = description|default("Nebraska's state budget, its departments and its economy, from public data: the General Fund ledger, every department's spending, school systems and counties.") %}
 <meta name="description" content="{{ desc }}">

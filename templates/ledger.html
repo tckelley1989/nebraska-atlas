@@ -29,7 +29,7 @@
 <a class="btn-light" href="{{ root }}fix.html">Try it</a>
 </aside>
 </div>
-<p class="note">The separate Cash Reserve is projected at {{ O.reserve.crf_now }} on June 30, {{ O.reserve_year }}. The next budget, FY2027-28 and FY2028-29, starts {{ O.reserve.gap_next }} short under the Fiscal Office estimate. <a href="{{ root }}next.html">The next budget</a></p>
+<p class="note">The separate Cash Reserve is projected at {{ O.reserve.crf_now }} on June 30, {{ O.reserve_year }}. The next budget, FY2027-28 and FY2028-29, starts {{ O.reserve.gap_next }} short under the Fiscal Office estimate.{% if O.stage %} {{ O.stage }}{% endif %} <a href="{{ root }}next.html{{ '#stages' if O.stage }}">The next budget</a></p>
 </section>
 
 {% if U %}<section class="block" id="latest">
